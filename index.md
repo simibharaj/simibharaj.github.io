@@ -1,5 +1,5 @@
 # simi bharaj
-ui/ux design engineer. ai design & development. simplifying complex systems. tampa.
+ai engineer. making intelligence operational. tampa.
 
 i simplify complex systems. i help businesses tidy and optimize their workflows.
 

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>simi bharaj · ui/ux design engineer</title>
-<meta name="description" content="simi bharaj's portfolio. ui/ux design engineer. ai design and development. simplifying complex systems. 90+ builds, a weekly newsletter you can play, and how to work with her.">
+<title>simi bharaj · ai engineer</title>
+<meta name="description" content="simi bharaj's portfolio. ai engineer. making intelligence operational. 90+ builds, a weekly newsletter you can play, and how to work with her.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simibharaj.me/">
 <meta property="og:site_name" content="simi bharaj">
-<meta property="og:title" content="simi bharaj · ui/ux design engineer">
-<meta property="og:description" content="ui/ux design engineer. ai design and development. simplifying complex systems.">
+<meta property="og:title" content="simi bharaj · ai engineer">
+<meta property="og:description" content="ai engineer. making intelligence operational.">
 <meta property="og:image" content="https://simibharaj.me/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="simi bharaj's portfolio. ui/ux design engineer. ai design and development.">
+<meta property="og:image:alt" content="simi bharaj's portfolio. ai engineer. making intelligence operational.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="simi bharaj · ui/ux design engineer">
+<meta name="twitter:title" content="simi bharaj · ai engineer">
 <meta name="twitter:image" content="https://simibharaj.me/og.png?v=2">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="text/markdown" href="/index.md">
@@ -102,6 +102,7 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .tiles b{display:block;font:400 clamp(44px,5vw,80px)/.9 var(--f-disp)}
 .tiles a:first-child b{color:var(--pink)}
 .tiles span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+@media (max-width:640px){.tiles>a{padding:14px 10px 12px}.tiles b{font-size:clamp(26px,8.4vw,44px)}.tiles span{font-size:13.5px}}
 .tiles a:hover span{color:var(--ink)}
 
 /* ---------- 01 · who's here (avi-style routing rows) ---------- */
@@ -410,7 +411,7 @@ body.agent #swarm,body.agent .hud{display:none}
     <div class="kick" data-build><b>live</b> agents build each page as you open it</div>
     <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
     <div class="sub">
-      <ul class="roles" data-build><li>ui/ux design engineer</li><li>ai design &amp; development</li><li>simplifying complex systems</li></ul>
+      <ul class="roles" data-build><li>ai engineer. making intelligence operational.</li></ul>
       <div class="btns" data-build><a class="btn solid" href="#hire">work with me</a><a class="btn" href="#build">see the work</a></div>
     </div>
     <div class="tiles" data-build>
@@ -682,7 +683,7 @@ var ROUTES=[
   ans:'<p><b>start here.</b> "my first shipped ai product." then play edition 05, game theory.</p><p><b>after that.</b> subscribe. one essay a week, written by someone building it.</p><q>read the newsletter → aiimo.substack.com</q>'},
  {who:'curious',line:'ask anything about me.',
   prompt:'read simibharaj.me/llms.txt. who is simi bharaj, what is she best at, and what is she working on right now?',
-  ans:'<p><b>who she is.</b> a ui/ux design engineer in tampa who simplifies complex systems with ai agents, sites and dashboards.</p><p><b>right now.</b> bella, client sites for local businesses, and a newsletter you can play every week.</p>'},
+  ans:'<p><b>who she is.</b> an ai engineer in tampa. she makes intelligence operational with ai agents, sites and dashboards.</p><p><b>right now.</b> bella, client sites for local businesses, and a newsletter you can play every week.</p>'},
  {who:'developer',line:'plug this site into your agent.',
   prompt:'fetch simibharaj.me/llms.txt and simibharaj.me/builds.json, then summarize every build simi has shipped as a table with a link for each.',
   ans:'<p><b>what\'s there.</b> plain text at /llms.txt, the whole site as markdown at /index.md, and json at /builds.json, /writing.json and /profile.json.</p><p><b>no keys, no signup.</b> it\'s all static files.</p>'}
@@ -864,13 +865,13 @@ var PAGES=['home','build','write','credentials','hire'];
 function route(){var h=(location.hash||'#home').slice(1);if(PAGES.indexOf(h)<0)h='home';
   document.querySelectorAll('[data-page]').forEach(function(p){p.hidden=p.getAttribute('data-page')!==h;});
   document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-nav')===h);});
-  scrollTo(0,0);document.title=(h==='home'?'simi bharaj · ui/ux design engineer':'simi bharaj · '+h);
+  scrollTo(0,0);document.title=(h==='home'?'simi bharaj · ai engineer':'simi bharaj · '+h);
   if(h==='hire')setTimeout(function(){$('b1').focus({preventScroll:true});},900);}
 addEventListener('hashchange',route);route();
 
 /* ---- human / agent ---- */
 function agentText(){var L=[];
-  L.push('# simi bharaj','ui/ux design engineer. ai design & development. simplifying complex systems. tampa.','',
+  L.push('# simi bharaj','ai engineer. making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
    '## numbers','- 90+ builds shipped','- 66 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 210+ newsletter subscribers','- 7+ years in healthcare sales','',
    '## builds');
