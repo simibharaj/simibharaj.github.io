@@ -1,5 +1,5 @@
 # simi bharaj
-ai engineer. making intelligence operational. tampa.
+forward deployed engineer. making intelligence operational. tampa.
 
 i simplify complex systems. i help businesses tidy and optimize their workflows.
 
