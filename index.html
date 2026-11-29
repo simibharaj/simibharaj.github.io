@@ -402,13 +402,21 @@ body.agent #swarm,body.agent .hud{display:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .roles .nw{white-space:nowrap}
-/* her photo: first thing built. desktop, beside the name. phones, on top */
-.hme{margin:0;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
-.hme img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;user-select:none}
-@media (min-width:901px){.hero{grid-template-columns:minmax(0,1fr) auto}.hero>*{grid-column:1/-1}
-  .hero>.kick{grid-column:1;grid-row:1}.hero>h1{grid-column:1;grid-row:2}
-  .hme{grid-column:2;grid-row:1/span 2;align-self:end;width:clamp(240px,24vw,400px);aspect-ratio:.84;margin-right:10px}}
-@media (max-width:900px){.hme{width:100%;aspect-ratio:.95}}
+/* hero: photo on the left, the words lined up along its edge. top of the text = top of the photo, buttons = bottom of the photo */
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(28px,3.4vw,56px);row-gap:16px}
+.hme{grid-column:1;grid-row:1/4;margin:0;height:min(62svh,580px);aspect-ratio:.84;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
+.hme img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;user-select:none}
+.hrow>.kick{grid-column:2;grid-row:1;align-self:start;margin-top:2px}
+.hrow>h1{grid-column:2;grid-row:2;align-self:start;margin-top:6px;font-size:clamp(64px,min(14vw,22.5svh),250px)}
+.hbot{grid-column:2;grid-row:3;align-self:end;display:grid;gap:20px}
+.hbot .roles{font-size:clamp(18px,1.6vw,23px)}
+@media (max-width:760px){.hero{padding-top:78px;gap:22px;min-height:0;align-content:start}
+  .hrow{grid-template-columns:44% minmax(0,1fr);column-gap:16px;row-gap:20px}
+  .hme{grid-row:1/3;height:auto;width:100%}
+  .hrow>.kick{font-size:10.5px;letter-spacing:.1em;line-height:1.35;align-items:flex-start;flex-wrap:wrap;gap:6px}
+  .hrow>h1{align-self:end;margin:0;font-size:clamp(44px,15.6vw,78px)}
+  .hbot{grid-column:1/-1;grid-row:3;gap:16px}
+  .hbot .btns .btn{flex:1 1 100%;justify-content:center}}
 .tiles .subt em{font-style:normal;font-weight:700;color:var(--pink);white-space:nowrap}
 .tiles .subt:hover em{text-decoration:underline}
 </style>
@@ -433,17 +441,19 @@ body.agent #swarm,body.agent .hud{display:none}
 <!-- ================= HOME ================= -->
 <div data-page="home">
   <section class="hero" data-sec="hero">
-    <figure class="hme" data-build><img src="work/simi-hero.webp" width="1179" height="1174" alt="simi bharaj" fetchpriority="high" decoding="async" draggable="false"></figure>
-    <div class="kick" data-build><b>live</b> agents build each page as you open it</div>
-    <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
-    <div class="sub">
-      <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
-      <div class="btns" data-build><a class="btn solid" href="#hire">work with me</a><a class="btn" href="#build">see the work</a></div>
+    <div class="hrow">
+      <figure class="hme" data-build><img src="work/simi-hero.webp" width="1179" height="1174" alt="simi bharaj" fetchpriority="high" decoding="async" draggable="false"></figure>
+      <div class="kick" data-build><b>live</b> agents build each page as you open it</div>
+      <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
+      <div class="hbot">
+        <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
+        <div class="btns" data-build><a class="btn solid" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">sign up for my newsletter</a><a class="btn" href="#build">see the work</a></div>
+      </div>
     </div>
     <div class="tiles" data-build>
       <a href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+">0</b><span>hours building with ai →</span></a>
-      <a class="subt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers · <em>subscribe free →</em></span></a>
+      <a class="subt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
     </div>
   </section>
 
