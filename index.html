@@ -251,6 +251,12 @@ a.sysc:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--p
 .slide{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .6s,transform .9s;display:grid;align-content:start;gap:10px;padding:18px;font-size:14px}
 .slide.cur{opacity:1;transform:none}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+/* previews keep their own shape: a window holding only screenshots takes the screenshot's proportions, so nothing is cut off */
+.shot.imgs{min-height:0;align-self:center}
+.shot.imgs .slides{flex:none;aspect-ratio:var(--ar,1.6)}
+.shot.imgs .slide{padding:0}
+.shot:not(.imgs) .slide img{object-fit:contain;object-position:top center;background:#fff}
+.slide img[src*="glass-"]{object-fit:contain;object-position:center;padding:6% 10%}
 .slide .res{display:grid;place-content:center;text-align:center;height:100%;gap:8px}
 .slide .res b{font:400 clamp(90px,10vw,160px)/.85 var(--f-disp);color:var(--pink)}
 .slide .res span{color:var(--soft)}
@@ -787,8 +793,10 @@ function screen(s,alt){
 $('featured').innerHTML=FEATURED.map(function(f,i){var n=('0'+(i+1)).slice(-2);
   return '<article class="wk" style="--i:'+i+'" data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
     '<div class="foot"><div class="mt">'+f.tags.map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</div>'+(f.url?'<a class="open" href="'+abs(f.url)+'"'+ext(abs(f.url))+'>'+(f.url[0]==='#'?'play an edition →':'open it live ↗')+'</a>':'')+'</div></div>'+
-    '<div class="shot"><div class="bar"><i></i><i></i><i></i><em>'+esc(f.win)+'</em></div><div class="slides">'+f.screens.map(function(s,k){return '<div class="slide'+(k?'':' cur')+'">'+screen(s,f.t)+'</div>';}).join('')+'</div>'+
+    '<div class="shot'+(f.screens.every(function(x){return /\.(webp|jpe?g|png)$/.test(x);})?' imgs':'')+'"><div class="bar"><i></i><i></i><i></i><em>'+esc(f.win)+'</em></div><div class="slides">'+f.screens.map(function(s,k){return '<div class="slide'+(k?'':' cur')+'">'+screen(s,f.t)+'</div>';}).join('')+'</div>'+
     (f.screens.length>1?'<div class="dots">'+f.screens.map(function(s,k){return '<button type="button" aria-label="screen '+(k+1)+'"'+(k?'':' aria-current="true"')+'></button>';}).join('')+'</div>':'')+'</div></article>';}).join('');
+/* each screenshot window takes the shape of its first picture */
+document.querySelectorAll('.shot.imgs').forEach(function(sh){var im=sh.querySelector('img');if(!im)return;var fit=function(){if(im.naturalWidth&&!/glass-/.test(im.src))sh.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(3));};if(im.complete)fit();else im.addEventListener('load',fit);});
 document.querySelectorAll('.wk').forEach(function(card){var k=0;
   function S(){return card.querySelectorAll('.slide');}function D(){return card.querySelectorAll('.dots button');}
   function show(j){var sl=S(),dt=D();if(!sl.length)return;sl.forEach(function(x){x.classList.remove('cur');});dt.forEach(function(x){x.removeAttribute('aria-current');});k=j%sl.length;sl[k].classList.add('cur');if(dt[k])dt[k].setAttribute('aria-current','true');}
