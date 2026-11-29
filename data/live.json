@@ -1,10 +1,10 @@
 {
  "github": {
-  "contributions": 286,
+  "contributions": 305,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
-    "pushed": "2026-11-13T14:52:08Z",
+    "pushed": "2026-11-29T18:08:51Z",
     "lang": "Python"
    },
    "ai-accountability-gate": {
@@ -56,11 +56,11 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-11-19T20:36:34Z",
+    "pushed": "2026-11-29T07:39:59Z",
     "lang": null
    },
    "simibharaj.github.io": {
-    "pushed": "2026-11-27T19:28:01Z",
+    "pushed": "2026-11-29T18:31:08Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -82,7 +82,7 @@
   "05",
   "06"
  ],
- "updated": "2026-11-28T18:14:23Z",
+ "updated": "2026-11-29T18:41:32Z",
  "problems": [],
  "posts": [
   {
@@ -91,7 +91,7 @@
    "url": "https://aiimo.substack.com/p/the-perfect-thanksgiving-generated",
    "date": "2026-11-26",
    "img": "https://substackcdn.com/image/fetch/$s_!tLBD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1072d946-902f-499a-ae5d-d29068fc16ec_1080x720.jpeg",
-   "edition": null
+   "edition": "06"
   },
   {
    "title": "game theory",
@@ -182,5 +182,39 @@
    "edition": null
   }
  ],
- "post_count": 12
+ "post_count": 12,
+ "editions": [
+  {
+   "n": "01",
+   "url": "https://simibharaj.github.io/aiimo/01/",
+   "sub": "food for thought, in bites. this week: order exactly what you want."
+  },
+  {
+   "n": "02",
+   "url": "https://simibharaj.github.io/aiimo/02/",
+   "sub": "microsoft says its ai out-diagnoses doctors. i ran the test myself."
+  },
+  {
+   "n": "03",
+   "url": "https://simibharaj.github.io/aiimo/03/",
+   "sub": "in china, the ai bubble has already burst. a 4 minute flight through what fell."
+  },
+  {
+   "n": "04",
+   "url": "https://simibharaj.github.io/aiimo/04/",
+   "sub": "one chip, one week. a film you play with your thumb. follow the chip and see who came for it."
+  },
+  {
+   "n": "05",
+   "url": "https://simibharaj.github.io/aiimo/05/",
+   "title": "game theory",
+   "sub": "six rounds against a mystery program. can you work out its rule?"
+  },
+  {
+   "n": "06",
+   "url": "https://simibharaj.github.io/aiimo/06/",
+   "title": "The perfect Thanksgiving. Generated.",
+   "sub": "Six AI stories for the table. The gravy is smiling at you."
+  }
+ ]
 }
