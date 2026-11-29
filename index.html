@@ -234,6 +234,7 @@ a.sysc:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--p
 .wk h3{font:400 clamp(44px,5.4vw,88px)/.9 var(--f-disp);text-transform:uppercase;margin:16px 0 14px;width:fit-content;padding:2px 10px 0 0;transition:background .3s,color .3s,padding .3s}
 .wk.on h3{background:var(--pink);color:#fff;padding:4px 12px 0}
 .wk p{margin:0;color:var(--soft);font-size:clamp(16px,1.3vw,19px);max-width:44ch}
+.wk .st:empty{display:none}
 .wk .st{display:flex;gap:clamp(20px,3vw,44px);margin-top:26px;flex-wrap:wrap}
 .wk .st b{display:block;font:400 clamp(44px,4.6vw,72px)/.9 var(--f-disp)}
 .wk .st span{display:block;margin-top:8px;font:500 11.5px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
@@ -348,9 +349,9 @@ a.mrow:hover h4{color:var(--pink)}
 .clist span{display:block;color:var(--soft);font-size:14px;margin-top:3px}
 .cs{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .cs small{color:var(--soft);font-size:12.5px;white-space:nowrap}
-.st{font:700 11px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal;white-space:nowrap}
-.st.ok{background:var(--pink);color:#fff}
-.st.done{border-color:var(--ink);color:var(--ink)}
+em.st{font:700 11px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal;white-space:nowrap}
+em.st.ok{background:var(--pink);color:#fff}
+em.st.done{border-color:var(--ink);color:var(--ink)}
 @media (max-width:860px){.cgroups{grid-template-columns:1fr}}
 @media (max-width:640px){.feat .cs{flex-direction:row;align-items:center;gap:12px}}
 @media (max-width:860px){.creds{grid-template-columns:1fr}}
@@ -705,6 +706,7 @@ var SITE='https://simibharaj.me/';
 var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',screens:['call','mail','booked','work/bella.webp'],win:'bella · on a call'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
+ {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
  {t:'66 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['66','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
  {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['sourcing agent','medical imaging'],url:'https://ecotechmed.com',screens:['steps','quote'],win:'imaging scout'},
