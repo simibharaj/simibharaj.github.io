@@ -50,6 +50,20 @@ body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-u
 .front .name{font-size:clamp(38px,12vw,62px)}
 .front .role{text-align:left;display:block;margin-top:clamp(6px,1.8vw,9px)}
 .me{width:38%;height:100%;object-fit:cover;object-position:50% 28%;display:block;flex:none}
+.dot{color:var(--pk);font-style:normal}
+:root{--pk:#ff4f9a}
+.scene{width:min(74vw,330px);aspect-ratio:2/3}
+.front{flex-direction:column}
+.me{width:100%;height:56%;object-position:50% 22%;order:-1;border-bottom:4px solid var(--pk)}
+.fcopy{padding:6% 7% 7%;justify-content:flex-end}
+.front .tag{background:var(--pk);color:#fff;align-self:flex-start;margin-bottom:clamp(8px,2.4vw,12px)}
+.front .name{font-size:clamp(40px,12.5vw,58px)}
+.back{border-top:4px solid var(--pk);justify-content:flex-start}
+.back .list{margin:auto 0;font-size:clamp(15px,4.4vw,18px);row-gap:clamp(14px,4vw,20px);column-gap:16px}
+.back .list .mini{color:var(--pk)}
+.stage{gap:16px}
+.btn{min-height:50px}
+.btn.main{background:var(--pk);border-color:var(--pk);color:#fff}@media (hover:hover){.btn.main:hover{background:#e93f88}}
 </style>
 </head>
 <body>
@@ -63,7 +77,7 @@ body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-u
           <div class="fcopy">
             <span class="tag">forward deployed engineer</span>
             <div>
-              <h1 class="name">Simi<br>Bharaj</h1>
+              <h1 class="name">Simi Bharaj<i class="dot">.</i></h1>
               <span class="role">making intelligence operational.<br><span class="mini">tampa, fl</span></span>
             </div>
           </div>
@@ -164,7 +178,7 @@ body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-u
     for(var i=0;i<3;i++){
       var gx=W*(.5+.38*Math.sin(k*.13+i*2.1)),gy=H*(.5+.34*Math.cos(k*.11+i*1.7));
       var g=cx.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*.45);
-      g.addColorStop(0,"rgba(120,190,235,.10)");g.addColorStop(1,"rgba(120,190,235,0)");
+      g.addColorStop(0,"rgba(255,79,154,.06)");g.addColorStop(1,"rgba(255,79,154,0)");
       cx.fillStyle=g;cx.fillRect(0,0,W,H);
     }
     if(t-idle>2600){idle=t;ripple(innerWidth*(.15+Math.random()*.7),innerHeight*(.1+Math.random()*.8),.6)}
@@ -172,7 +186,7 @@ body{background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-u
       r.r+=2.2*dpr*r.s;r.a*=.985;
       for(var n=0;n<3;n++){var rr=r.r-n*14*dpr;if(rr<=0)continue;
         cx.beginPath();cx.arc(r.x,r.y,rr,0,Math.PI*2);
-        cx.strokeStyle="rgba(70,150,210,"+(r.a*(1-n*.3)).toFixed(3)+")";cx.lineWidth=1.2*dpr;cx.stroke();}
+        cx.strokeStyle="rgba(255,79,154,"+(r.a*(1-n*.3)).toFixed(3)+")";cx.lineWidth=1.2*dpr;cx.stroke();}
       if(r.a<.01)rings.splice(j,1);
     }
     requestAnimationFrame(draw);
