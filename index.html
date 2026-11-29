@@ -335,12 +335,23 @@ a.mrow:hover h4{color:var(--pink)}
 .jobs span{color:var(--soft);font-size:15px;text-align:right}
 .loop blockquote{margin:6px 0 0;padding:18px 20px;border-left:4px solid var(--pink);background:var(--tint);font-weight:600;font-size:clamp(18px,1.5vw,22px);line-height:1.35}
 @media (max-width:860px){.loop{grid-template-columns:1fr}}
-.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
-.cred{padding:18px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;gap:4px}
-.cred b{font-weight:600}
-.cred span{color:var(--soft);font-size:14px}
-.cred .st{justify-self:start;margin-top:6px;font:700 11.5px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal}
-.cred .st.ok{background:var(--pink);color:#fff}
+.verify{display:inline-block;margin-top:18px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:2px}
+.verify:hover{color:var(--pink)}
+.feat{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:30px;padding:clamp(20px,2.6vw,30px);border:1.5px solid var(--ink);border-left:8px solid var(--pink);border-radius:12px;box-shadow:8px 8px 0 var(--pink);background:#fff}
+.feat .fk{display:block;font:600 12.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.feat b{display:block;font:400 clamp(30px,4.2vw,60px)/.95 var(--f-disp);text-transform:uppercase}
+.cgroups{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
+.clist{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.clist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.clist b{display:block;font-weight:600;font-size:clamp(16px,1.3vw,18px);line-height:1.25}
+.clist span{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.cs{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.cs small{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.st{font:700 11px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal;white-space:nowrap}
+.st.ok{background:var(--pink);color:#fff}
+.st.done{border-color:var(--ink);color:var(--ink)}
+@media (max-width:860px){.cgroups{grid-template-columns:1fr}}
+@media (max-width:640px){.feat .cs{flex-direction:row;align-items:center;gap:12px}}
 @media (max-width:860px){.creds{grid-template-columns:1fr}}
 
 /* ---------- pull me in ---------- */
@@ -432,7 +443,7 @@ body.agent #swarm,body.agent .hud{display:none}
     <div class="tiles" data-build>
       <a href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+">0</b><span>hours building with ai →</span></a>
-      <a class="subt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="210" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers · <em>subscribe free →</em></span></a>
+      <a class="subt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers · <em>subscribe free →</em></span></a>
     </div>
   </section>
 
@@ -510,7 +521,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <h2 class="disp" data-build data-type>i write<br><em>every week.</em></h2>
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
-        <p class="subs" data-build><b data-count="210" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
+        <p class="subs" data-build><b data-count="220" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
         <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn" href="https://www.linkedin.com/newsletters/ai-in-my-opinion-7518478320943071232/" target="_blank" rel="noopener">subscribe on linkedin</a></div>
       </div>
     </div>
@@ -530,19 +541,39 @@ body.agent #swarm,body.agent .hud{display:none}
   <section data-sec="credentials" style="padding-top:140px">
     <div class="kick" data-build>/credentials</div>
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
-    <div class="creds">
-      <div class="cred" data-build><b>claude certified developer: foundations</b><span>anthropic · ccdv-f</span><em class="st ok">passed</em></div>
-      <div class="cred" data-build><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div>
-      <div class="cred" data-build><b>computer science coursework</b><span>python and java</span></div>
-      <div class="cred" data-build><b>building with the claude api</b><span>anthropic academy</span></div>
-      <div class="cred" data-build><b>model context protocol</b><span>anthropic academy</span></div>
-      <div class="cred" data-build><b>agent skills</b><span>anthropic academy</span></div>
-      <div class="cred" data-build><b>claude code in action</b><span>anthropic academy</span></div>
-      <div class="cred" data-build><b>ai fluency for small businesses</b><span>anthropic academy</span></div>
-      <div class="cred" data-build><b>openai certifications</b><span>openai</span></div>
-      <div class="cred" data-build><b>acls · bls</b><span>clinical training</span></div>
-      <div class="cred" data-build><b>project management professional (pmp)</b><span>pmi</span><em class="st">in progress</em></div>
-      <div class="cred" data-build><b>microsoft azure certification</b><span>microsoft</span><em class="st">in progress</em></div>
+    <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
+    <div class="feat" data-build>
+      <div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b></div>
+      <div class="cs"><em class="st ok">passed</em><small>nov 2026</small></div>
+    </div>
+    <div class="cgroups">
+      <div class="cg">
+        <div class="kick" data-build>ai certifications</div>
+        <ul class="clist" data-build>
+          <li><div><b>building with the claude api</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
+          <li><div><b>introduction to model context protocol</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
+          <li><div><b>introduction to agent skills</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
+          <li><div><b>claude code in action</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
+          <li><div><b>ai fluency for small businesses</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
+          <li><div><b>openai certifications</b><span>openai</span></div><div class="cs"><em class="st done">completed</em></div></li>
+        </ul>
+      </div>
+      <div class="cg">
+        <div class="kick" data-build>in progress</div>
+        <ul class="clist" data-build>
+          <li><div><b>azure ai apps and agents developer associate</b><span>microsoft · exam ai-103</span></div><div class="cs"><em class="st ">in progress</em></div></li>
+          <li><div><b>project management professional (pmp)</b><span>pmi</span></div><div class="cs"><em class="st ">in progress</em></div></li>
+        </ul>
+        <div class="kick" data-build style="margin-top:34px">education</div>
+        <ul class="clist" data-build>
+          <li><div><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div><div class="cs"><em class="st done">degree</em><small>2019</small></div></li>
+          <li><div><b>computer science coursework</b><span>python and java</span></div><div class="cs"><em class="st done">completed</em></div></li>
+        </ul>
+        <div class="kick" data-build style="margin-top:34px">clinical</div>
+        <ul class="clist" data-build>
+          <li><div><b>acls · bls</b><span>advanced and basic life support</span></div><div class="cs"><em class="st done">certified</em></div></li>
+        </ul>
+      </div>
     </div>
   </section>
   <section data-sec="proof">
@@ -553,7 +584,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <div data-build><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped</span></div>
       <div data-build><b data-live="sites" data-count="66">0</b><span>custom websites for tampa businesses</span></div>
       <div data-build><b data-count="60" data-suffix="+" data-live="agents">0</b><span>ai agents and workflows built and run</span></div>
-      <div data-build><b data-count="210" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
+      <div data-build><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
       <div data-build><b data-live="businesses" data-count="9">0</b><span>businesses started from scratch</span></div>
       <div data-build><b data-live="brands" data-count="15">0</b><span>brands i grew engagement for</span></div>
       <div data-build><b data-live="platforms" data-count="10">0</b><span>platforms i've grown them on</span></div>
@@ -660,7 +691,7 @@ var FEATURED=[
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
  {t:'66 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['66','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
  {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['sourcing agent','medical imaging'],url:'https://ecotechmed.com',screens:['steps','quote'],win:'imaging scout'},
- {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['210+','subscribers']],tags:['interactive editions','writing'],url:'#write',screens:['work/glass-05.webp','work/glass-04.webp','work/glass-03.webp','work/glass-02.webp','work/glass-01.webp'],win:'ai, in my opinion'}
+ {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['220+','subscribers']],tags:['interactive editions','writing'],url:'#write',screens:['work/glass-05.webp','work/glass-04.webp','work/glass-03.webp','work/glass-02.webp','work/glass-01.webp'],win:'ai, in my opinion'}
 ];
 var MORE=[
  {t:'the rep dashboard',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.'},
@@ -926,13 +957,13 @@ addEventListener('hashchange',route);route();
 function agentText(){var L=[];
   L.push('# simi bharaj','forward deployed engineer. making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
-   '## numbers','- 90+ builds shipped','- 66 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 210+ newsletter subscribers','- 7+ years in healthcare sales','',
+   '## numbers','- 90+ builds shipped','- 66 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 220+ newsletter subscribers','- 7+ years in healthcare sales','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
   L.push('','## writing: ai, in my opinion','https://aiimo.substack.com');EDITIONS.forEach(function(e){L.push('- edition '+e.n+': '+e.t+'. '+e.s+' '+EDITION_BASE+e.n+'/');});
   ESSAYS.forEach(function(e){L.push('- essay: '+e[0]+' '+e[2]);});
-  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft azure certification','',
+  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)','',
    '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
 function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;

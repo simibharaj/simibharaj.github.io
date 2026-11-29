@@ -9,7 +9,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 - 60+ ai agents and workflows built and run
 - 1,000+ hours building with ai
 - 24,000+ prompts written and tested
-- 210+ newsletter subscribers
+- 220+ newsletter subscribers
 - 7+ years in healthcare sales
 
 ## builds
@@ -56,7 +56,7 @@ https://aiimo.substack.com
 - openai certifications
 - acls, bls
 - in progress: project management professional (pmp), pmi
-- in progress: microsoft azure certification
+- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)
 
 ## hire me
 a build for your team, fractional ai work, or a full time role.
