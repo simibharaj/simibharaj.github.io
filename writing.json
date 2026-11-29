@@ -3,6 +3,12 @@
   "url": "https://aiimo.substack.com",
   "editions": [
     {
+      "number": "06",
+      "title": "the perfect thanksgiving. generated.",
+      "what": "six ai stories for the table. the gravy is smiling at you.",
+      "url": "https://simibharaj.github.io/aiimo/06/"
+    },
+    {
       "number": "05",
       "title": "game theory",
       "what": "six rounds of the prisoner's dilemma against a program from 1980. can you work out its rule?",

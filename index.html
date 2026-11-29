@@ -296,14 +296,19 @@ a.mrow:hover h4{color:var(--pink)}
 .subs b{font:400 clamp(56px,6vw,96px)/.85 var(--f-disp);color:var(--pink)}
 .subs span{color:var(--soft);padding-bottom:6px;max-width:20ch}
 @media (max-width:860px){.write{grid-template-columns:1fr}}
-.eds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
-.ed{display:grid;gap:10px;align-content:start;text-decoration:none}
+.eds{position:relative;margin:16px calc(50% - 50vw) 0;padding:8px 0 18px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.eds.drag{cursor:grabbing}
+.edtrack{display:flex;gap:22px;width:max-content;padding:0 22px;will-change:transform}
+.eds a,.eds img{-webkit-user-drag:none;user-select:none}
+.ed{display:grid;gap:10px;align-content:start;text-decoration:none;flex:0 0 clamp(236px,21vw,300px)}
+.ed.new .prev{box-shadow:8px 8px 0 var(--pink)}
+.ed.new .bar em{color:var(--pink);font-weight:700}
+@media (max-width:640px){.ed{flex-basis:64vw}.edtrack{gap:16px}}
 .ed .prev{aspect-ratio:4/5}
 .ed:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--pink)}
 .ed .n{font:400 30px/1 var(--f-disp);color:var(--pink)}
 .ed h4{font:600 16px/1.25 var(--f-body);margin:0}
 .ed p{margin:0;color:var(--soft);font-size:14px;line-height:1.4}
-@media (max-width:1000px){.eds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .essay{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
 .essay img{width:150px;aspect-ratio:1.9;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 .essay b{display:block;font-weight:600;font-size:clamp(17px,1.5vw,21px);line-height:1.25}
@@ -334,6 +339,8 @@ a.mrow:hover h4{color:var(--pink)}
 .cred{padding:18px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;gap:4px}
 .cred b{font-weight:600}
 .cred span{color:var(--soft);font-size:14px}
+.cred .st{justify-self:start;margin-top:6px;font:700 11.5px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal}
+.cred .st.ok{background:var(--pink);color:#fff}
 @media (max-width:860px){.creds{grid-template-columns:1fr}}
 
 /* ---------- pull me in ---------- */
@@ -488,19 +495,19 @@ body.agent #swarm,body.agent .hud{display:none}
 
 <!-- ================= WRITE ================= -->
 <div data-page="write" hidden>
-  <section data-sec="writing" style="padding-top:140px">
+  <section data-sec="writing" style="padding-top:140px;padding-bottom:28px">
     <div class="write">
       <h2 class="disp" data-build data-type>i write<br><em>every week.</em></h2>
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
         <p class="subs" data-build><b data-count="210" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
-        <div class="btns" data-build><a class="btn solid" href="https://aiimo.substack.com" target="_blank" rel="noopener">read the newsletter</a><a class="btn" href="https://www.linkedin.com/newsletters/ai-in-my-opinion-7518478320943071232/" target="_blank" rel="noopener">subscribe on linkedin</a></div>
+        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn" href="https://www.linkedin.com/newsletters/ai-in-my-opinion-7518478320943071232/" target="_blank" rel="noopener">subscribe on linkedin</a></div>
       </div>
     </div>
   </section>
   <section data-sec="editions" style="padding-top:20px">
     <div class="kick" data-build>play an edition</div>
-    <div class="eds" id="eds"></div>
+    <div class="eds" id="eds"><div class="edtrack" id="edtrack"></div></div>
   </section>
   <section data-sec="essays" style="padding-top:20px">
     <div class="kick" data-build style="margin-bottom:14px">essays</div>
@@ -514,6 +521,7 @@ body.agent #swarm,body.agent .hud{display:none}
     <div class="kick" data-build>/credentials</div>
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
     <div class="creds">
+      <div class="cred" data-build><b>claude certified developer: foundations</b><span>anthropic · ccdv-f</span><em class="st ok">passed</em></div>
       <div class="cred" data-build><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div>
       <div class="cred" data-build><b>computer science coursework</b><span>python and java</span></div>
       <div class="cred" data-build><b>building with the claude api</b><span>anthropic academy</span></div>
@@ -523,6 +531,8 @@ body.agent #swarm,body.agent .hud{display:none}
       <div class="cred" data-build><b>ai fluency for small businesses</b><span>anthropic academy</span></div>
       <div class="cred" data-build><b>openai certifications</b><span>openai</span></div>
       <div class="cred" data-build><b>acls · bls</b><span>clinical training</span></div>
+      <div class="cred" data-build><b>project management professional (pmp)</b><span>pmi</span><em class="st">in progress</em></div>
+      <div class="cred" data-build><b>microsoft azure certification</b><span>microsoft</span><em class="st">in progress</em></div>
     </div>
   </section>
   <section data-sec="proof">
@@ -655,6 +665,7 @@ var TOOLS=[["snake-draft-copilot/","snake draft copilot","a one-page fantasy foo
 var REPOS=[["healthcare-bdr-agent","voice plus an email sequence engine for healthcare outreach.","JavaScript"],["lead-pipeline-orchestrator","normalizes and scores messy inbound leads into clean crm records.","TypeScript"],["agent-structured-output-validator","checks model output against a schema and re-prompts with the errors.","Python"],["parametric-3d-cad-library","parametric models as code, with printability checks.","Python"]];
 var EDITION_BASE='https://simibharaj.github.io/aiimo/';
 var EDITIONS=[
+ {n:'06',t:'the perfect thanksgiving. generated.',s:'six ai stories for the table. the gravy is smiling at you.',img:'work/glass-06.webp'},
  {n:'05',t:'game theory',s:'six rounds of the prisoner\'s dilemma against a program from 1980. can you work out its rule?',img:'work/glass-05.webp'},
  {n:'04',t:'one chip, one week',s:'america voted on ai last tuesday. scroll through what happened next.',img:'work/glass-04.webp'},
  {n:'03',t:'in china, the ai bubble has already burst',s:'a 4 minute flight through what fell, plus a skill that holds up either way.',img:'work/glass-03.webp'},
@@ -735,11 +746,40 @@ $('more').innerHTML=MORE.map(function(m,i){var n=('0'+(FEATURED.length+i+1)).sli
   return '<'+tag+' class="mrow"'+(m.url?' href="'+abs(m.url)+'"'+ext(abs(m.url)):'')+' data-build><span class="num">'+n+'</span><div><h4>'+esc(m.t)+'</h4><p>'+esc(m.d)+'</p></div><span class="ar">'+(m.url?'open ↗':'')+'</span></'+tag+'>';}).join('');
 $('tools').innerHTML=TOOLS.map(function(t){return '<a class="card" data-build href="'+abs(t[0])+'"'+ext(abs(t[0]))+'><small>try it</small><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></a>';}).join('');
 $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build href="https://github.com/simibharaj/'+r[0]+'" target="_blank" rel="noopener"><small>'+r[2]+'</small><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></a>';}).join('');
-$('eds').innerHTML=EDITIONS.map(function(e){return '<a class="ed" data-build href="'+EDITION_BASE+e.n+'/" target="_blank" rel="noopener">'+win('edition '+e.n,e.img?'<img src="'+e.img+'" alt="edition '+e.n+'" loading="lazy">':'<div class="res"><b>'+e.n+'</b></div>')+'<h4>'+esc(e.t)+'</h4><p>'+esc(e.s)+'</p></a>';}).join('');
+function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
+function edCard(e,i,copy){var lab=(i===0?'new · ':'')+'edition '+e.n;
+  return '<a class="ed'+(i===0?' new':'')+(copy?' built clone':'')+'"'+(copy?' aria-hidden="true" tabindex="-1"':' data-build')+' href="'+edUrl(e)+'" target="_blank" rel="noopener" draggable="false">'+win(lab,e.img?'<img src="'+e.img+'" alt="edition '+e.n+'" loading="lazy" draggable="false">':'<div class="res"><b>'+esc(e.n)+'</b></div>')+'<h4>'+esc(e.t)+'</h4><p>'+esc(e.s||'')+'</p></a>';}
+function edRender(){EDITIONS.sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;});
+  var tr=$('edtrack'),was=!!tr.querySelector('.ed.built:not(.clone)');
+  tr.innerHTML=EDITIONS.map(function(e,i){return edCard(e,i,false);}).join('')+EDITIONS.map(function(e,i){return edCard(e,i,true);}).join('');
+  if(was)[].forEach.call(tr.querySelectorAll('.ed[data-build]'),function(el){el.removeAttribute('data-build');el.classList.add('built');});
+  else if(edRender.done)[].forEach.call(tr.querySelectorAll('.ed[data-build]'),function(el){adopt(el);});
+  edRender.done=true;
+  var b=$('playNew'),e=EDITIONS[0];if(b&&e){b.href=edUrl(e);b.textContent='play edition '+e.n+' →';}}
+edRender();
 var CDN='https://substackcdn.com/image/fetch/w_640,c_limit,f_auto,q_auto:good,fl_progressive:steep/';
 window.covFail=function(i){var r=i.getAttribute('data-raw');if(r&&i.src!==r){i.src=r;}else{i.closest('.essay').classList.add('nocov');i.remove();}};
 $('essays').innerHTML=ESSAYS.map(function(e){return '<a class="essay" data-build href="'+e[2]+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="'+CDN+encodeURIComponent(e[3])+'" data-raw="'+e[3]+'" onerror="covFail(this)"><span><b>'+esc(e[0])+'</b><span>'+esc(e[1])+'</span></span><em>read ↗</em></a>';}).join('');
 document.querySelectorAll('.edGrid').forEach(function(g){if(!still)setInterval(function(){var c=g.children;c[Math.floor(Math.random()*c.length)].style.background=['#ff4f9a','#141414','#ffc9dc','#efedea'][Math.floor(Math.random()*4)];},220);});
+
+(function(){var box=$('eds'),tr=$('edtrack'),x=0,hover=false,drag=null,moved=0,last=0;
+  var speed=still?0:(matchMedia('(max-width:640px)').matches?24:32);
+  function setW(){var n=tr.children.length/2|0;return n?tr.children[n].offsetLeft-tr.children[0].offsetLeft:0;}
+  function ready(){var cs=tr.querySelectorAll('.ed:not(.clone)');for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.right>0&&r.left<innerWidth&&!cs[i].classList.contains('built'))return false;}return true;}
+  function loop(t){var dt=last?Math.min(64,t-last):0;last=t;
+    if(box.offsetParent!==null){if(!hover&&!drag&&ready())x-=speed*dt/1000;var w=setW();if(w>0){while(x<=-w)x+=w;while(x>0)x-=w;}tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';}
+    requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true;});
+  box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false;});
+  box.addEventListener('dragstart',function(e){e.preventDefault();});
+  box.addEventListener('pointerdown',function(e){if(e.button)return;drag={x0:e.clientX,y0:e.clientY,xs:x,id:e.pointerId,on:false};moved=0;});
+  addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+    if(!drag.on){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag.on=true;box.classList.add('drag');}else if(Math.abs(dy)>10){drag=null;return;}}
+    if(drag.on){x=drag.xs+dx;moved=Math.abs(dx);}});
+  function up(){if(drag&&drag.on)setTimeout(function(){moved=0;},0);drag=null;box.classList.remove('drag');}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  box.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();}},true);})();
 
 document.querySelectorAll('a[href="card/"],a[href="privacy.html"],a[href="terms.html"]').forEach(function(a){a.href=abs(a.getAttribute('href'));});
 
@@ -877,7 +917,7 @@ function agentText(){var L=[];
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
   L.push('','## writing: ai, in my opinion','https://aiimo.substack.com');EDITIONS.forEach(function(e){L.push('- edition '+e.n+': '+e.t+'. '+e.s+' '+EDITION_BASE+e.n+'/');});
   ESSAYS.forEach(function(e){L.push('- essay: '+e[0]+' '+e[2]);});
-  L.push('','## credentials','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','',
+  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft azure certification','',
    '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
 function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;
@@ -903,14 +943,20 @@ var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1};
 Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];
   var known={};ESSAYS.forEach(function(e){known[e[2]]=1;});var haveEd={};EDITIONS.forEach(function(e){haveEd[e.n]=1;});
   var live={};((L&&L.editions_live)||[]).forEach(function(n){live[n]=1;});
+  var ek=function(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'');},edT={};
+  EDITIONS.forEach(function(e){edT[ek(e.t)]=e.n;});((L&&L.editions)||[]).forEach(function(e){if(e&&e.title)edT[ek(e.title)]=e.n;});
+  var edAdded=false;
   var posts=[].concat((L&&L.posts)||[],(S&&S.posts)||[]).sort(function(a,b){return (a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:0;});
   posts.forEach(function(p){
+    if(!p.edition&&edT[ek(p.title)])p.edition=edT[ek(p.title)];
     if(p.edition){if(haveEd[p.edition])return;haveEd[p.edition]=1;
       var url=live[p.edition]?EDITION_BASE+p.edition+'/':p.url,img=GLASS[p.edition]?'work/glass-'+p.edition+'.webp':(p.img?CDN+encodeURIComponent(p.img):'');
-      EDITIONS.unshift({n:p.edition,t:p.title,s:p.sub,img:img});
-      addTop($('eds'),'<a class="ed" data-build href="'+url+'" target="_blank" rel="noopener">'+win('edition '+p.edition,img?'<img src="'+img+'" alt="edition '+p.edition+'" loading="lazy">':'<div class="res"><b>'+esc(p.edition)+'</b></div>')+'<h4>'+esc(p.title)+'</h4><p>'+esc(p.sub||'')+'</p></a>');}
+      EDITIONS.push({n:p.edition,t:String(p.title||'').toLowerCase(),s:String(p.sub||'').toLowerCase(),img:img,u:url});edAdded=true;}
     else{if(known[p.url])return;known[p.url]=1;ESSAYS.unshift([p.title,p.sub,p.url,p.img]);
       addTop($('essays'),'<a class="essay" data-build href="'+p.url+'" target="_blank" rel="noopener">'+(p.img?'<img loading="lazy" alt="" src="'+CDN+encodeURIComponent(p.img)+'" data-raw="'+p.img+'" onerror="covFail(this)">':'')+'<span><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></span><em>read ↗</em></a>');}});
+  ((L&&L.editions)||[]).forEach(function(e){if(!e||!e.title||haveEd[e.n]||!live[e.n])return;haveEd[e.n]=1;
+    EDITIONS.push({n:e.n,t:String(e.title).toLowerCase(),s:String(e.sub||'').toLowerCase(),img:GLASS[e.n]?'work/glass-'+e.n+'.webp':'',u:e.url});edAdded=true;});
+  if(edAdded)edRender();
   setLive('posts',Math.max((L&&L.post_count)||0,EDITIONS.length+ESSAYS.length));
   if(L){var g=L.github||{};setLive('contrib',g.contributions);
     var R=g.repos||{},box=$('repos'),cards=[].slice.call(box.querySelectorAll('.card'));

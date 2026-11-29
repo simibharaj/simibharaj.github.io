@@ -129,6 +129,48 @@ def editions_live():
     return sorted(t["path"] for t in tree.get("tree", []) if t["type"] == "tree" and re.fullmatch(r"\d{2}", t["path"]))
 
 
+def edition_meta(nums):
+    """Title and line for each interactive edition, read from its own page in the aiimo repo."""
+    out = []
+    for n in nums:
+        item = {"n": n, "url": f"https://simibharaj.github.io/aiimo/{n}/"}
+        try:
+            page = get(f"https://raw.githubusercontent.com/{USER}/aiimo/main/{n}/index.html")
+        except Exception:
+            out.append(item)
+            continue
+        m = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+        raw = html.unescape(m.group(1)).strip() if m else ""
+        parts = [p.strip() for p in re.split(r"\s+[|\u00b7]\s+", raw) if p.strip()]
+        keep = [p for p in parts if not re.fullmatch(r"(edition\s*\d+|ai, in my opinion)", p, re.I)]
+        if keep:
+            item["title"] = keep[0]
+        metas = {}
+        for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+            k = re.search(r'(?:name|property)="([^"]+)"', tag)
+            c = re.search(r'content="([^"]*)"', tag)
+            if k and c:
+                metas[k.group(1).lower()] = html.unescape(c.group(1)).strip()
+        sub = metas.get("og:description") or metas.get("description")
+        if sub:
+            item["sub"] = sub
+        out.append(item)
+    return out
+
+
+def _key(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def tag_editions(posts_list, eds):
+    """A newsletter post is an edition when its title matches an edition page, whatever its link says."""
+    by_title = {_key(e["title"]): e["n"] for e in eds if e.get("title")}
+    for p in posts_list:
+        if not p.get("edition") and _key(p.get("title")) in by_title:
+            p["edition"] = by_title[_key(p["title"])]
+    return posts_list
+
+
 def main():
     try:
         with open(OUT) as f:
@@ -163,6 +205,12 @@ def main():
         out["editions_live"] = editions_live()
     except Exception as e:
         notes.append(f"editions: {e}")
+    try:
+        out["editions"] = edition_meta(out.get("editions_live", []))
+    except Exception as e:
+        notes.append(f"edition titles: {e}")
+    if out.get("editions") and out.get("posts"):
+        tag_editions(out["posts"], out["editions"])
 
     out["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out["problems"] = notes
