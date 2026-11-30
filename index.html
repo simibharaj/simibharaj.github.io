@@ -242,6 +242,7 @@ a.sysc:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--p
 .wk .left{display:flex;flex-direction:column}
 .mt{display:flex;gap:6px;flex-wrap:wrap}
 .mt i{font:500 12.5px/1 var(--f-mono);font-style:normal;background:var(--tint);padding:8px 10px;border-radius:6px}
+.wk .opens{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:end}
 .wk .open{font-weight:600;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:5px;white-space:nowrap}
 .shot{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-height:320px}
 .shot .bar{height:28px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:0 10px;flex:none}
@@ -710,7 +711,7 @@ var SITE='https://simibharaj.me/';
 /* each featured build: meta line, stats, tags, and the screens its window cycles through.
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
- {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',screens:['work/bella.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
+ {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella.webp','work/bella-demo.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
@@ -792,7 +793,7 @@ function screen(s,alt){
   return '';}
 $('featured').innerHTML=FEATURED.map(function(f,i){var n=('0'+(i+1)).slice(-2);
   return '<article class="wk" style="--i:'+i+'" data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
-    '<div class="foot"><div class="mt">'+f.tags.map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</div>'+(f.url?'<a class="open" href="'+abs(f.url)+'"'+ext(abs(f.url))+'>'+(f.url[0]==='#'?'play an edition →':'open it live ↗')+'</a>':'')+'</div></div>'+
+    '<div class="foot"><div class="mt">'+f.tags.map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</div>'+(f.url?(f.demo?'<span class="opens"><a class="open" href="'+abs(f.demo)+'"'+ext(abs(f.demo))+'>watch the walkthrough ↗</a>':'')+'<a class="open" href="'+abs(f.url)+'"'+ext(abs(f.url))+'>'+(f.url[0]==='#'?'play an edition →':'open it live ↗')+'</a>'+(f.demo?'</span>':''):'')+'</div></div>'+
     '<div class="shot'+(f.screens.every(function(x){return /\.(webp|jpe?g|png)$/.test(x);})?' imgs':'')+'"><div class="bar"><i></i><i></i><i></i><em>'+esc(f.win)+'</em></div><div class="slides">'+f.screens.map(function(s,k){return '<div class="slide'+(k?'':' cur')+'">'+screen(s,f.t)+'</div>';}).join('')+'</div>'+
     (f.screens.length>1?'<div class="dots">'+f.screens.map(function(s,k){return '<button type="button" aria-label="screen '+(k+1)+'"'+(k?'':' aria-current="true"')+'></button>';}).join('')+'</div>':'')+'</div></article>';}).join('');
 /* each screenshot window takes the shape of its first picture */
