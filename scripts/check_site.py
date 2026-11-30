@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+check_site.py: run before every push. Exits 1 if anything fails, and the push stops.
+
+It checks the site the way a visitor sees it, on a desktop screen and on an iPhone:
+  1. the page script parses (one missing brace stops every agent)
+  2. every picture a card, edition or link preview points to exists
+  3. the newest edition leads everywhere: the editions row, the play button and the newsletter card
+  4. on every page: nothing shows before an agent builds it, everything gets built,
+     no agent is left on screen after the build is done, and there are no script errors
+  5. the home page: the photo is built first and the first screen finishes within the time budget
+
+Usage, from the repo root:  python3 scripts/check_site.py
+Needs: node, python playwright, and chrome at /usr/bin/google-chrome (or CHROME=path).
+"""
+import asyncio, functools, http.server, json, os, pathlib, re, socketserver, subprocess, sys, tempfile, threading
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+PAGES = [x if x != "#home" else "" for x in os.environ["CHECK_PAGES"].split(",")] if os.environ.get("CHECK_PAGES") else ["", "#build", "#write", "#credentials", "#hire"]
+FIRST_SCREEN_BUDGET_MS = 5500
+problems = []
+
+
+def fail(msg):
+    problems.append(msg)
+    print("  FAIL  " + msg)
+
+
+def static_checks():
+    html = (ROOT / "index.html").read_text()
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
+    js = max(scripts, key=len)
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(js)
+    r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
+    os.unlink(f.name)
+    if r.returncode:
+        fail("the page script does not parse: " + (r.stderr.strip().splitlines() or ["?"])[0])
+    for ref in sorted(set(re.findall(r"work/[A-Za-z0-9_\-]+\.(?:webp|png|jpe?g)", html))):
+        if not (ROOT / ref).is_file():
+            fail("missing picture: " + ref)
+    for m in re.findall(r'(?:og:image|twitter:image)" content="https://simibharaj\.me/([^"?]+)', html):
+        if not (ROOT / m).is_file():
+            fail("link preview picture missing: " + m)
+
+
+INIT = r"""
+window.__m={viol:[],fills:0,built:[]};
+(function(){var f=CanvasRenderingContext2D.prototype.fill;CanvasRenderingContext2D.prototype.fill=function(){__m.fills++;return f.apply(this,arguments);};})();
+new MutationObserver(function(ms){ms.forEach(function(m){var e=m.target;
+  if(m.type==='attributes'&&e.hasAttribute&&e.hasAttribute('data-build')&&e.classList.contains('built')&&!e.__bt){e.__bt=performance.now();__m.built.push([(e.className||'').toString().split(' ')[0],Math.round(e.__bt)]);}});
+}).observe(document,{subtree:true,attributes:true,attributeFilter:['class']});
+setInterval(function(){if(!document.body||!document.body.classList.contains('armed'))return;
+  document.querySelectorAll('[data-build]:not(.built), .part.wait').forEach(function(el){var r=el.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight&&r.width>0&&+getComputedStyle(el).opacity>0.02)__m.viol.push((el.className||el.tagName).toString().slice(0,40));});},50);
+"""
+
+STATE = """(()=>{var vis=[...document.querySelectorAll('[data-build]')].filter(e=>{var r=e.getBoundingClientRect();return e.offsetParent!==null&&r.top<innerHeight&&r.bottom>0});
+  return {unbuilt:vis.filter(e=>!e.classList.contains('built')).length,wait:document.querySelectorAll('.part.wait').length,frames:document.querySelectorAll('.frame').length,t:performance.now()}})()"""
+
+
+async def settle(pg, limit_ms=15000):
+    for _ in range(limit_ms // 100):
+        s = await pg.evaluate(STATE)
+        if s["unbuilt"] == 0 and s["wait"] == 0 and s["frames"] == 0:
+            return s["t"]
+        await pg.wait_for_timeout(100)
+    return None
+
+
+async def check_device(p, browser, dev, base):
+    args = p.devices["iPhone 14"] if dev == "iphone" else {"viewport": {"width": 1440, "height": 900}}
+    for h in PAGES:
+        name = f"{dev} {h or '#home'}"
+        ctx = await browser.new_context(**args)
+        await ctx.add_init_script(INIT)
+        pg = await ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
+
+        async def route(r):
+            path = r.request.url.split("simibharaj.me/", 1)[1].split("?")[0].split("#")[0]
+            f = ROOT / path
+            if path and f.is_file():
+                await r.fulfill(path=str(f))
+            else:
+                await r.abort()
+
+        await pg.route("https://simibharaj.me/**", route)
+        await pg.goto(base + "/" + h, wait_until="domcontentloaded")
+        first = await settle(pg)
+        if h == "":
+            if first is None or first > FIRST_SCREEN_BUDGET_MS:
+                fail(f"{name}: first screen took {round(first) if first else 'too long'} ms (budget {FIRST_SCREEN_BUDGET_MS})")
+            order = await pg.evaluate("__m.built.map(b=>b[0])")
+            if not order or order[0] != "hme":
+                fail(f"{name}: the photo was not built first (first was {order[:1]})")
+        # scroll the whole page so every block gets built
+        height = await pg.evaluate("document.documentElement.scrollHeight")
+        y = 0
+        while y < height:
+            y += 600
+            await pg.evaluate(f"scrollTo(0,{y})")
+            await pg.wait_for_timeout(450)
+            height = await pg.evaluate("document.documentElement.scrollHeight")
+        if await settle(pg) is None:
+            fail(f"{name}: the build never finished on screen")
+        left = await pg.evaluate("[...document.querySelectorAll('[data-build]')].filter(e=>e.offsetParent!==null&&!e.classList.contains('built')).length")
+        if left:
+            fail(f"{name}: {left} blocks were never built")
+        # agents leave within a moment of finishing; none may stay on screen
+        await pg.wait_for_timeout(1000)
+        f0 = await pg.evaluate("__m.fills")
+        await pg.wait_for_timeout(1200)
+        if await pg.evaluate("__m.fills") - f0 > 0:
+            fail(f"{name}: agents were still on screen after the build was done")
+        viol = await pg.evaluate("__m.viol.length")
+        if viol:
+            ex = await pg.evaluate("__m.viol.slice(0,3)")
+            fail(f"{name}: {viol} times something showed before an agent built it {ex}")
+        if errs:
+            fail(f"{name}: script error {errs[0]}")
+        if h == "#write":
+            ed = await pg.evaluate("""(()=>{var E=(window.SITE_DATA&&SITE_DATA.editions)||[];var n=E.map(e=>e.n).sort().pop();
+              var play=(document.getElementById('playNew')||{}).textContent||'';
+              var row=document.querySelector('#edtrack .ed:not(.clone)');
+              var card=document.querySelector('.wk[data-ed] .slide img');
+              return {n:n,play:play,row:row?row.textContent:'',card:card?card.getAttribute('src'):''}})()""")
+            n = ed["n"]
+            if n and n not in ed["play"]:
+                fail(f"{name}: the play button does not show the newest edition {n}: '{ed['play']}'")
+            if n and n not in ed["row"]:
+                fail(f"{name}: the editions row does not start with edition {n}")
+            if n and f"glass-{n}" not in ed["card"]:
+                fail(f"{name}: the newsletter card does not lead with edition {n} ({ed['card']})")
+        await ctx.close()
+        print(f"  ok    {name}" if not [x for x in problems if x.startswith(name)] else f"  ...   {name}")
+
+
+async def runtime_checks(port):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        base = f"http://localhost:{port}"
+        await asyncio.gather(check_device(p, b, "desktop", base), check_device(p, b, "iphone", base))
+        await b.close()
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def main():
+    print("checking the site before push")
+    static_checks()
+    httpd = serve()
+    try:
+        asyncio.run(runtime_checks(httpd.server_address[1]))
+    finally:
+        httpd.shutdown()
+    if problems:
+        print(f"\n{len(problems)} problem(s). nothing should be pushed until these pass.")
+        sys.exit(1)
+    print("\nall checks passed.")
+
+
+if __name__ == "__main__":
+    main()
