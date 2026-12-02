@@ -104,7 +104,7 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-left:1px solid var(--line);margin-top:10px}
 .tiles>a{padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none}
 .tiles b{display:block;font:400 clamp(44px,5vw,80px)/.9 var(--f-disp)}
-.tiles .subt b{color:var(--pink)}
+.tiles .hot b{color:var(--pink)}
 @media (min-width:1100px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles b{font-size:clamp(44px,4.4vw,68px)}}
 .tiles span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
 @media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tiles>a{padding:14px 12px 13px}.tiles b{font-size:clamp(30px,10vw,44px)}.tiles span{font-size:13.5px}}
@@ -489,12 +489,12 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
       </div>
     </div>
     <div class="tiles" data-build>
-      <a href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
-      <a href="#build"><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses →</span></a>
-      <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+" data-k>0</b><span>hours building with ai →</span></a>
       <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+" data-k>0</b><span>prompts written and tested →</span></a>
+      <a class="hot" href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
       <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="227" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
+      <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
+      <a href="#build"><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses →</span></a>
     </div>
   </section>
 
