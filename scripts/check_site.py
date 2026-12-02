@@ -5,7 +5,8 @@ check_site.py: run before every push. Exits 1 if anything fails, and the push st
 It checks the site the way a visitor sees it, on a desktop screen and on an iPhone:
   1. the page script parses (one missing brace stops every agent)
   2. every picture a card, edition or link preview points to exists, and every embedded form is allowed to load
-  3. the newest edition leads everywhere: the editions row, the play button and the newsletter card
+  3. the newest edition leads everywhere: the editions row, the play button and the newsletter card,
+     and no subscriber number is typed in by hand (they all follow data/site.json, which the weekly updater writes)
   4. on every page: nothing shows before an agent builds it, everything gets built,
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
@@ -48,6 +49,15 @@ def static_checks():
         for src in re.findall(r'<iframe[^>]*?(?:data-src|src)="(https://[^/"]+)', html):
             if src not in allowed:
                 fail("an embedded frame is blocked by the site's security policy: " + src)
+    # a subscriber number typed into the copy would go stale the first week the live number changes
+    for m in re.finditer(r"(\d[\d,]*\+?)(?:\s+|',\s*')(?:newsletter\s+)?subscribers(?!',\s*'subs')", html):
+        fail("a subscriber number is typed in by hand (line %d: %s); use data-live=\"subs\" so the weekly update reaches it" % (html.count("\n", 0, m.start()) + 1, m.group(0)))
+    try:
+        subs = json.loads((ROOT / "data/site.json").read_text())["counts"]["subs"]
+        if not (isinstance(subs, int) and subs > 0):
+            fail("data/site.json counts.subs is not a positive whole number: %r" % (subs,))
+    except Exception as e:
+        fail("data/site.json does not read: %s" % e)
     for m in re.findall(r'(?:og:image|twitter:image)" content="https://simibharaj\.me/([^"?]+)', html):
         if not (ROOT / m).is_file():
             fail("link preview picture missing: " + m)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hash==='#card')location.replace('/card/');</script>
-<meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io https://aiimo.substack.com">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>simi bharaj · forward deployed engineer</title>
 <meta name="description" content="simi bharaj's portfolio. forward deployed engineer. making intelligence operational. 90+ builds, a weekly newsletter you can play, and how to work with her.">
@@ -439,15 +439,24 @@ body.agent #swarm,body.agent .hud{display:none}
 .tiles .subt em{font-style:normal;font-weight:700;color:var(--pink);white-space:nowrap}
 .nl{border:1.5px solid var(--ink);border-radius:16px;padding:22px 20px 20px;width:min(460px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;box-shadow:8px 8px 0 var(--pink);background:#fff;color:var(--ink)}
 .nl::backdrop{background:rgba(20,20,20,.4)}
-.nl .kick{margin:2px 44px 16px 0}
+.nl .kick{margin:2px 44px 10px 0}
+.nlh{font:400 clamp(44px,10vw,60px)/.88 var(--f-disp);text-transform:uppercase;margin:0 0 12px}
+.nlsub{margin:0 0 20px;font-size:16px;line-height:1.45;color:var(--ink);max-width:36ch}
+.nlrow{display:flex;align-items:center;gap:12px;min-height:64px;padding:9px 10px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;margin:0 0 10px;transition:background .2s,transform .2s}
+a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
+.nlic{flex:none;width:40px;height:40px;border-radius:50%;background:#ffe4f0;color:var(--pink);display:grid;place-items:center}
+.nlic svg,.nlic img{width:21px;height:21px}
+.nlt{flex:1;font-weight:600;font-size:16px}
+.nlar{flex:none;font-size:18px;padding-right:6px}
+.nlmail input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px var(--f-body);color:var(--ink);padding:10px 0}
+.nlmail input::placeholder{color:#9a958f}
+.nlmail:focus-within{background:#fff1f7}
+.nlmail.bad{border-color:#d81b60;box-shadow:0 0 0 3px rgba(216,27,96,.14)}
+.nlgo{flex:none;border:0;border-radius:10px;background:var(--pink);color:#fff;font:600 15px var(--f-body);padding:12px 16px;cursor:pointer}
+.nlgo:hover{background:#e93f88}
+.nlok{margin:-2px 0 12px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.nlfoot{margin:8px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
 .nlx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 30px/1 var(--f-body);color:var(--ink);cursor:pointer}
-.nlfree{margin:-6px 0 16px;font-size:16px;color:var(--ink)}
-.nlo{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px}
-.nlo b{font-weight:600;font-size:16px}
-.nlo span{color:var(--soft);font-size:14px}
-.nl iframe{display:block;width:100%;height:300px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:18px}
-.nlb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nlb .btn{justify-content:center}
 .tiles .subt:hover em{text-decoration:underline}
 </style>
 </head>
@@ -476,7 +485,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
       <div class="hbot">
         <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
-        <div class="btns" data-build><a class="btn solid nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">sign up for my newsletter</a><a class="btn" href="#build">see the work</a><a class="btn" href="#credentials">see my credentials</a></div>
+        <div class="btns" data-build><a class="btn solid nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">get on the list</a><a class="btn" href="#build">see the work</a><a class="btn" href="#credentials">see my credentials</a></div>
       </div>
     </div>
     <div class="tiles" data-build>
@@ -485,7 +494,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+" data-k>0</b><span>hours building with ai →</span></a>
       <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+" data-k>0</b><span>prompts written and tested →</span></a>
-      <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="226" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
+      <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="227" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
     </div>
   </section>
 
@@ -563,7 +572,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <h2 class="disp" data-build data-type>i write<br><em>every week.</em></h2>
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
-        <p class="subs" data-build><b data-count="226" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
+        <p class="subs" data-build><b data-count="227" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
         <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn" href="https://www.linkedin.com/newsletters/ai-in-my-opinion-7518478320943071232/" target="_blank" rel="noopener">subscribe on linkedin</a></div>
       </div>
     </div>
@@ -626,7 +635,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <div data-build><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped</span></div>
       <div data-build><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses</span></div>
       <div data-build><b data-count="60" data-suffix="+" data-live="agents">0</b><span>ai agents and workflows built and run</span></div>
-      <div data-build><b data-count="226" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
+      <div data-build><b data-count="227" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
       <div data-build><b data-live="businesses" data-count="9">0</b><span>businesses started from scratch</span></div>
       <div data-build><b data-live="brands" data-count="15">0</b><span>brands i grew engagement for</span></div>
       <div data-build><b data-live="platforms" data-count="10">0</b><span>platforms i've grown them on</span></div>
@@ -719,12 +728,18 @@ body.agent #swarm,body.agent .hud{display:none}
 
 <dialog class="nl" id="nlDlg" aria-labelledby="nlT">
   <button class="nlx" type="button" aria-label="close">×</button>
-  <div class="kick" id="nlT">sign up for my newsletter</div>
-  <p class="nlfree">it's free. pick how you want it.</p>
-  <p class="nlo"><b>by email</b><span>no account needed.</span></p>
-  <iframe title="sign up by email" data-src="https://aiimo.substack.com/embed" scrolling="no"></iframe>
-  <p class="nlo"><b>or subscribe on</b></p>
-  <div class="nlb"><a class="btn" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">linkedin ↗</a><a class="btn" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">substack ↗</a></div>
+  <div class="kick">ai, in my opinion</div>
+  <h3 class="nlh" id="nlT">you're invited.</h3>
+  <p class="nlsub">the ai news worth knowing for people who build things, plus one skill you practice every week.</p>
+  <form class="nlrow nlmail" id="nlForm" novalidate>
+    <span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.2l8 5.8 8-5.8"/></svg></span>
+    <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="your email" required>
+    <button class="nlgo" type="submit">subscribe</button>
+  </form>
+  <p class="nlok" id="nlOk" aria-live="polite" hidden>one more tap. hit subscribe on the page that just opened and you're in.</p>
+  <a class="nlrow" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.6 19c.8-3 3-4.6 5.4-4.6s4.6 1.6 5.4 4.6"/><circle cx="17" cy="9.6" r="2.3"/><path d="M15.6 14.7c2.2.2 3.9 1.6 4.7 4.1"/></svg></span><span class="nlt">subscribe on linkedin</span><span class="nlar">↗</span></a>
+  <a class="nlrow" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener"><span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span><span class="nlt">subscribe on substack</span><span class="nlar">↗</span></a>
+  <p class="nlfoot">always free.</p>
 </dialog>
 
 <script>
@@ -744,7 +759,7 @@ var FEATURED=[
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
  {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
  {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['sourcing agent','medical imaging'],url:'https://ecotechmed.com',screens:['work/scout.webp','work/scout-2.webp'],win:'imaging deal scout'},
- {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['226+','subscribers']],tags:['interactive editions','writing'],url:'#write',screens:'editions',win:'ai, in my opinion'}
+ {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['227+','subscribers','subs']],tags:['interactive editions','writing'],url:'#write',screens:'editions',win:'ai, in my opinion'}
 ];
 var MORE=[
  {t:'the rep dashboard',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.'},
@@ -822,7 +837,7 @@ function screen(s,alt){
 function edShots(){return EDITIONS.slice().sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;}).map(function(e){return e.img;}).filter(function(x){return x&&/\.(webp|jpe?g|png)$/.test(x);});}
 FEATURED.forEach(function(f){if(f.screens==='editions'){f.ed=true;f.screens=edShots();}});
 $('featured').innerHTML=FEATURED.map(function(f,i){var n=('0'+(i+1)).slice(-2);
-  return '<article class="wk" style="--i:'+i+'"'+(f.ed?' data-ed':'')+' data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
+  return '<article class="wk" style="--i:'+i+'"'+(f.ed?' data-ed':'')+' data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b'+(s[2]?' data-livetext="'+s[2]+'"'+(/\+$/.test(s[0])?' data-suffix="+"':''):'')+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
     '<div class="foot"><div class="mt">'+f.tags.map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</div>'+(f.url?(f.demo?'<span class="opens"><a class="open" href="'+abs(f.demo)+'"'+ext(abs(f.demo))+'>watch the walkthrough ↗</a>':'')+'<a class="open" href="'+abs(f.url)+'"'+ext(abs(f.url))+'>'+(f.url[0]==='#'?'play an edition →':'open it live ↗')+'</a>'+(f.demo?'</span>':''):'')+'</div></div>'+
     '<div class="shot'+(f.screens.every(function(x){return /\.(webp|jpe?g|png)$/.test(x);})?' imgs':'')+'"><div class="bar"><i></i><i></i><i></i><em>'+esc(f.win)+'</em></div><div class="slides">'+f.screens.map(function(s,k){return '<div class="slide'+(k?'':' cur')+'">'+screen(s,f.t)+'</div>';}).join('')+'</div>'+
     (f.screens.length>1?'<div class="dots">'+f.screens.map(function(s,k){return '<button type="button" aria-label="screen '+(k+1)+'"'+(k?'':' aria-current="true"')+'></button>';}).join('')+'</div>':'')+'</div></article>';}).join('');
@@ -1046,9 +1061,10 @@ addEventListener('hashchange',route);route();
 
 /* ---- human / agent ---- */
 function agentText(){var L=[];
+  function nv(k){var b=document.querySelector('[data-live="'+k+'"]');return b?(+b.getAttribute('data-count')).toLocaleString()+(b.getAttribute('data-suffix')||''):'';}
   L.push('# simi bharaj','forward deployed engineer. making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
-   '## numbers','- 90+ builds shipped','- 72 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 226+ newsletter subscribers','- 7+ years in healthcare sales','',
+   '## numbers','- '+nv('builds')+' builds shipped','- '+nv('sites')+' custom websites for tampa businesses','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested','- '+nv('subs')+' newsletter subscribers','- '+nv('years')+' years in healthcare sales','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
@@ -1065,13 +1081,15 @@ $('mHuman').addEventListener('click',function(){setMode(false);});$('mAgent').ad
 
 /* ============ live layer ============
    data/live.json: refreshed every day by the "live data" GitHub Action (contributions, repo activity, newsletter posts).
-   data/site.json: kept current by Simi's weekly Polar agent (subscriber and agent counts, posts if the feed is blocked).
-   If either file is missing, the numbers written above stay as they are. Numbers only ever go up. */
+   data/site.json: counts edited by hand, except subs, which her weekly scheduled updater writes (linkedin + substack total).
+   If either file is missing, the numbers written above stay as they are. Numbers only ever go up, except subscribers,
+   which follow the weekly total exactly so the site never claims more readers than she has. */
 (function(){
 function ago(iso){var d=Math.floor((Date.now()-Date.parse(iso))/864e5);return d<=0?'today':d===1?'yesterday':d<30?d+'d ago':Math.floor(d/30)+'mo ago';}
-function setLive(key,n){if(typeof n!=='number'||!isFinite(n))return;
-  document.querySelectorAll('[data-live="'+key+'"]').forEach(function(b){if(n<+b.getAttribute('data-count'))return;b.setAttribute('data-count',n);
-    var host=b.closest('[data-build]');if(!host||host.classList.contains('built'))b.textContent=fmtCount(b,n);});}
+function setLive(key,n,exact){if(typeof n!=='number'||!isFinite(n)||(exact&&!(n>0)))return;
+  document.querySelectorAll('[data-live="'+key+'"]').forEach(function(b){if(!exact&&n<+b.getAttribute('data-count'))return;b.setAttribute('data-count',n);
+    var host=b.closest('[data-build]');if(!host||host.classList.contains('built'))b.textContent=fmtCount(b,n);});
+  document.querySelectorAll('[data-livetext="'+key+'"]').forEach(function(b){b.textContent=n.toLocaleString()+(b.getAttribute('data-suffix')||'');});}
 function adopt(el){if(N&&typeof io!=='undefined'&&io)io.observe(el);else build(el);}
 function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;var el=t.firstChild;box.insertBefore(el,box.firstChild);adopt(el);return el;}
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
@@ -1100,7 +1118,7 @@ Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function
     cards.forEach(function(c){var nm=c.getAttribute('href').split('/').pop(),r=R[nm];c._t=r&&r.pushed?Date.parse(r.pushed):0;
       if(r&&r.pushed&&Date.now()-c._t<21*864e5){var sm=c.querySelector('small');if(sm)sm.innerHTML+=' · updated '+ago(r.pushed);}});
     cards.sort(function(a,b){return b._t-a._t;}).forEach(function(c){box.appendChild(c);});}
-  if(S){var c=S.counts||{};Object.keys(c).forEach(function(k){setLive(k,c[k]);});}
+  if(S){var c=S.counts||{};Object.keys(c).forEach(function(k){setLive(k,c[k],k==='subs');});}
 });
 })();
 
@@ -1127,8 +1145,12 @@ function msg(){function v(n){return $(n).value||$(n).placeholder;}var k=$('ways'
 function copy(){var t=msg();try{navigator.clipboard.writeText(t).then(function(){$('out').textContent='copied. paste it into my linkedin messages.';},function(){$('out').textContent=t;});}catch(e){$('out').textContent=t;}}
 $('send').addEventListener('click',copy);$('copyBtn').addEventListener('click',copy);
 $('mailBtn').addEventListener('click',function(){var a=M[1]+'.'+M[0]+'@'+M[2];$('mailOut').innerHTML='<a href="mailto:'+a+'">'+a+'</a>';});
-(function(){var d=$('nlDlg');if(!d||typeof d.showModal!=='function')return;var f=d.querySelector('iframe');
-  document.querySelectorAll('.nlopen').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(f&&!f.getAttribute('src'))f.src=f.dataset.src;d.showModal();});});
+(function(){var d=$('nlDlg');if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('.nlopen').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();d.showModal();});});
+  /* the email row hands the address to her substack signup, already filled in, so every signup really lands on her list */
+  var fm=$('nlForm');fm.addEventListener('submit',function(e){e.preventDefault();var v=fm.email.value.trim();
+    var ok=$('nlOk');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){fm.classList.add('bad');ok.textContent='check that email and try again.';ok.hidden=false;fm.email.focus();return;}
+    fm.classList.remove('bad');window.open('https://aiimo.substack.com/subscribe?email='+encodeURIComponent(v),'_blank','noopener');ok.textContent="one more tap. hit subscribe on the page that just opened and you're in.";ok.hidden=false;});
   d.querySelector('.nlx').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});})();
 $('telBtn').addEventListener('click',function(){var a=T.join('-');$('telOut').innerHTML='<a href="tel:+1'+T.join('')+'">'+a+'</a>';});
