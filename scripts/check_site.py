@@ -4,11 +4,12 @@ check_site.py: run before every push. Exits 1 if anything fails, and the push st
 
 It checks the site the way a visitor sees it, on a desktop screen and on an iPhone:
   1. the page script parses (one missing brace stops every agent)
-  2. every picture a card, edition or link preview points to exists
+  2. every picture a card, edition or link preview points to exists, and every embedded form is allowed to load
   3. the newest edition leads everywhere: the editions row, the play button and the newsletter card
   4. on every page: nothing shows before an agent builds it, everything gets built,
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
+  6. every page builds in reading order: top to bottom, left to right (the sliding editions row moves by design and is skipped)
 
 Usage, from the repo root:  python3 scripts/check_site.py
 Needs: node, python playwright, and chrome at /usr/bin/google-chrome (or CHROME=path).
@@ -40,6 +41,13 @@ def static_checks():
     for ref in sorted(set(re.findall(r"work/[A-Za-z0-9_\-]+\.(?:webp|png|jpe?g)", html))):
         if not (ROOT / ref).is_file():
             fail("missing picture: " + ref)
+    # every embedded frame must be allowed by the page's own security policy, or it shows "this content is blocked"
+    csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', html)
+    allowed = re.search(r"frame-src ([^;]*)", csp.group(1)).group(1).split() if csp and "frame-src" in csp.group(1) else None
+    if allowed is not None:
+        for src in re.findall(r'<iframe[^>]*?(?:data-src|src)="(https://[^/"]+)', html):
+            if src not in allowed:
+                fail("an embedded frame is blocked by the site's security policy: " + src)
     for m in re.findall(r'(?:og:image|twitter:image)" content="https://simibharaj\.me/([^"?]+)', html):
         if not (ROOT / m).is_file():
             fail("link preview picture missing: " + m)
@@ -49,7 +57,7 @@ INIT = r"""
 window.__m={viol:[],fills:0,built:[]};
 (function(){var f=CanvasRenderingContext2D.prototype.fill;CanvasRenderingContext2D.prototype.fill=function(){__m.fills++;return f.apply(this,arguments);};})();
 new MutationObserver(function(ms){ms.forEach(function(m){var e=m.target;
-  if(m.type==='attributes'&&e.hasAttribute&&e.hasAttribute('data-build')&&e.classList.contains('built')&&!e.__bt){e.__bt=performance.now();__m.built.push([(e.className||'').toString().split(' ')[0],Math.round(e.__bt)]);}});
+  if(m.type==='attributes'&&e.hasAttribute&&e.hasAttribute('data-build')&&e.classList.contains('built')&&!e.__bt){e.__bt=performance.now();__m.built.push([(e.className||'').toString().split(' ')[0],Math.round(e.__bt)]);(__m.els=__m.els||[]).push(e);}});
 }).observe(document,{subtree:true,attributes:true,attributeFilter:['class']});
 setInterval(function(){if(!document.body||!document.body.classList.contains('armed'))return;
   document.querySelectorAll('[data-build]:not(.built), .part.wait').forEach(function(el){var r=el.getBoundingClientRect();
@@ -96,6 +104,12 @@ async def check_device(p, browser, dev, base):
             order = await pg.evaluate("__m.built.map(b=>b[0])")
             if not order or order[0] != "hme":
                 fail(f"{name}: the photo was not built first (first was {order[:1]})")
+        # the first screen must build in reading order
+        seq = await pg.evaluate("(__m.els||[]).filter(e=>!e.closest('#edtrack')).map(e=>{var r=e.getBoundingClientRect();return [(e.className||'').toString().split(' ')[0],0,Math.round(r.top+scrollY),Math.round(r.left)]})")
+        for a, b in zip(seq, seq[1:]):
+            if b[2] + 12 < a[2] or (abs(b[2] - a[2]) <= 12 and b[3] + 4 < a[3]):
+                fail(f"{name}: built out of order, {b[0]} (y{b[2]}) came after {a[0]} (y{a[2]})")
+                break
         # scroll the whole page so every block gets built
         height = await pg.evaluate("document.documentElement.scrollHeight")
         y = 0

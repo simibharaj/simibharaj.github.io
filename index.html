@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hash==='#card')location.replace('/card/');</script>
-<meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io https://aiimo.substack.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>simi bharaj · forward deployed engineer</title>
 <meta name="description" content="simi bharaj's portfolio. forward deployed engineer. making intelligence operational. 90+ builds, a weekly newsletter you can play, and how to work with her.">
@@ -106,7 +106,7 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .tiles b{display:block;font:400 clamp(44px,5vw,80px)/.9 var(--f-disp)}
 .tiles a:first-child b{color:var(--pink)}
 .tiles span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
-@media (max-width:640px){.tiles>a{padding:14px 10px 12px}.tiles b{font-size:clamp(26px,8.4vw,44px)}.tiles span{font-size:13.5px}}
+@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tiles>a{padding:14px 12px 13px}.tiles b{font-size:clamp(30px,10vw,44px)}.tiles span{font-size:13.5px}}
 .tiles a:hover span{color:var(--ink)}
 
 /* ---------- 01 · who's here (avi-style routing rows) ---------- */
@@ -350,6 +350,8 @@ a.mrow:hover h4{color:var(--pink)}
 .feat{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:30px;padding:clamp(20px,2.6vw,30px);border:1.5px solid var(--ink);border-left:8px solid var(--pink);border-radius:12px;box-shadow:8px 8px 0 var(--pink);background:#fff}
 .feat .fk{display:block;font:600 12.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
 .feat b{display:block;font:400 clamp(30px,4.2vw,60px)/.95 var(--f-disp);text-transform:uppercase}
+.feat .credly{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
+.feat .credly:hover{color:var(--pink)}
 .cgroups{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
 .clist{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .clist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -431,10 +433,21 @@ body.agent #swarm,body.agent .hud{display:none}
   .hbot{display:contents}
   .hbot .roles{grid-column:2;grid-row:2;align-self:end;font-size:14px;line-height:1.3}
   .hbot .roles .nw{white-space:normal}
-  .hbot .btns{grid-column:1/-1;grid-row:3;margin-top:24px;display:grid;gap:10px}
-  .hbot .btns .btn{justify-content:center;min-height:50px;padding:0 18px}}
+  .hbot .btns{grid-column:1/-1;grid-row:3;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hbot .btns .btn{justify-content:center;min-height:50px;padding:0 10px;font-size:15px;white-space:nowrap}
+  .hbot .btns .btn.solid{grid-column:1/-1;font-size:16px}}
 @media (max-width:370px){.hrow>h1{font-size:16vw}.hbot .roles{font-size:13px}}
 .tiles .subt em{font-style:normal;font-weight:700;color:var(--pink);white-space:nowrap}
+.nl{border:1.5px solid var(--ink);border-radius:16px;padding:22px 20px 20px;width:min(460px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;box-shadow:8px 8px 0 var(--pink);background:#fff;color:var(--ink)}
+.nl::backdrop{background:rgba(20,20,20,.4)}
+.nl .kick{margin:2px 44px 16px 0}
+.nlx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 30px/1 var(--f-body);color:var(--ink);cursor:pointer}
+.nlo{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px}
+.nlo b{font-weight:600;font-size:16px}
+.nlo span{color:var(--soft);font-size:14px}
+.nl iframe{display:block;width:100%;height:300px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:18px}
+.nlb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nlb .btn{justify-content:center}
 .tiles .subt:hover em{text-decoration:underline}
 </style>
 </head>
@@ -463,13 +476,16 @@ body.agent #swarm,body.agent .hud{display:none}
       <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
       <div class="hbot">
         <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
-        <div class="btns" data-build><a class="btn solid" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">sign up for my newsletter</a><a class="btn" href="#build">see the work</a></div>
+        <div class="btns" data-build><a class="btn solid nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">sign up for my newsletter</a><a class="btn" href="#build">see the work</a><a class="btn" href="#credentials">see my credentials</a></div>
       </div>
     </div>
     <div class="tiles" data-build>
       <a href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+">0</b><span>hours building with ai →</span></a>
-      <a class="subt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
+      <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+">0</b><span>prompts written and tested →</span></a>
+      <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
+      <a href="#build"><b data-live="sites" data-count="66">0</b><span>custom websites for tampa businesses →</span></a>
+      <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
     </div>
   </section>
 
@@ -569,7 +585,7 @@ body.agent #swarm,body.agent .hud{display:none}
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
     <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
     <div class="feat" data-build>
-      <div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b></div>
+      <div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a></div>
       <div class="cs"><em class="st ok">passed</em><small>nov 2026</small></div>
     </div>
     <div class="cgroups">
@@ -700,6 +716,15 @@ body.agent #swarm,body.agent .hud{display:none}
   <span>simi bharaj · tampa</span>
   <nav><a href="https://linkedin.com/in/simibharaj" target="_blank" rel="noopener">linkedin</a><a href="https://aiimo.substack.com" target="_blank" rel="noopener">newsletter</a><a href="https://github.com/simibharaj" target="_blank" rel="noopener">github</a><a href="https://instagram.com/_simisim" target="_blank" rel="noopener">instagram</a><a href="privacy.html">privacy</a><a href="terms.html">terms</a></nav>
 </footer>
+
+<dialog class="nl" id="nlDlg" aria-labelledby="nlT">
+  <button class="nlx" type="button" aria-label="close">×</button>
+  <div class="kick" id="nlT">sign up for my newsletter</div>
+  <p class="nlo"><b>by email</b><span>no account needed.</span></p>
+  <iframe title="sign up by email" data-src="https://aiimo.substack.com/embed" scrolling="no"></iframe>
+  <p class="nlo"><b>or subscribe on</b></p>
+  <div class="nlb"><a class="btn" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">linkedin ↗</a><a class="btn" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener">substack ↗</a></div>
+</dialog>
 
 <script>
 (function(){
@@ -900,8 +925,10 @@ function tagFor(el){var c=el.querySelector('[data-count]'),h=el.querySelector('h
   return '<Copy />';}
 document.querySelectorAll('[data-build]').forEach(function(el){el.setAttribute('data-tag',tagFor(el));});
 
-function typeIn(el){var h=el.innerHTML,tmp=document.createElement('div');tmp.innerHTML=h;var txt=tmp.textContent,n=0;el.classList.add('caret');el.textContent='';
-  var iv=setInterval(function(){n+=Math.max(1,Math.round(txt.length/22));if(n>=txt.length){clearInterval(iv);el.innerHTML=h;el.classList.remove('caret');return;}el.textContent=txt.slice(0,n);},28);}
+function typeIn(el){var h=el.innerHTML,tmp=document.createElement('div');tmp.innerHTML=h;var txt=tmp.textContent,n=0;
+  /* the heading keeps its full height while it types, so nothing around it jumps */
+  el.style.minHeight=el.offsetHeight+'px';el.classList.add('caret');el.textContent='';
+  var iv=setInterval(function(){n+=Math.max(1,Math.round(txt.length/22));if(n>=txt.length){clearInterval(iv);el.innerHTML=h;el.classList.remove('caret');el.style.minHeight='';return;}el.textContent=txt.slice(0,n);},28);}
 function countUp(el){var to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'',t0=performance.now();
   (function f(t){var k=Math.min(1,(t-t0)/800);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k).toLocaleString()+suf;if(k<1)requestAnimationFrame(f);})(t0);}
 /* staged: the pieces stay hidden and each one lands when an agent's cursor reaches it */
@@ -931,7 +958,9 @@ function hud(){var n=0;for(var i=0;i<A.length;i++)if(A[i].job)n++;$('hudN').text
 if(!N){document.body.classList.remove('armed');document.querySelectorAll('[data-build]').forEach(build);}
 hud();
 
-var busy=new Set(),jobs=[],q=[],qt=null;function kick(){if(!running&&N){running=true;requestAnimationFrame(tick);}}
+var busy=new Set(),jobs=[],q=[],qt=null,jseq=0;
+/* agents map the page once the fonts are in, so every frame lands where its block ends up (never waits more than 0.7s) */
+var fontsOk=!document.fonts;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fontsOk=true;});setTimeout(function(){fontsOk=true;},700);function kick(){if(!running&&N){running=true;requestAnimationFrame(tick);}}
 function log(s){$('hudLog').textContent=s;}
 function rect(el){var r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};}
 function dispatch(el){if(el.classList.contains('built')||busy.has(el))return;var R=rect(el);
@@ -940,7 +969,7 @@ function dispatch(el){if(el.classList.contains('built')||busy.has(el))return;var
   busy.add(el);var lead=team[0];
   var f=document.createElement('div');f.className='frame';f.style.setProperty('--c',lead.c);f.style.left=R.x+'px';f.style.top=R.y+'px';f.style.width='0px';f.style.height='0px';
   f.innerHTML='<i></i><i></i><i></i><i></i><b>agent-'+lead.id+' · '+lead.role+'</b>';document.body.appendChild(f);
-  var job={el:el,R:R,f:f,team:team,lead:lead,phase:0,t0:0};team.forEach(function(a){a.job=job;});
+  var job={el:el,R:R,f:f,team:team,lead:lead,phase:0,t0:0,seq:++jseq};team.forEach(function(a){a.job=job;});
   lead.tx=R.x;lead.ty=R.y;team.slice(1).forEach(function(a,i){a.tx=R.x+R.w*(i+1)/team.length;a.ty=R.y-14;});
   jobs.push(job);log('agent-'+lead.id+' · '+lead.role+' → '+((el.innerText||'').trim().split(/\s+/).slice(0,4).join(' ')||'section'));
   setTimeout(function(){if(busy.has(el))end(job,true);},3600);hud();kick();}
@@ -953,7 +982,8 @@ function stepJob(job,t){var R=job.R,L=job.lead;
   if(job.phase===0){if(Math.hypot(L.x-R.x,L.y-R.y)<14){job.phase=1;job.t0=t;}}
   else if(job.phase===1){var k=Math.min(1,(t-job.t0)/380);k=1-Math.pow(1-k,3);var w=R.w*k,h=R.h*k;
     job.f.style.width=w+'px';job.f.style.height=h+'px';L.tx=R.x+w;L.ty=R.y+h;L.x=L.tx;L.y=L.ty;
-    if(k>=1){job.phase=2;job.t0=t;job.parts=build(job.el,true);job.pi=0;job.placed=0;
+    /* a block's content waits until every block dispatched before it has started showing, so the page reads top to bottom */
+    if(k>=1){if(jobs.some(function(o){return o!==job&&o.seq<job.seq&&o.phase<2;}))return;job.phase=2;job.t0=t;job.parts=build(job.el,true);job.pi=0;job.placed=0;
       job.team.forEach(function(a,i){a.p=null;a.tx=R.x+R.w*((i+.5)/job.team.length);a.ty=R.y+R.h*(.25+.5*((i*37)%10)/10);});}}
   else if(job.phase===2){
     if(job.parts&&job.parts.length){
@@ -970,8 +1000,10 @@ if(N){
     /* her photo is always built first; everything else waits for it */
     var me=document.querySelector('.hme');
     if(me&&!me.classList.contains('built')&&me.offsetParent!==null){if(!busy.has(me)){var i=q.indexOf(me);if(i>=0)q.splice(i,1);dispatch(me);}qt=setTimeout(pump,70);return;}
+    if(!fontsOk){qt=setTimeout(pump,50);return;}
     if(jobs.length>=4){qt=setTimeout(pump,70);return;}
     /* what is on screen right now goes first; anything already scrolled past is finished without a show */
+    q.sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return Math.abs(ra.top-rb.top)>12?ra.top-rb.top:ra.left-rb.left;});
     var pick=-1;for(var i=0;i<q.length;i++){var r=q[i].getBoundingClientRect();if(r.bottom<0){build(q[i]);q.splice(i,1);i--;continue;}if(pick<0&&r.top<innerHeight&&r.bottom>0)pick=i;}
     var el=q.length?q.splice(pick<0?0:pick,1)[0]:null;if(el&&el.offsetParent!==null)dispatch(el);if(q.length)qt=setTimeout(pump,70);};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
@@ -1020,7 +1052,7 @@ function agentText(){var L=[];
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
   L.push('','## writing: ai, in my opinion','https://aiimo.substack.com');EDITIONS.forEach(function(e){L.push('- edition '+e.n+': '+e.t+'. '+e.s+' '+EDITION_BASE+e.n+'/');});
   ESSAYS.forEach(function(e){L.push('- essay: '+e[0]+' '+e[2]);});
-  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)','',
+  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)','',
    '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
 function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;
@@ -1093,6 +1125,10 @@ function msg(){function v(n){return $(n).value||$(n).placeholder;}var k=$('ways'
 function copy(){var t=msg();try{navigator.clipboard.writeText(t).then(function(){$('out').textContent='copied. paste it into my linkedin messages.';},function(){$('out').textContent=t;});}catch(e){$('out').textContent=t;}}
 $('send').addEventListener('click',copy);$('copyBtn').addEventListener('click',copy);
 $('mailBtn').addEventListener('click',function(){var a=M[1]+'.'+M[0]+'@'+M[2];$('mailOut').innerHTML='<a href="mailto:'+a+'">'+a+'</a>';});
+(function(){var d=$('nlDlg');if(!d||typeof d.showModal!=='function')return;var f=d.querySelector('iframe');
+  document.querySelectorAll('.nlopen').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(f&&!f.getAttribute('src'))f.src=f.dataset.src;d.showModal();});});
+  d.querySelector('.nlx').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});})();
 $('telBtn').addEventListener('click',function(){var a=T.join('-');$('telOut').innerHTML='<a href="tel:+1'+T.join('')+'">'+a+'</a>';});
 })();
 </script>
