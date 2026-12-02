@@ -104,7 +104,8 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-left:1px solid var(--line);margin-top:10px}
 .tiles>a{padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none}
 .tiles b{display:block;font:400 clamp(44px,5vw,80px)/.9 var(--f-disp)}
-.tiles a:first-child b{color:var(--pink)}
+.tiles .subt b{color:var(--pink)}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles b{font-size:clamp(44px,4.4vw,68px)}}
 .tiles span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
 @media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tiles>a{padding:14px 12px 13px}.tiles b{font-size:clamp(30px,10vw,44px)}.tiles span{font-size:13.5px}}
 .tiles a:hover span{color:var(--ink)}
@@ -417,8 +418,6 @@ body.agent #swarm,body.agent .hud{display:none}
 /* hero: photo on the left. name lines up with the top of the photo, title and buttons with the bottom */
 .hero{min-height:0;align-content:start;padding-top:clamp(128px,15vh,150px);padding-bottom:clamp(24px,3vh,40px);gap:clamp(30px,4vh,44px)}
 .hero+section{padding-top:clamp(36px,5vh,56px)}
-.hbot .btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
-.hbot .btn.solid:hover{background:#2a2a2a;border-color:#2a2a2a}
 .hrow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(28px,3.4vw,56px);row-gap:20px}
 .hme{grid-column:1;grid-row:1/3;margin:0;height:min(62svh,580px);aspect-ratio:.84;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
 .hme img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;user-select:none}
@@ -442,6 +441,7 @@ body.agent #swarm,body.agent .hud{display:none}
 .nl::backdrop{background:rgba(20,20,20,.4)}
 .nl .kick{margin:2px 44px 16px 0}
 .nlx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 30px/1 var(--f-body);color:var(--ink);cursor:pointer}
+.nlfree{margin:-6px 0 16px;font-size:16px;color:var(--ink)}
 .nlo{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px}
 .nlo b{font-weight:600;font-size:16px}
 .nlo span{color:var(--soft);font-size:14px}
@@ -481,11 +481,11 @@ body.agent #swarm,body.agent .hud{display:none}
     </div>
     <div class="tiles" data-build>
       <a href="#build"><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped →</span></a>
-      <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+">0</b><span>hours building with ai →</span></a>
-      <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+">0</b><span>prompts written and tested →</span></a>
+      <a href="#build"><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses →</span></a>
       <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
-      <a href="#build"><b data-live="sites" data-count="66">0</b><span>custom websites for tampa businesses →</span></a>
-      <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
+      <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+" data-k>0</b><span>hours building with ai →</span></a>
+      <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+" data-k>0</b><span>prompts written and tested →</span></a>
+      <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="226" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
     </div>
   </section>
 
@@ -497,7 +497,7 @@ body.agent #swarm,body.agent .hud{display:none}
   <section data-sec="what i do">
     <div class="kick" data-build>02 · what i do</div>
     <div class="doors">
-      <a class="door" href="#build" data-build><div class="kick">/build</div><h3>90+ builds.<br><em>shipped.</em></h3><p>voice agents, sourcing agents, 66 sites for tampa businesses and the dashboards behind them.</p><span>see the work →</span></a>
+      <a class="door" href="#build" data-build><div class="kick">/build</div><h3>90+ builds.<br><em>shipped.</em></h3><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see the work →</span></a>
       <a class="door" href="#write" data-build><div class="kick">/write</div><h3>i write<br><em>every week.</em></h3><p>ai, in my opinion. an essay every week, plus a newsletter you can play.</p><span>play an edition →</span></a>
       <a class="door" href="#credentials" data-build><div class="kick">/credentials</div><h3>the<br><em>record.</em></h3><p>mcgill, anthropic academy and openai certifications, and the proof wall.</p><span>see the record →</span></a>
     </div>
@@ -526,7 +526,7 @@ body.agent #swarm,body.agent .hud{display:none}
       </div>
     </div>
     <div class="wall">
-      <div class="pk" data-build><b data-live="sites" data-count="66">0</b><span>custom websites for tampa businesses</span></div>
+      <div class="pk" data-build><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses</span></div>
       <div data-build><b data-count="60" data-suffix="+" data-live="agents">0</b><span>ai agents and workflows i've built and run</span></div>
       <div data-build><b data-count="189" data-live="contrib">0</b><span>github contributions since sept 2026</span></div>
       <div data-build><b data-count="10" data-live="posts">0</b><span>interactive editions and essays published</span></div>
@@ -563,7 +563,7 @@ body.agent #swarm,body.agent .hud{display:none}
       <h2 class="disp" data-build data-type>i write<br><em>every week.</em></h2>
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
-        <p class="subs" data-build><b data-count="220" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
+        <p class="subs" data-build><b data-count="226" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
         <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn" href="https://www.linkedin.com/newsletters/ai-in-my-opinion-7518478320943071232/" target="_blank" rel="noopener">subscribe on linkedin</a></div>
       </div>
     </div>
@@ -624,9 +624,9 @@ body.agent #swarm,body.agent .hud{display:none}
       <div class="big" data-build><b data-live="hours" data-count="1000" data-suffix="+">0</b><span>hours building with ai</span></div>
       <div class="big" data-build><b data-live="prompts" data-count="24000" data-suffix="+">0</b><span>prompts written and tested</span></div>
       <div data-build><b data-live="builds" data-count="90" data-suffix="+">0</b><span>builds shipped</span></div>
-      <div data-build><b data-live="sites" data-count="66">0</b><span>custom websites for tampa businesses</span></div>
+      <div data-build><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses</span></div>
       <div data-build><b data-count="60" data-suffix="+" data-live="agents">0</b><span>ai agents and workflows built and run</span></div>
-      <div data-build><b data-count="220" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
+      <div data-build><b data-count="226" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers</span></div>
       <div data-build><b data-live="businesses" data-count="9">0</b><span>businesses started from scratch</span></div>
       <div data-build><b data-live="brands" data-count="15">0</b><span>brands i grew engagement for</span></div>
       <div data-build><b data-live="platforms" data-count="10">0</b><span>platforms i've grown them on</span></div>
@@ -720,6 +720,7 @@ body.agent #swarm,body.agent .hud{display:none}
 <dialog class="nl" id="nlDlg" aria-labelledby="nlT">
   <button class="nlx" type="button" aria-label="close">×</button>
   <div class="kick" id="nlT">sign up for my newsletter</div>
+  <p class="nlfree">it's free. pick how you want it.</p>
   <p class="nlo"><b>by email</b><span>no account needed.</span></p>
   <iframe title="sign up by email" data-src="https://aiimo.substack.com/embed" scrolling="no"></iframe>
   <p class="nlo"><b>or subscribe on</b></p>
@@ -741,9 +742,9 @@ var FEATURED=[
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
- {t:'66 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['66','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
+ {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
  {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['sourcing agent','medical imaging'],url:'https://ecotechmed.com',screens:['work/scout.webp','work/scout-2.webp'],win:'imaging deal scout'},
- {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['220+','subscribers']],tags:['interactive editions','writing'],url:'#write',screens:'editions',win:'ai, in my opinion'}
+ {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['226+','subscribers']],tags:['interactive editions','writing'],url:'#write',screens:'editions',win:'ai, in my opinion'}
 ];
 var MORE=[
  {t:'the rep dashboard',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.'},
@@ -776,7 +777,7 @@ var ESSAYS=[
 var ROUTES=[
  {who:'hiring',line:'see where i fit on your team.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i\'m hiring for an ai role. what has simi built, where would she fit on my team, and draft a short note i can send her.',
-  ans:'<p><b>what she\'s built.</b> bella, a healthcare voice agent that calls practices and books the demo, plus 90+ other builds including 66 sites for tampa businesses.</p><p><b>where she fits.</b> tidying and optimizing workflows, and putting ai in front of real people.</p><q>hi simi, we\'re hiring for [role] and your work on bella stood out. open to a call this week?</q>'},
+  ans:'<p><b>what she\'s built.</b> bella, a healthcare voice agent that calls practices and books the demo, plus 90+ other builds including 72 sites for tampa businesses.</p><p><b>where she fits.</b> tidying and optimizing workflows, and putting ai in front of real people.</p><q>hi simi, we\'re hiring for [role] and your work on bella stood out. open to a call this week?</q>'},
  {who:'founder',line:'get your build scoped.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built: [describe it]. what has simi shipped that\'s closest to my project, and draft a short message i can send her about it.',
   ans:'<p><b>closest work.</b> bella for outreach and follow-up. imaging scout for sourcing, with a human yes before anything gets bought.</p><p><b>how she builds.</b> she learns the job first, then builds the agent around it.</p><q>hi simi, i\'m building [your product] and want a first version by [date]. could we talk?</q>'},
@@ -929,15 +930,16 @@ function typeIn(el){var h=el.innerHTML,tmp=document.createElement('div');tmp.inn
   /* the heading keeps its full height while it types, so nothing around it jumps */
   el.style.minHeight=el.offsetHeight+'px';el.classList.add('caret');el.textContent='';
   var iv=setInterval(function(){n+=Math.max(1,Math.round(txt.length/22));if(n>=txt.length){clearInterval(iv);el.innerHTML=h;el.classList.remove('caret');el.style.minHeight='';return;}el.textContent=txt.slice(0,n);},28);}
-function countUp(el){var to=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'',t0=performance.now();
-  (function f(t){var k=Math.min(1,(t-t0)/800);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k).toLocaleString()+suf;if(k<1)requestAnimationFrame(f);})(t0);}
+window.fmtCount=function(el,n){return (el.hasAttribute('data-k')?Math.floor(n/1000)+'k':n.toLocaleString())+(el.getAttribute('data-suffix')||'');};
+function countUp(el){var to=+el.getAttribute('data-count'),t0=performance.now();
+  (function f(t){var k=Math.min(1,(t-t0)/800);k=1-Math.pow(1-k,3);el.textContent=fmtCount(el,Math.round(to*k));if(k<1)requestAnimationFrame(f);})(t0);}
 /* staged: the pieces stay hidden and each one lands when an agent's cursor reaches it */
 function place(p){p.style.setProperty('--d','0s');p.classList.remove('wait');}
 function flush(el){[].forEach.call(el.querySelectorAll('.part.wait'),place);}
 function build(el,staged){if(el.classList.contains('built'))return [];var parts=[],hold=!!staged&&!still&&!el.hasAttribute('data-type');
   if(!still){parts=[].slice.call(el.querySelectorAll(':scope > *, .prev .body > *, .tags i, .mt i, .st > div, .wave i, .steps > div, .tiles > a, .tiles > div, .left > *'));parts.forEach(function(p,i){p.classList.add('part');if(hold)p.classList.add('wait');else p.style.setProperty('--d',(0.05+i*0.04)+'s');});}
   el.classList.add('built');if(!still&&el.hasAttribute('data-type'))typeIn(el);
-  el.querySelectorAll('[data-count]').forEach(function(c){if(still)c.textContent=(+c.getAttribute('data-count')).toLocaleString()+(c.getAttribute('data-suffix')||'');else countUp(c);});return hold?parts:[];}
+  el.querySelectorAll('[data-count]').forEach(function(c){if(still)c.textContent=fmtCount(c,+c.getAttribute('data-count'));else countUp(c);});return hold?parts:[];}
 
 var cv=$('swarm'),cx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
 function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}size();addEventListener('resize',size);
@@ -1046,7 +1048,7 @@ addEventListener('hashchange',route);route();
 function agentText(){var L=[];
   L.push('# simi bharaj','forward deployed engineer. making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
-   '## numbers','- 90+ builds shipped','- 66 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 220+ newsletter subscribers','- 7+ years in healthcare sales','',
+   '## numbers','- 90+ builds shipped','- 72 custom websites for tampa businesses','- 60+ ai agents and workflows built and run','- 1,000+ hours building with ai','- 24,000+ prompts written and tested','- 226+ newsletter subscribers','- 7+ years in healthcare sales','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
@@ -1069,7 +1071,7 @@ $('mHuman').addEventListener('click',function(){setMode(false);});$('mAgent').ad
 function ago(iso){var d=Math.floor((Date.now()-Date.parse(iso))/864e5);return d<=0?'today':d===1?'yesterday':d<30?d+'d ago':Math.floor(d/30)+'mo ago';}
 function setLive(key,n){if(typeof n!=='number'||!isFinite(n))return;
   document.querySelectorAll('[data-live="'+key+'"]').forEach(function(b){if(n<+b.getAttribute('data-count'))return;b.setAttribute('data-count',n);
-    var host=b.closest('[data-build]');if(!host||host.classList.contains('built'))b.textContent=n.toLocaleString()+(b.getAttribute('data-suffix')||'');});}
+    var host=b.closest('[data-build]');if(!host||host.classList.contains('built'))b.textContent=fmtCount(b,n);});}
 function adopt(el){if(N&&typeof io!=='undefined'&&io)io.observe(el);else build(el);}
 function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;var el=t.firstChild;box.insertBefore(el,box.firstChild);adopt(el);return el;}
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
