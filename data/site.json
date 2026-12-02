@@ -1,7 +1,7 @@
 {
  "_note": "Edit counts by hand, except subs: Simi's weekly scheduled updater writes the linkedin + substack subscriber total there. Every number on the site with the same name updates from here. Numbers only go up, except subs, which follow the weekly total exactly. contrib and posts update daily from data/live.json. guides show on the write page once live is true.",
  "counts": {
-  "builds": 90,
+  "builds": 130,
   "hours": 1000,
   "prompts": 24000,
   "sites": 72,

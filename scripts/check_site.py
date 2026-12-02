@@ -6,7 +6,8 @@ It checks the site the way a visitor sees it, on a desktop screen and on an iPho
   1. the page script parses (one missing brace stops every agent)
   2. every picture a card, edition or link preview points to exists, and every embedded form is allowed to load
   3. the newest edition leads everywhere: the editions row, the play button and the newsletter card,
-     and no subscriber number is typed in by hand (they all follow data/site.json, which the weekly updater writes)
+     and no subscriber number is typed in by hand (they all follow data/site.json, which the weekly updater writes),
+     and every typed-in builds number matches data/site.json
   4. on every page: nothing shows before an agent builds it, everything gets built,
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
@@ -58,6 +59,20 @@ def static_checks():
             fail("data/site.json counts.subs is not a positive whole number: %r" % (subs,))
     except Exception as e:
         fail("data/site.json does not read: %s" % e)
+    # the builds number is typed into headings, link text and builds.json; every copy must match data/site.json
+    try:
+        builds = json.loads((ROOT / "data/site.json").read_text())["counts"]["builds"]
+        for m in re.finditer(r"(\d[\d,]*)\+ (?:other )?builds", html):
+            if int(m.group(1).replace(",", "")) != builds:
+                fail("line %d says %s but data/site.json says %d builds" % (html.count("\n", 0, m.start()) + 1, m.group(0), builds))
+        for m in re.finditer(r'data-live="builds" data-count="(\d+)"', html):
+            if int(m.group(1)) != builds:
+                fail("a builds tile starts at %s but data/site.json says %d" % (m.group(1), builds))
+        shipped = json.loads((ROOT / "builds.json").read_text()).get("total_shipped")
+        if shipped != "%d+" % builds:
+            fail("builds.json says %r shipped but data/site.json says %d" % (shipped, builds))
+    except (OSError, ValueError, KeyError) as e:
+        fail("the builds number could not be checked: %s" % e)
     for m in re.findall(r'(?:og:image|twitter:image)" content="https://simibharaj\.me/([^"?]+)', html):
         if not (ROOT / m).is_file():
             fail("link preview picture missing: " + m)
