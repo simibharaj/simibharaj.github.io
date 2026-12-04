@@ -267,8 +267,17 @@ a.sysc:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--p
 .slide img[src*="glass-"]{object-fit:contain;object-position:center;padding:6% 10%}
 .slide .res{display:grid;place-content:center;text-align:center;height:100%;gap:8px}
 .slide .res b{font:400 clamp(90px,10vw,160px)/.85 var(--f-disp);color:var(--pink)}
-.slide .res.auditask{position:absolute;inset:0;height:auto;padding:16px}
-.slide .res.auditask b,.prev .res.auditask b{font-size:clamp(34px,4.2vw,58px);line-height:.92;max-width:11ch;margin:0 auto}
+.askwin{position:absolute;inset:0;display:grid;align-content:center;gap:clamp(14px,2.2vw,22px);padding:clamp(14px,2.4vw,26px)}
+.askwin h4{margin:0;font:400 clamp(40px,5vw,72px)/.86 var(--f-disp);letter-spacing:-.01em;text-transform:uppercase}
+.askwin h4 em{font-style:normal;color:var(--pink)}
+.askwin .dock{height:104px;max-width:none;padding:0 12px}
+.askwin .dock{--kw:190px}
+.askwin .knob{width:190px;height:78px;font-size:28px}
+.askwin .dock.done .hint{left:18px}
+.askwin .dock .hint{right:18px;font-size:14px}
+.askwin .dockout{margin:0;font-size:13px;line-height:1.4}
+.askwin .dockout:empty{display:none}
+@media (max-width:640px){.askwin .dock{height:88px;padding:0 10px;--kw:138px}.askwin .knob{width:138px;height:66px;font-size:22px}.askwin .dock .hint{right:12px;font-size:12.5px}.askwin .dock.done .hint{left:14px;max-width:calc(100% - 138px - 40px)}}
 .slide .res span{color:var(--soft)}
 .dots{display:flex;justify-content:center;gap:6px;padding:10px;flex:none}
 .dots button{width:8px;height:8px;border-radius:2px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .3s,background .3s}
@@ -383,8 +392,8 @@ em.st.done{border-color:var(--ink);color:var(--ink)}
 .knob:active{cursor:grabbing}
 .dock.done{border-color:var(--pink)}
 .dock.done .knob{background:var(--pink)}
-.dock.done .hint{left:28px;right:auto}
-@media (max-width:640px){.knob{width:170px;height:80px;font-size:26px}.dock{height:110px}.dock .hint{font-size:13px;right:18px}}
+.dock.done .hint{left:28px;right:auto;max-width:calc(100% - var(--kw,240px) - 62px);line-height:1.25}
+@media (max-width:640px){.knob{width:170px;height:80px;font-size:26px}.dock{--kw:170px}.dock.done .hint{left:18px;max-width:calc(100% - 170px - 46px)}.dock{height:110px}.dock .hint{font-size:13px;right:18px}}
 
 /* ---------- hire page (white, ink frame) ---------- */
 .contact .in{border:1.5px solid var(--ink);border-radius:20px;padding:clamp(22px,4vw,56px);display:grid;gap:26px;box-shadow:8px 8px 0 var(--ink)}
@@ -524,7 +533,7 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
     <h2 class="disp" data-build data-type>ask me to<br><em>audit yours.</em></h2>
     <p class="lede" data-build>i fix how a local business shows up online. the audit comes first: search, ai answers, reviews, competitors, broken links. then i rebuild the site.</p>
     <div class="dock" id="dock" data-build><button class="knob" id="knob" type="button" aria-label="text simi to ask for a website audit">AUDIT ME</button><span class="hint" id="hint">drag to text me →</span></div>
-    <p class="small" id="dockOut" aria-live="polite"></p>
+    <p class="small dockout" id="dockOut" aria-live="polite"></p>
   </section>
 </div>
 
@@ -838,7 +847,7 @@ function screen(s,alt){
   if(s==='booked')return '<div class="step">calendar</div><div class="mail"><b>demo · gi clinic</b><small>thursday · 2:00 pm</small></div><span class="booked">demo booked</span>';
   if(s==='steps')return '<div class="chk"><div><b>ct tube, found</b><span class="ok">3 sellers</span></div><div><b>shipping, quoted</b><span class="ok">done</span></div><div><b>price check</b><span class="ok">within range</span></div><div><b>purchase</b><span class="wait">needs approval</span></div></div>';
   if(s==='quote')return '<div class="step">waiting on you</div><div class="mail"><b>approve this purchase?</b><small>best of 3 quotes, shipping included, within range</small></div><div class="btns"><span class="booked" style="background:var(--ink);color:#fff">approve</span><span class="booked" style="background:var(--tint)">not yet</span></div>';
-  if(s==='ask')return '<div class="res auditask"><b>ask me to audit your site</b></div>';
+  if(s==='ask')return '<div class="askwin"><h4>ask me to<br><em>audit yours.</em></h4><div class="dock"><button class="knob" type="button" aria-label="text simi to ask for a website audit">AUDIT ME</button><span class="hint">drag to text me →</span></div><p class="small dockout" aria-live="polite"></p></div>';
   if(s==='audit')return '<div class="step">what to fix first</div><div class="chk"><div><b>google business profile</b><span class="ok">done</span></div><div><b>page speed</b><span class="ok">fixed</span></div><div><b>titles and meta</b><span class="ok">rewritten</span></div><div><b>showing up in ai search</b><span class="wait">next</span></div></div>';
   return '';}
 /* the newsletter card always shows the newest edition first, straight from the editions list */
@@ -1131,18 +1140,20 @@ Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function
 })();
 
 /* ---- hire me drag ---- */
-var dock=$('dock'),knob=$('knob'),dx=0,start=null,moved=0;
 var AUDIT='hi simi, can you audit my website?';
-function go(){dock.classList.add('done');$('hint').textContent='opening your messages…';
-  setTimeout(function(){location.href='sms:+1'+T.join('')+'&body='+encodeURIComponent(AUDIT);},350);
-  /* on a computer with no messages app nothing opens, so show the fallback */
-  setTimeout(function(){if(document.hidden)return;$('hint').textContent='sent to your messages app.';
-    $('dockOut').innerHTML='not on your phone? text <a href="sms:+1'+T.join('')+'&body='+encodeURIComponent(AUDIT)+'">'+T.join('-')+'</a> "'+AUDIT+'" or <a href="#hire">send it here</a>.';},1600);}
-function maxX(){return dock.clientWidth-knob.offsetWidth-32;}
-knob.addEventListener('pointerdown',function(e){start=e.clientX-dx;moved=0;knob.setPointerCapture(e.pointerId);});
-knob.addEventListener('pointermove',function(e){if(start===null)return;dx=Math.max(0,Math.min(maxX(),e.clientX-start));moved=Math.max(moved,dx);knob.style.transform='translateX('+dx+'px)';});
-knob.addEventListener('pointerup',function(){if(start===null)return;start=null;if(dx>maxX()*.6||moved<4){dx=maxX();knob.style.transform='translateX('+dx+'px)';go();}else{dx=0;knob.style.transform='';}});
-knob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+/* every "audit me" drag on the site runs on this: the home page one and the one in the website business card */
+function wireDock(dock){var knob=dock.querySelector('.knob'),hint=dock.querySelector('.hint'),out=dock.parentNode.querySelector('.dockout'),dx=0,start=null,moved=0;
+  function go(){dock.classList.add('done');hint.textContent='opening your messages…';
+    setTimeout(function(){location.href='sms:+1'+T.join('')+'&body='+encodeURIComponent(AUDIT);},350);
+    /* on a computer with no messages app nothing opens, so show the fallback */
+    setTimeout(function(){if(document.hidden)return;hint.textContent='sent to your messages app.';
+      if(out)out.innerHTML='not on your phone? text <a href="sms:+1'+T.join('')+'&body='+encodeURIComponent(AUDIT)+'">'+T.join('-')+'</a> "'+AUDIT+'" or <a href="#hire">send it here</a>.';},1600);}
+  function maxX(){var cs=getComputedStyle(dock);return dock.clientWidth-knob.offsetWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);}
+  knob.addEventListener('pointerdown',function(e){start=e.clientX-dx;moved=0;knob.setPointerCapture(e.pointerId);});
+  knob.addEventListener('pointermove',function(e){if(start===null)return;dx=Math.max(0,Math.min(maxX(),e.clientX-start));moved=Math.max(moved,dx);knob.style.transform='translateX('+dx+'px)';});
+  knob.addEventListener('pointerup',function(){if(start===null)return;start=null;if(dx>maxX()*.6||moved<4){dx=maxX();knob.style.transform='translateX('+dx+'px)';go();}else{dx=0;knob.style.transform='';}});
+  knob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}
+[].forEach.call(document.querySelectorAll('.dock'),wireDock);
 
 /* ---- contact ---- */
 function pick(group,sel){group.addEventListener('click',function(e){var b=e.target.closest(sel);if(!b)return;group.querySelectorAll(sel).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});}
@@ -1155,6 +1166,9 @@ $('send').addEventListener('click',copy);$('copyBtn').addEventListener('click',c
 $('mailBtn').addEventListener('click',function(){var a=M[1]+'.'+M[0]+'@'+M[2];$('mailOut').innerHTML='<a href="mailto:'+a+'">'+a+'</a>';});
 (function(){var d=$('nlDlg');if(!d||typeof d.showModal!=='function')return;
   document.querySelectorAll('.nlopen').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();d.showModal();});});
+  /* simibharaj.me/#subscribe opens this window straight away, so the contact card can link to it */
+  function asked(){if(location.hash==='#subscribe'&&!d.open)d.showModal();}
+  asked();addEventListener('hashchange',asked);
   /* the email row hands the address to her substack signup, already filled in, so every signup really lands on her list */
   var fm=$('nlForm');fm.addEventListener('submit',function(e){e.preventDefault();var v=fm.email.value.trim();
     var ok=$('nlOk');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){fm.classList.add('bad');ok.textContent='check that email and try again.';ok.hidden=false;fm.email.focus();return;}
