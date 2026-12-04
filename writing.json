@@ -3,6 +3,12 @@
   "url": "https://aiimo.substack.com",
   "editions": [
     {
+      "number": "07",
+      "title": "one in three shoppers was a bot",
+      "what": "a department store at midnight, with a shopping bot of your own.",
+      "url": "https://simibharaj.github.io/aiimo/07/"
+    },
+    {
       "number": "06",
       "title": "the perfect thanksgiving. generated.",
       "what": "six ai stories for the table. the gravy is smiling at you.",

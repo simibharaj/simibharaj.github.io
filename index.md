@@ -35,6 +35,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 
 ## writing: ai, in my opinion
 https://aiimo.substack.com
+- edition 07: one in three shoppers was a bot. a department store at midnight, with a shopping bot of your own. https://simibharaj.github.io/aiimo/07/
 - edition 06: the perfect thanksgiving. generated. six ai stories for the table. the gravy is smiling at you. https://simibharaj.github.io/aiimo/06/
 - edition 05: game theory. six rounds of the prisoner's dilemma against a program from 1980. can you work out its rule? https://simibharaj.github.io/aiimo/05/
 - edition 04: one chip, one week. america voted on ai last tuesday. scroll through what happened next. https://simibharaj.github.io/aiimo/04/
