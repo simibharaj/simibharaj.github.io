@@ -91,6 +91,11 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1.5px solid var(--ink);padding:14px 22px;border-radius:10px;font:600 16px/1 var(--f-body);background:transparent;color:var(--ink);cursor:pointer}
 .btn.solid{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn.solid:hover{background:#e93f88;border-color:#e93f88}
+.btn.nlbig{font-size:18px;padding:19px 26px;gap:10px;white-space:nowrap;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .2s}
+.btn.nlbig:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn.nlbig:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.nlbig svg{width:21px;height:21px;flex:none}
+.btns:has(> .nlbig){align-items:center;row-gap:14px}
 .btn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
 
 /* ---------- hero ---------- */
@@ -262,6 +267,8 @@ a.sysc:hover .prev{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--p
 .slide img[src*="glass-"]{object-fit:contain;object-position:center;padding:6% 10%}
 .slide .res{display:grid;place-content:center;text-align:center;height:100%;gap:8px}
 .slide .res b{font:400 clamp(90px,10vw,160px)/.85 var(--f-disp);color:var(--pink)}
+.slide .res.auditask{position:absolute;inset:0;height:auto;padding:16px}
+.slide .res.auditask b,.prev .res.auditask b{font-size:clamp(34px,4.2vw,58px);line-height:.92;max-width:11ch;margin:0 auto}
 .slide .res span{color:var(--soft)}
 .dots{display:flex;justify-content:center;gap:6px;padding:10px;flex:none}
 .dots button{width:8px;height:8px;border-radius:2px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .3s,background .3s}
@@ -419,23 +426,23 @@ body.agent #swarm,body.agent .hud{display:none}
 .hero{min-height:0;align-content:start;padding-top:clamp(128px,15vh,150px);padding-bottom:clamp(24px,3vh,40px);gap:clamp(30px,4vh,44px)}
 .hero+section{padding-top:clamp(36px,5vh,56px)}
 .hrow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(28px,3.4vw,56px);row-gap:20px}
-.hme{grid-column:1;grid-row:1/3;margin:0;height:min(62svh,580px);aspect-ratio:.84;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
+.hme{grid-column:1;grid-row:1/3;margin:0;height:min(62svh,580px,48vw);aspect-ratio:.84;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
 .hme img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;user-select:none}
-.hrow>h1{grid-column:2;grid-row:1;align-self:start;margin:-.02em 0 0;font-size:clamp(64px,min(17vw,26.5svh),260px)}
+.hrow>h1{grid-column:2;grid-row:1;align-self:start;margin:-.02em 0 0;font-size:clamp(64px,min(17vw,26.5svh,calc((min(100vw,1360px) - 2*clamp(16px,4vw,48px) - .84*min(62svh,580px,48vw) - clamp(28px,3.4vw,56px) - 14px)/2.95)),260px)}
 .hbot{grid-column:2;grid-row:2;align-self:end;display:grid;gap:20px}
 .hbot .roles{font-size:clamp(18px,1.6vw,23px)}
 @media (max-width:760px){
   .hero{padding-top:112px;padding-bottom:20px;gap:30px}
   .hrow{grid-template-columns:42% minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:16px;row-gap:0}
   .hme{grid-row:1/3;width:100%;height:auto;box-shadow:7px 7px 0 var(--pink);border-radius:14px}
-  .hrow>h1{grid-row:1;margin:0;font-size:min(16.8vw,70px)}
+  .hrow>h1{grid-row:1;margin:0;font-size:16.8vw}
   .hbot{display:contents}
   .hbot .roles{grid-column:2;grid-row:2;align-self:end;font-size:14px;line-height:1.3}
   .hbot .roles .nw{white-space:normal}
-  .hbot .btns{grid-column:1/-1;grid-row:3;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hbot .btns{grid-column:1/-1;grid-row:3;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
   .hbot .btns .btn{justify-content:center;min-height:50px;padding:0 10px;font-size:15px;white-space:nowrap}
-  .hbot .btns .btn.solid{grid-column:1/-1;font-size:16px}}
-@media (max-width:370px){.hrow>h1{font-size:16vw}.hbot .roles{font-size:13px}}
+  .hbot .btns .btn.solid{grid-column:1/-1;font-size:18px;min-height:62px}}
+@media (max-width:370px){.hrow>h1{font-size:16vw}.hbot .roles{font-size:13px}.hbot .btns .btn.solid{font-size:16px}}
 .tiles .subt em{font-style:normal;font-weight:700;color:var(--pink);white-space:nowrap}
 .nl{border:1.5px solid var(--ink);border-radius:16px;padding:22px 20px 20px;width:min(460px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;box-shadow:8px 8px 0 var(--pink);background:#fff;color:var(--ink)}
 .nl::backdrop{background:rgba(20,20,20,.4)}
@@ -485,16 +492,16 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
       <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
       <div class="hbot">
         <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
-        <div class="btns" data-build><a class="btn solid nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">get the next edition</a><a class="btn" href="#build">see the work</a><a class="btn" href="#credentials">see my credentials</a></div>
+        <div class="btns" data-build><a class="btn solid nlopen nlbig" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.2l8 5.8 8-5.8"/></svg>subscribe to my newsletter</a><a class="btn" href="#build">see my work</a><a class="btn" href="#credentials">see my credentials</a></div>
       </div>
     </div>
     <div class="tiles" data-build>
       <a href="#credentials"><b data-live="hours" data-count="1000" data-suffix="+" data-k>0</b><span>hours building with ai →</span></a>
       <a href="#credentials"><b data-live="prompts" data-count="24000" data-suffix="+" data-k>0</b><span>prompts written and tested →</span></a>
-      <a class="hot" href="#build"><b data-live="builds" data-count="130" data-suffix="+">0</b><span>builds shipped →</span></a>
+      <a class="gh" href="https://github.com/simibharaj" target="_blank" rel="noopener"><b data-live="contrib" data-count="322">0</b><span>github contributions since sept 2026 ↗</span></a>
       <a class="subt nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><b data-count="227" data-suffix="+" data-live="subs">0</b><span>newsletter subscribers →</span></a>
       <a href="#build"><b data-live="agents" data-count="60" data-suffix="+">0</b><span>ai agents and workflows built and run →</span></a>
-      <a href="#build"><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses →</span></a>
+      <a class="hot" href="#build"><b data-live="builds" data-count="130" data-suffix="+">0</b><span>builds shipped →</span></a>
     </div>
   </section>
 
@@ -506,7 +513,7 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
   <section data-sec="what i do">
     <div class="kick" data-build>02 · what i do</div>
     <div class="doors">
-      <a class="door" href="#build" data-build><div class="kick">/build</div><h3>130+ builds.<br><em>shipped.</em></h3><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see the work →</span></a>
+      <a class="door" href="#build" data-build><div class="kick">/build</div><h3>130+ builds.<br><em>shipped.</em></h3><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see my work →</span></a>
       <a class="door" href="#write" data-build><div class="kick">/write</div><h3>i write<br><em>every week.</em></h3><p>ai, in my opinion. an essay every week, plus a newsletter you can play.</p><span>play an edition →</span></a>
       <a class="door" href="#credentials" data-build><div class="kick">/credentials</div><h3>the<br><em>record.</em></h3><p>mcgill, anthropic academy and openai certifications, and the proof wall.</p><span>see the record →</span></a>
     </div>
@@ -537,14 +544,14 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
     <div class="wall">
       <div class="pk" data-build><b data-live="sites" data-count="72">0</b><span>custom websites for tampa businesses</span></div>
       <div data-build><b data-count="60" data-suffix="+" data-live="agents">0</b><span>ai agents and workflows i've built and run</span></div>
-      <div data-build><b data-count="189" data-live="contrib">0</b><span>github contributions since sept 2026</span></div>
+      <div data-build><b data-count="322" data-live="contrib">0</b><span>github contributions since sept 2026</span></div>
       <div data-build><b data-count="10" data-live="posts">0</b><span>interactive editions and essays published</span></div>
     </div>
   </section>
   <section data-sec="the work" style="padding-top:20px">
     <div class="kick" data-build style="margin-bottom:6px">the biggest ones</div>
     <div class="deck" id="featured"></div>
-    <div class="kick" data-build style="margin:60px 0 0">more i built</div>
+    <div class="kick" data-build style="margin:60px 0 0">more of my work</div>
     <div class="more" id="more"></div>
   </section>
   <section data-sec="tools and code" style="padding-top:20px">
@@ -573,7 +580,7 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
         <p class="subs" data-build><b data-count="227" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
-        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">get the next edition</a></div>
+        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/06/" target="_blank" rel="noopener">play edition 06 →</a><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">subscribe to my newsletter</a></div>
       </div>
     </div>
   </section>
@@ -595,7 +602,7 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
     <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
     <div class="feat" data-build>
       <div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a></div>
-      <div class="cs"><em class="st ok">passed</em><small>dec 2026</small></div>
+      <div class="cs"><em class="st ok">passed · scored 926</em><small>dec 2026</small></div>
     </div>
     <div class="cgroups">
       <div class="cg">
@@ -754,12 +761,12 @@ var SITE='https://simibharaj.me/';
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
- {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
+ {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['healthcare ai','diagnostics','interactive 3d'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
- {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped']],tags:['web design','seo','ai search'],screens:['res:66:sites shipped','audit'],win:'site audit'},
- {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['sourcing agent','medical imaging'],url:'https://ecotechmed.com',screens:['work/scout.webp','work/scout-2.webp'],win:'imaging deal scout'},
- {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['227+','subscribers','subs']],tags:['interactive editions','writing'],url:'#write',screens:'editions',win:'ai, in my opinion'}
+ {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped']],tags:['web design','seo','ai search'],screens:['ask'],win:'site audit'},
+ {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['ai agent','parts sourcing','medical imaging'],url:'https://ecotechmed.com',screens:['work/scout.webp','work/scout-2.webp'],win:'imaging deal scout'},
+ {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['227+','subscribers','subs']],tags:['weekly newsletter','ai news','essays'],url:'#write',screens:'editions',win:'ai, in my opinion'}
 ];
 var MORE=[
  {t:'the rep dashboard',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.'},
@@ -782,8 +789,8 @@ var EDITIONS=[
  {n:'01',t:'order exactly what you want',s:'six bites. one skill you\'ll actually use.',img:'work/glass-01.webp'}
 ];
 var ESSAYS=[
- ['everyone’s scared ai will end humanity. what if it’s what keeps us alive?','who do you trust more with your health: a doctor or a machine?','https://aiimo.substack.com/p/will-ai-end-or-save-humanity','https://substack-post-media.s3.amazonaws.com/public/images/61534ed5-ce65-430d-be47-894ea6f6be4e_4800x2514.png'],
  ['my first shipped ai product','meet bella, my healthcare bdr','https://aiimo.substack.com/p/my-first-shipped-ai-product','https://substack-video.s3.amazonaws.com/video_upload/post/223627888/0756b92b-58ab-436f-948b-fb50549427ab/transcoded-00001.png'],
+ ['everyone’s scared ai will end humanity. what if it’s what keeps us alive?','who do you trust more with your health: a doctor or a machine?','https://aiimo.substack.com/p/will-ai-end-or-save-humanity','https://substack-post-media.s3.amazonaws.com/public/images/61534ed5-ce65-430d-be47-894ea6f6be4e_4800x2514.png'],
  ['if you’ve never done the job, your agent is just adding to the slop','i built a healthcare bdr. i was one first.','https://aiimo.substack.com/p/if-youve-never-done-the-job-your','https://substack-post-media.s3.amazonaws.com/public/images/f219037a-8171-43ed-b991-24c21a6c7ad1_2400x1257.png'],
  ['i trained a human. then i wrote the playbook for an ai.','prompt engineering is just onboarding with worse documentation.','https://aiimo.substack.com/p/i-trained-a-human-then-i-wrote-the','https://substack-post-media.s3.amazonaws.com/public/images/c8758c18-171c-475d-b383-6cda434a6c6f_2400x1257.png'],
  ['the deployment gap','sales was deployment the whole time','https://aiimo.substack.com/p/the-deployment-gap','https://substack-post-media.s3.amazonaws.com/public/images/b090b3bc-930b-4c66-9a75-24ff0676f7f1_2400x1257.png'],
@@ -831,6 +838,7 @@ function screen(s,alt){
   if(s==='booked')return '<div class="step">calendar</div><div class="mail"><b>demo · gi clinic</b><small>thursday · 2:00 pm</small></div><span class="booked">demo booked</span>';
   if(s==='steps')return '<div class="chk"><div><b>ct tube, found</b><span class="ok">3 sellers</span></div><div><b>shipping, quoted</b><span class="ok">done</span></div><div><b>price check</b><span class="ok">within range</span></div><div><b>purchase</b><span class="wait">needs approval</span></div></div>';
   if(s==='quote')return '<div class="step">waiting on you</div><div class="mail"><b>approve this purchase?</b><small>best of 3 quotes, shipping included, within range</small></div><div class="btns"><span class="booked" style="background:var(--ink);color:#fff">approve</span><span class="booked" style="background:var(--tint)">not yet</span></div>';
+  if(s==='ask')return '<div class="res auditask"><b>ask me to audit your site</b></div>';
   if(s==='audit')return '<div class="step">what to fix first</div><div class="chk"><div><b>google business profile</b><span class="ok">done</span></div><div><b>page speed</b><span class="ok">fixed</span></div><div><b>titles and meta</b><span class="ok">rewritten</span></div><div><b>showing up in ai search</b><span class="wait">next</span></div></div>';
   return '';}
 /* the newsletter card always shows the newest edition first, straight from the editions list */
@@ -1064,13 +1072,13 @@ function agentText(){var L=[];
   function nv(k){var b=document.querySelector('[data-live="'+k+'"]');return b?(+b.getAttribute('data-count')).toLocaleString()+(b.getAttribute('data-suffix')||''):'';}
   L.push('# simi bharaj','forward deployed engineer. making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
-   '## numbers','- '+nv('builds')+' builds shipped','- '+nv('sites')+' custom websites for tampa businesses','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested','- '+nv('subs')+' newsletter subscribers','- '+nv('years')+' years in healthcare sales','',
+   '## numbers','- '+nv('builds')+' builds shipped','- '+nv('sites')+' custom websites for tampa businesses','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested','- '+nv('subs')+' newsletter subscribers','- '+nv('contrib')+' github contributions since sept 2026','- '+nv('years')+' years in healthcare sales','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' https://github.com/simibharaj/'+r[0]);});
   L.push('','## writing: ai, in my opinion','https://aiimo.substack.com');EDITIONS.forEach(function(e){L.push('- edition '+e.n+': '+e.t+'. '+e.s+' '+EDITION_BASE+e.n+'/');});
   ESSAYS.forEach(function(e){L.push('- essay: '+e[0]+' '+e[2]);});
-  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)','',
+  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed, scored 926. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- in progress: project management professional (pmp), pmi','- in progress: microsoft certified: azure ai apps and agents developer associate (exam ai-103)','',
    '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
 function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;

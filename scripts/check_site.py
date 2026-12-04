@@ -59,6 +59,14 @@ def static_checks():
             fail("data/site.json counts.subs is not a positive whole number: %r" % (subs,))
     except Exception as e:
         fail("data/site.json does not read: %s" % e)
+    # the websites number is typed into card titles, stats and previews; every copy must match data/site.json
+    try:
+        sites = json.loads((ROOT / "data/site.json").read_text())["counts"]["sites"]
+        for m in re.finditer(r"(?:res:)?(\d+)(?:\s+|:|',\s*')(?:local business sites|sites shipped|custom websites|sites for tampa)", html):
+            if int(m.group(1)) != sites:
+                fail("line %d says %s but data/site.json says %d sites" % (html.count("\n", 0, m.start()) + 1, m.group(0), sites))
+    except (OSError, ValueError, KeyError) as e:
+        fail("the websites number could not be checked: %s" % e)
     # the builds number is typed into headings, link text and builds.json; every copy must match data/site.json
     try:
         builds = json.loads((ROOT / "data/site.json").read_text())["counts"]["builds"]
