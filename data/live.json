@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 324,
+  "contributions": 327,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-11-26T19:23:08Z",
+    "pushed": "2026-12-04T20:52:53Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -60,7 +60,7 @@
     "lang": null
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-04T05:49:09Z",
+    "pushed": "2026-12-04T20:55:32Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -80,9 +80,10 @@
   "03",
   "04",
   "05",
-  "06"
+  "06",
+  "07"
  ],
- "updated": "2026-12-04T19:02:16Z",
+ "updated": "2026-12-05T18:46:32Z",
  "problems": [],
  "posts": [
   {
@@ -215,6 +216,12 @@
    "url": "https://simibharaj.github.io/aiimo/06/",
    "title": "The perfect Thanksgiving. Generated.",
    "sub": "Six AI stories for the table. The gravy is smiling at you."
+  },
+  {
+   "n": "07",
+   "url": "https://simibharaj.github.io/aiimo/07/",
+   "title": "One in three shoppers was a bot.",
+   "sub": "A department store at midnight, with a shopping bot of your own."
   }
  ]
 }
