@@ -60,7 +60,7 @@
     "lang": null
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-04T20:55:32Z",
+    "pushed": "2026-12-05T18:46:33Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -83,9 +83,17 @@
   "06",
   "07"
  ],
- "updated": "2026-12-05T18:46:32Z",
+ "updated": "2026-12-06T18:43:13Z",
  "problems": [],
  "posts": [
+  {
+   "title": "one in three shoppers was a bot",
+   "sub": "walk into a department store at midnight with a shopping bot of your own",
+   "url": "https://aiimo.substack.com/p/edition-07-one-in-three-shoppers",
+   "date": "2026-12-04",
+   "img": "https://substack-post-media.s3.amazonaws.com/public/images/25331e75-d4a5-4f85-9d6b-3ee10747b5d3_1200x675.jpeg",
+   "edition": "07"
+  },
   {
    "title": "The perfect Thanksgiving. Generated.",
    "sub": "Six AI stories for the table. The gravy is smiling at you.",
@@ -183,7 +191,7 @@
    "edition": null
   }
  ],
- "post_count": 12,
+ "post_count": 13,
  "editions": [
   {
    "n": "01",
