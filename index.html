@@ -471,7 +471,11 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 .nlgo{flex:none;border:0;border-radius:10px;background:var(--pink);color:#fff;font:600 15px var(--f-body);padding:12px 16px;cursor:pointer}
 .nlgo:hover{background:#e93f88}
 .nlok{margin:-2px 0 12px;font-size:14.5px;line-height:1.4;color:var(--ink)}
-.nlfoot{margin:8px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
+.nlalt{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.nlalt a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nlplay{display:flex;justify-content:center;width:100%;margin:6px 0 14px;box-sizing:border-box}
+.nlgo[disabled]{opacity:.6;cursor:default}
+.nlfoot{margin:14px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
 .nlx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 30px/1 var(--f-body);color:var(--ink);cursor:pointer}
 .tiles .subt:hover em{text-decoration:underline}
 </style>
@@ -739,23 +743,33 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 
 <footer>
   <span>simi bharaj · tampa</span>
-  <nav><a href="https://linkedin.com/in/simibharaj" target="_blank" rel="noopener">linkedin</a><a href="https://aiimo.substack.com" target="_blank" rel="noopener">newsletter</a><a href="https://github.com/simibharaj" target="_blank" rel="noopener">github</a><a href="https://instagram.com/_simisim" target="_blank" rel="noopener">instagram</a><a href="privacy.html">privacy</a><a href="terms.html">terms</a></nav>
+  <nav><a href="https://linkedin.com/in/simibharaj" target="_blank" rel="noopener">linkedin</a><a class="nlopen" href="#subscribe">newsletter</a><a href="https://github.com/simibharaj" target="_blank" rel="noopener">github</a><a href="https://instagram.com/_simisim" target="_blank" rel="noopener">instagram</a><a href="privacy.html">privacy</a><a href="terms.html">terms</a></nav>
 </footer>
 
 <dialog class="nl" id="nlDlg" aria-labelledby="nlT">
   <button class="nlx" type="button" aria-label="close">×</button>
-  <div class="kick">ai, in my opinion</div>
-  <h3 class="nlh" id="nlT">don't miss the next one.</h3>
-  <p class="nlsub">the ai news worth knowing for people who build things. get it the day it drops.</p>
-  <form class="nlrow nlmail" id="nlForm" novalidate>
-    <span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.2l8 5.8 8-5.8"/></svg></span>
-    <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="your email" required>
-    <button class="nlgo" type="submit">subscribe</button>
-  </form>
-  <p class="nlok" id="nlOk" aria-live="polite" hidden>one more tap. hit subscribe on the page that just opened and you're in.</p>
-  <a class="nlrow" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.6 19c.8-3 3-4.6 5.4-4.6s4.6 1.6 5.4 4.6"/><circle cx="17" cy="9.6" r="2.3"/><path d="M15.6 14.7c2.2.2 3.9 1.6 4.7 4.1"/></svg></span><span class="nlt">subscribe on linkedin</span><span class="nlar">↗</span></a>
-  <a class="nlrow" href="https://aiimo.substack.com/subscribe" target="_blank" rel="noopener"><span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></span><span class="nlt">subscribe on substack</span><span class="nlar">↗</span></a>
-  <p class="nlfoot">always free.</p>
+  <div class="nlstep" id="nlAsk">
+    <div class="kick">ai, in my opinion</div>
+    <h3 class="nlh" id="nlT">don't miss the next one.</h3>
+    <p class="nlsub">one interactive edition every week, plus my essays. free, straight to your inbox.</p>
+    <form class="nlrow nlmail" id="nlForm" action="https://aiimo.substack.com/api/v1/free?nojs=true" method="post" target="nlSink" novalidate>
+      <span class="nlic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.2l8 5.8 8-5.8"/></svg></span>
+      <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="your email" required>
+      <input type="hidden" name="source" value="embed"><input type="hidden" name="first_url" value=""><input type="hidden" name="current_url" value=""><input type="hidden" name="current_referrer" value="">
+      <button class="nlgo" type="submit">subscribe</button>
+    </form>
+    <p class="nlok" id="nlOk" aria-live="polite" hidden></p>
+    <p class="nlalt">rather read it on linkedin? <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">follow there ↗</a></p>
+    <p class="nlfoot">always free. unsubscribe anytime.</p>
+  </div>
+  <div class="nlstep" id="nlDone" hidden tabindex="-1">
+    <div class="kick">ai, in my opinion</div>
+    <h3 class="nlh">you're in.</h3>
+    <p class="nlsub">one last thing: open the email from substack sent to <b id="nlWho">you</b> and tap confirm. the next edition lands in your inbox the day it drops.</p>
+    <a class="btn solid nlplay" id="nlPlay" href="https://simibharaj.github.io/aiimo/07/" target="_blank" rel="noopener">while you wait, play edition 07 →</a>
+    <p class="nlalt">no email in a few minutes? check spam, or <a href="https://aiimo.substack.com" target="_blank" rel="noopener">finish on substack ↗</a></p>
+  </div>
+  <iframe name="nlSink" id="nlSink" title="newsletter signup" hidden tabindex="-1"></iframe>
 </dialog>
 
 <script>
@@ -1170,10 +1184,19 @@ $('mailBtn').addEventListener('click',function(){var a=M[1]+'.'+M[0]+'@'+M[2];$(
   /* simibharaj.me/#subscribe opens this window straight away, so the contact card can link to it */
   function asked(){if(location.hash==='#subscribe'&&!d.open)d.showModal();}
   asked();addEventListener('hashchange',asked);
-  /* the email row hands the address to her substack signup, already filled in, so every signup really lands on her list */
-  var fm=$('nlForm');fm.addEventListener('submit',function(e){e.preventDefault();var v=fm.email.value.trim();
-    var ok=$('nlOk');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){fm.classList.add('bad');ok.textContent='check that email and try again.';ok.hidden=false;fm.email.focus();return;}
-    fm.classList.remove('bad');window.open('https://aiimo.substack.com/subscribe?email='+encodeURIComponent(v),'_blank','noopener');ok.textContent="one more tap. hit subscribe on the page that just opened and you're in.";ok.hidden=false;});
+  /* the email goes straight onto her substack free list from here, the same way substack's own embed form does it,
+     and the visitor stays on this page and sees a confirmation instead of a paid-plan picker in a new tab */
+  var fm=$('nlForm'),ok=$('nlOk'),go=fm.querySelector('.nlgo'),sent=false;
+  var e0=typeof EDITIONS!=='undefined'&&EDITIONS[0];if(e0){$('nlPlay').href=edUrl(e0);$('nlPlay').textContent='while you wait, play edition '+e0.n+' →';}
+  fm.addEventListener('submit',function(e){var v=fm.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){e.preventDefault();fm.classList.add('bad');ok.textContent='check that email and try again.';ok.hidden=false;fm.email.focus();return;}
+    if(sent){e.preventDefault();return;}
+    fm.classList.remove('bad');ok.hidden=true;fm.email.value=v;
+    fm.first_url.value=fm.current_url.value=location.href;fm.current_referrer.value=document.referrer;
+    sent=true;go.disabled=true;go.textContent='adding you…';
+    if(new URLSearchParams(location.search).has('nlpreview')){e.preventDefault();}
+    setTimeout(function(){$('nlWho').textContent=v;$('nlAsk').hidden=true;$('nlDone').hidden=false;$('nlDone').focus();},700);});
+  d.addEventListener('close',function(){if(sent){sent=false;go.disabled=false;go.textContent='subscribe';fm.reset();$('nlAsk').hidden=false;$('nlDone').hidden=true;}});
   d.querySelector('.nlx').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});})();
 $('telBtn').addEventListener('click',function(){var a=T.join('-');$('telOut').innerHTML='<a href="tel:+1'+T.join('')+'">'+a+'</a>';});
