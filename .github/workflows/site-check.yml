@@ -1,0 +1,44 @@
+name: site check
+
+# Read-only guard. On every push to main, every Monday and on demand it runs the
+# site's own checker (desktop + iPhone, every page) and Lighthouse with score floors.
+# It never commits anything. A failed run shows a red X and GitHub emails the owner.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/live.json"]
+  schedule:
+    - cron: "40 11 * * 1"   # Mondays, 6:40 AM Eastern (7:40 during daylight time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install checker tools
+        run: |
+          pip install --quiet playwright
+          npm install --global --silent lighthouse@12
+      - name: Site check (desktop + iPhone, every page)
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: python3 scripts/check_site.py
+      - name: Lighthouse floors (mobile, median of 3 runs)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python3 scripts/lighthouse_floor.py
