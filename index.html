@@ -25,7 +25,7 @@
 <link rel="alternate" type="text/markdown" href="/index.md">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
 :root{
   --paper:#ffffff; --ink:#141414; --soft:#5d5a55; --line:rgba(20,20,20,.14); --tint:#f6f5f3;
@@ -92,7 +92,7 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1.5px solid var(--ink);padding:14px 22px;border-radius:10px;font:600 16px/1 var(--f-body);background:transparent;color:var(--ink);cursor:pointer}
 .btn.solid{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn.solid:hover{background:#e93f88;border-color:#e93f88}
-.btn.nlbig{font-size:18px;padding:19px 26px;gap:10px;white-space:nowrap;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .2s}
+.btn.nlbig{font-size:19px;font-weight:700;padding:19px 26px;gap:10px;white-space:nowrap;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .2s}
 .btn.nlbig:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .btn.nlbig:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .btn.nlbig svg{width:21px;height:21px;flex:none}
@@ -168,8 +168,8 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .door{display:grid;gap:12px;align-content:start;padding:22px;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none;background:#fff;transition:transform .25s,box-shadow .25s}
 .door:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--pink)}
-.door h3{font:400 clamp(40px,4.4vw,68px)/.9 var(--f-disp);text-transform:uppercase;margin:0}
-.door h3 em{font-style:normal;color:var(--pink)}
+.door h2{font:400 clamp(40px,4.4vw,68px)/.9 var(--f-disp);text-transform:uppercase;margin:0}
+.door h2 em{font-style:normal;color:var(--pink)}
 .door p{margin:0;color:var(--soft)}
 .door span{font-weight:600}
 @media (max-width:860px){.doors{grid-template-columns:1fr}}
@@ -457,7 +457,7 @@ body.agent #swarm,body.agent .hud{display:none}
   .hbot .roles .nw{white-space:normal}
   .hbot .btns{grid-column:1/-1;grid-row:3;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
   .hbot .btns .btn{justify-content:center;min-height:50px;padding:0 10px;font-size:15px;white-space:nowrap}
-  .hbot .btns .btn.solid{grid-column:1/-1;font-size:18px;min-height:62px}}
+  .hbot .btns .btn.solid{grid-column:1/-1;font-size:19px;font-weight:700;min-height:62px}}
 @media (max-width:370px){.hrow>h1{font-size:16vw}.hbot .roles{font-size:13px}.hbot .btns .btn.solid{font-size:16px}}
 .tiles .subt em{font-style:normal;font-weight:700;color:var(--pink);white-space:nowrap}
 .nl{border:1.5px solid var(--ink);border-radius:16px;padding:22px 20px 20px;width:min(460px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;box-shadow:8px 8px 0 var(--pink);background:#fff;color:var(--ink)}
@@ -489,8 +489,16 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 <!-- PostHog: web analytics, session replay, heatmaps, surveys, web scripts -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-posthog.init('phc_BY2a8Wfr4oUHNeW4SAWAngoGLSo6Pj9JCjYhJg7Guh8G',{api_host:'https://us.i.posthog.com',defaults:'2025-05-24',person_profiles:'identified_only',capture_exceptions:true,session_recording:{maskAllInputs:true}});
+function phStart(){if(window.__phStarted)return;window.__phStarted=1;
+posthog.init('phc_BY2a8Wfr4oUHNeW4SAWAngoGLSo6Pj9JCjYhJg7Guh8G',{api_host:'https://us.i.posthog.com',defaults:'2025-05-24',person_profiles:'identified_only',capture_exceptions:true,session_recording:{maskAllInputs:true},disable_session_recording:true,capture_dead_clicks:false,
+before_send:function(e){try{if(e&&e.event==='$exception'&&/Java object is gone/.test(JSON.stringify(e.properties.$exception_list||e.properties.$exception_values||'')))return null}catch(_){}return e}});
 posthog.register({site:location.hostname});
+/* heavier pieces (replay, dead-click tracking) start once the first screen has finished building, or at the first tap */
+var late=function(){if(window.__phLate)return;window.__phLate=1;try{posthog.set_config({capture_dead_clicks:true});posthog.startSessionRecording()}catch(_){}};
+setTimeout(late,6000);['pointerdown','keydown','scroll'].forEach(function(t){addEventListener(t,function(){setTimeout(late,400)},{once:true,passive:true})});}
+/* load analytics after the page is interactive so it doesn't slow the first screen */
+(function(){function go(){'requestIdleCallback' in window?requestIdleCallback(phStart,{timeout:2500}):setTimeout(phStart,1200)}
+if(document.readyState==='complete')go();else addEventListener('load',go);})();
 </script>
 </head>
 <body class="armed">
@@ -514,7 +522,7 @@ posthog.register({site:location.hostname});
 <div data-page="home">
   <section class="hero" data-sec="hero">
     <div class="hrow">
-      <figure class="hme" data-build><img src="work/simi-hero.webp" width="1179" height="1174" alt="simi bharaj" fetchpriority="high" decoding="async" draggable="false"></figure>
+      <figure class="hme" data-build><img src="work/simi-hero-900.webp" srcset="work/simi-hero-600.webp 600w, work/simi-hero-900.webp 900w, work/simi-hero.webp 1179w" sizes="(max-width:700px) 60vw, 490px" width="1179" height="1174" alt="simi bharaj" fetchpriority="high" decoding="async" draggable="false"></figure>
       <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
       <div class="hbot">
         <ul class="roles" data-build><li><span class="nw">forward deployed engineer.</span> <span class="nw">making intelligence operational.</span></li></ul>
@@ -539,9 +547,9 @@ posthog.register({site:location.hostname});
   <section data-sec="what i do">
     <div class="kick" data-build>02 · what i do</div>
     <div class="doors">
-      <a class="door" href="#build" data-build><div class="kick">/build</div><h3>130+ builds.<br><em>shipped.</em></h3><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see my work →</span></a>
-      <a class="door" href="#write" data-build><div class="kick">/write</div><h3>i write<br><em>every week.</em></h3><p>ai, in my opinion. an essay every week, plus a newsletter you can play.</p><span>play an edition →</span></a>
-      <a class="door" href="#credentials" data-build><div class="kick">/credentials</div><h3>the<br><em>record.</em></h3><p>mcgill, anthropic academy and openai certifications, and the proof wall.</p><span>see the record →</span></a>
+      <a class="door" href="#build" data-build><div class="kick">/build</div><h2>130+ builds.<br><em>shipped.</em></h2><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see my work →</span></a>
+      <a class="door" href="#write" data-build><div class="kick">/write</div><h2>i write<br><em>every week.</em></h2><p>ai, in my opinion. an essay every week, plus a newsletter you can play.</p><span>play an edition →</span></a>
+      <a class="door" href="#credentials" data-build><div class="kick">/credentials</div><h2>the<br><em>record.</em></h2><p>mcgill, anthropic academy and openai certifications, and the proof wall.</p><span>see the record →</span></a>
     </div>
   </section>
 
@@ -970,7 +978,7 @@ document.querySelectorAll('.route').forEach(function(rt){
 document.querySelectorAll('[data-copy]').forEach(function(c){c.addEventListener('click',function(){var me=this;try{navigator.clipboard.writeText(me.getAttribute('data-copy')).then(function(){me.textContent='copied';setTimeout(function(){me.textContent='copy';},1400);});}catch(e){}});});
 
 /* ---- build-in ---- */
-function tagFor(el){var c=el.querySelector('[data-count]'),h=el.querySelector('h3,h4'),n=h?h.textContent.trim().split(/\s+/).slice(0,3).join(' '):'';
+function tagFor(el){var c=el.querySelector('[data-count]'),h=el.querySelector('h2,h3,h4'),n=h?h.textContent.trim().split(/\s+/).slice(0,3).join(' '):'';
   if(el.matches('.wk'))return '<Project name="'+n+'" />';
   if(el.matches('.route'))return '<Audience who="'+el.querySelector('.rt').textContent+'" />';
   if(el.matches('.door'))return '<Door to="'+el.getAttribute('href').slice(1)+'" />';
