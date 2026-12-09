@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hash==='#card')location.replace('/card/');</script>
-<meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://simibharaj.me https://simibharaj.github.io https://aiimo.substack.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.posthog.com; font-src 'self' https://fonts.gstatic.com https://*.posthog.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://simibharaj.me https://*.posthog.com; worker-src 'self' blob: data:; frame-src 'self' https://simibharaj.me https://simibharaj.github.io https://aiimo.substack.com; object-src 'none'; base-uri 'self'; form-action 'self' https://aiimo.substack.com https://substack.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>simi bharaj · forward deployed engineer</title>
 <meta name="description" content="simi bharaj's portfolio. forward deployed engineer. making intelligence operational. 130+ builds, a weekly newsletter you can play, and how to work with her.">
@@ -796,7 +797,7 @@ var SITE='https://simibharaj.me/';
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
- {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['healthcare ai','diagnostics','interactive 3d'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
+ {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
  {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
  {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped']],tags:['web design','seo','ai search'],screens:['ask'],win:'site audit'},
@@ -1152,14 +1153,17 @@ Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function
   EDITIONS.forEach(function(e){edT[ek(e.t)]=e.n;});((L&&L.editions)||[]).forEach(function(e){if(e&&e.title)edT[ek(e.title)]=e.n;});
   var edAdded=false;
   var posts=[].concat((L&&L.posts)||[],(S&&S.posts)||[]).sort(function(a,b){return (a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:0;});
+  /* anything that arrives in a data file is treated as untrusted: only clean https links and plain edition numbers reach the page */
+  var okUrl=function(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>`]+$/.test(u);},okNum=function(n){return /^\d{1,3}$/.test(String(n));};
+  posts=posts.filter(function(p){if(!p||!okUrl(p.url))return false;if(!okUrl(p.img))p.img='';if(p.edition!=null&&!okNum(p.edition))p.edition='';return true;});
   posts.forEach(function(p){
     if(!p.edition&&edT[ek(p.title)])p.edition=edT[ek(p.title)];
     if(p.edition){if(haveEd[p.edition])return;haveEd[p.edition]=1;
       var url=live[p.edition]?EDITION_BASE+p.edition+'/':p.url,img=GLASS[p.edition]?'work/glass-'+p.edition+'.webp':(p.img?CDN+encodeURIComponent(p.img):'');
       EDITIONS.push({n:p.edition,t:String(p.title||'').toLowerCase(),s:String(p.sub||'').toLowerCase(),img:img,u:url});edAdded=true;}
     else{if(known[p.url])return;known[p.url]=1;ESSAYS.unshift([p.title,p.sub,p.url,p.img]);
-      addTop($('essays'),'<a class="essay" data-build href="'+p.url+'" target="_blank" rel="noopener">'+(p.img?'<img loading="lazy" alt="" src="'+CDN+encodeURIComponent(p.img)+'" data-raw="'+p.img+'" onerror="covFail(this)">':'')+'<span><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></span><em>read ↗</em></a>');}});
-  ((L&&L.editions)||[]).forEach(function(e){if(!e||!e.title||haveEd[e.n]||!live[e.n])return;haveEd[e.n]=1;
+      addTop($('essays'),'<a class="essay" data-build href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.img?'<img loading="lazy" alt="" src="'+CDN+encodeURIComponent(p.img)+'" data-raw="'+esc(p.img)+'" onerror="covFail(this)">':'')+'<span><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></span><em>read ↗</em></a>');}});
+  ((L&&L.editions)||[]).forEach(function(e){if(!e||!e.title||!okNum(e.n)||(e.url&&!okUrl(e.url))||haveEd[e.n]||!live[e.n])return;haveEd[e.n]=1;
     EDITIONS.push({n:e.n,t:String(e.title).toLowerCase(),s:String(e.sub||'').toLowerCase(),img:GLASS[e.n]?'work/glass-'+e.n+'.webp':'',u:e.url});edAdded=true;});
   if(edAdded)edRender();
   setLive('posts',Math.max((L&&L.post_count)||0,EDITIONS.length+ESSAYS.length));

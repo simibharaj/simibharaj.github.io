@@ -59,6 +59,25 @@ def static_checks():
             fail("data/site.json counts.subs is not a positive whole number: %r" % (subs,))
     except Exception as e:
         fail("data/site.json does not read: %s" % e)
+    # security layers: no keys in public files, no outside script tags, every new-tab link sealed, browser rules present
+    KEYS = re.compile(r"sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[bap]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?key|secret|password|bearer)[\"' ]*[:=][\"' ]*[A-Za-z0-9_\-]{20,}", re.I)
+    for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + list(ROOT.glob("*.json")) + list(ROOT.glob("*.txt")) + list(ROOT.glob("*.js")) + list(ROOT.glob("data/*.json")) + list(ROOT.glob("scripts/*.py")):
+        if f.name == "check_site.py":
+            continue
+        text = f.read_text(errors="replace")
+        m = KEYS.search(text)
+        if m:
+            fail("%s looks like it contains a key or password (%s...). keys never go in the site's files" % (f.relative_to(ROOT), m.group(0)[:12]))
+        if f.suffix == ".html":
+            for m in re.finditer(r"<script[^>]+src=[\"'](https?:)?//[^\"']+", text):
+                fail("%s loads a script from another site (%s). scripts stay in the site's own files" % (f.relative_to(ROOT), m.group(0)[-60:]))
+            for m in re.finditer(r"<a\b[^>]*target=[\"']_blank[\"'][^>]*>", text):
+                if "noopener" not in m.group(0):
+                    fail("%s has a new-tab link without rel=noopener: %s" % (f.relative_to(ROOT), m.group(0)[:90]))
+    for name in ("index.html", "card/index.html", "privacy.html", "terms.html"):
+        m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', (ROOT / name).read_text())
+        if not m or "object-src 'none'" not in m.group(1) and "default-src 'none'" not in m.group(1) or "base-uri" not in m.group(1):
+            fail("%s is missing its browser security rules (Content-Security-Policy)" % name)
     # the websites number is typed into card titles, stats and previews; every copy must match data/site.json
     try:
         sites = json.loads((ROOT / "data/site.json").read_text())["counts"]["sites"]
@@ -133,6 +152,7 @@ async def check_device(p, browser, dev, base):
         pg = await ctx.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
+        pg.on("console", lambda m: errs.append("blocked by the page's security rules: " + m.text[:150]) if "Content Security Policy" in m.text else None)
 
         async def route(r):
             path = r.request.url.split("simibharaj.me/", 1)[1].split("?")[0].split("#")[0]
