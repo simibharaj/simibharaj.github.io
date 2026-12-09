@@ -1,8 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy | Simi Bharaj</title>
-<style>body{background:#fff1f6;color:#1B1B18;font:18px/1.6 Georgia,serif;max-width:680px;margin:6vh auto;padding:0 6vw}a{color:#1B1B18}h1{font-size:40px;letter-spacing:-.02em}</style></head><body>
-<h1>Privacy</h1>
-<p><em>Draft, pending review. Not legal advice.</em></p>
-<p>This site is a static page. It has no forms, accounts, cookies or analytics, and it does not collect personal data itself.</p>
-<p>The site is hosted on GitHub Pages, which may log visitor IP addresses under GitHub's own privacy statement. Links to Substack, LinkedIn and GitHub leave this site and follow those services' policies.</p>
-<p>Questions or deletion requests: message Simi through <a href="https://www.linkedin.com/in/simibharaj">LinkedIn</a>.</p>
-<p><a href="/">Back</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>privacy · simi bharaj</title>
+<meta name="description" content="what simibharaj.me does and doesn't do with your information. no ads, no accounts, nothing sold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--soft:#5d5a55;--line:rgba(20,20,20,.14);--pink:#ff4f9a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) clamp(18px,5vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(40px,8vh,80px)}
+.top a{color:var(--ink);font-weight:700;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.top a.back{font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 16px}
+.top a.back:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.kick{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(64px,14vw,120px)/.86 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 22px}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:clamp(19px,2.6vw,23px);line-height:1.4;margin:0 0 8px;max-width:30em}
+h2{font:400 clamp(26px,4.4vw,34px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:56px 0 14px;padding-top:22px;border-top:1.5px solid var(--ink)}
+p{margin:0 0 14px}
+dl{margin:0}
+dt{font-weight:700;margin-top:18px}
+dd{margin:4px 0 0;color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--pink)}
+.small{color:var(--soft);font-size:14.5px;margin-top:56px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">simi bharaj</a><a class="back" href="/">back to the site</a></div>
+  <div class="kick">last updated dec 9, 2026</div>
+  <h1>your <em>privacy.</em></h1>
+  <p class="lede">this site has no ads and it never sells your information. it does measure visits, so i can see what people use.</p>
+  <p>i'm simi bharaj and i run simibharaj.me. here is exactly what happens with your information when you use it.</p>
+
+  <h2>what this site collects</h2>
+  <p>the site has no accounts and no database of its own. it uses posthog, an analytics service, to measure visits: which pages get opened, what gets clicked, the kind of device and browser, and roughly where in the world the visit came from.</p>
+  <p>posthog also reports errors when something on the page breaks, and it can record a replay of a visit so i can see where the page gets confusing. anything you type is hidden in those replays.</p>
+  <p>to do this, posthog sets a cookie and saves a small id in your browser. it doesn't know your name. see <a href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog's privacy policy</a>.</p>
+
+  <h2>when you do something here</h2>
+  <dl>
+    <dt>subscribing by email</dt>
+    <dd>your email address goes straight to substack, the service that sends my newsletter, and substack emails you a link to confirm. this site doesn't keep a copy. from that point <a href="https://substack.com/privacy" target="_blank" rel="noopener">substack's privacy policy</a> applies, and every email has an unsubscribe link.</dd>
+    <dt>following on linkedin</dt>
+    <dd>that link opens linkedin. you follow there, under linkedin's policy.</dd>
+    <dt>asking for a website audit</dt>
+    <dd>sliding the audit button opens your own messages app with a text to me already written. nothing is sent until you press send.</dd>
+    <dt>the hire me page</dt>
+    <dd>the message you put together is copied to your own clipboard. it stays on your device until you paste it to me.</dd>
+    <dt>my contact card</dt>
+    <dd>saving my contact downloads a contact file to your phone. nothing about you is sent to me.</dd>
+  </dl>
+
+  <h2>who else sees a visit</h2>
+  <dl>
+    <dt>posthog</dt>
+    <dd>posthog receives the visit information described above and stores it on servers in the united states.</dd>
+    <dt>github</dt>
+    <dd>github hosts this site and may log your ip address, as any web host does. see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">github privacy statement</a>.</dd>
+    <dt>google fonts and substack images</dt>
+    <dd>the typefaces load from google fonts and the essay covers load from substack's image servers. both receive your ip address when the page loads.</dd>
+    <dt>links that leave this site</dt>
+    <dd>linkedin, substack, github, instagram, credly and the projects i link to each follow their own policies.</dd>
+  </dl>
+
+  <h2>your choices</h2>
+  <p>a content blocker stops the analytics from loading, and the site works the same without them.</p>
+  <p>to leave the newsletter, use the unsubscribe link in any email. to ask what i hold about you, or to have a subscription or a message removed, <a href="https://www.linkedin.com/in/simibharaj" target="_blank" rel="noopener">message me on linkedin</a> and i'll take care of it.</p>
+
+  <h2>changes</h2>
+  <p>if the site starts doing anything new with your information, this page changes and the date at the top changes with it. the rules for using what's on this site are on the <a href="terms.html">terms page</a>.</p>
+
+  <p class="small">simi bharaj · tampa, florida</p>
+</main>
+</body>
+</html>
