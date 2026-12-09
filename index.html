@@ -133,6 +133,11 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .prompt{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px}
 .prompt textarea{all:unset;box-sizing:border-box;width:100%;min-height:92px;font:400 16.5px/1.5 var(--f-body);white-space:pre-wrap;display:block}
 .prompt textarea:focus{box-shadow:0 2px 0 var(--pink)}
+.need{display:grid;gap:8px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.need span{font:600 13px/1 var(--f-body);color:var(--ink)}
+.need input{font:400 16.5px/1.4 var(--f-body);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);padding:4px 2px;width:100%;box-sizing:border-box}
+.need input::placeholder{color:rgba(20,20,20,.35)}
+.need input:focus{outline:none;border-bottom-color:var(--pink)}
 .pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .models{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px}
 .models button{font:600 13px/1 var(--f-body);border:0;background:none;color:var(--soft);padding:8px 12px;border-radius:7px;cursor:pointer}
@@ -145,6 +150,7 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .cp:hover{border-color:var(--ink)}
 .reads{display:grid;grid-template-columns:repeat(3,1fr);position:relative;padding-top:16px}
 .reads::before{content:"";position:absolute;top:4px;left:5px;right:calc(33% - 5px);height:1.5px;background:var(--pink)}
+.reads.two::before{right:calc(66% - 5px)}
 .reads div{position:relative;font-size:14px;color:var(--soft)}
 .reads div::before{content:"";position:absolute;top:-16px;left:0;width:10px;height:10px;border-radius:2px;background:var(--pink)}
 .reads b{display:block;font:500 13.5px/1.3 var(--f-mono);color:var(--ink);margin-bottom:3px}
@@ -827,19 +833,21 @@ var ESSAYS=[
  ['apparently, i’m tokenmaxxing','i hit an ai usage limit in the middle of a build.','https://aiimo.substack.com/p/apparently-im-tokenmaxxing','https://substack-post-media.s3.amazonaws.com/public/images/dfcc7071-3381-472d-8d23-1bc60199f03e_2400x1257.png']
 ];
 var ROUTES=[
- {who:'hiring',line:'see where i fit on your team.',
+ {who:'hiring',files:['llms.txt','builds.json'],line:'see where i fit on your team.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i\'m hiring for an ai role. what has simi built, where would she fit on my team, and draft a short note i can send her.',
   ans:'<p><b>what she\'s built.</b> bella, a healthcare voice agent that calls practices and books the demo, plus 130+ other builds including 72 sites for tampa businesses.</p><p><b>where she fits.</b> tidying and optimizing workflows, and putting ai in front of real people.</p><q>hi simi, we\'re hiring for [role] and your work on bella stood out. open to a call this week?</q>'},
- {who:'founder',line:'get your build scoped.',
-  prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built: [describe it]. what has simi shipped that\'s closest to my project, and draft a short message i can send her about it.',
+ {who:'founder',files:['llms.txt','builds.json'],line:'get your build scoped.',
+  need:'an agent that books my demos',
+  prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built: {need}. what has simi shipped that\'s closest to my project, and draft a short message i can send her about it.',
+  empty:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built. ask me what it is first, then tell me what simi has shipped that\'s closest to it and draft a short message i can send her about it.',
   ans:'<p><b>closest work.</b> bella for outreach and follow-up. imaging scout for sourcing, with a human yes before anything gets bought.</p><p><b>how she builds.</b> she learns the job first, then builds the agent around it.</p><q>hi simi, i\'m building [your product] and want a first version by [date]. could we talk?</q>'},
- {who:'learning ai',line:'find where to start.',
+ {who:'learning ai',files:['llms.txt','writing.json'],line:'find where to start.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/writing.json. i\'m trying to get better with ai. which of simi\'s essays and editions should i start with, and why?',
-  ans:'<p><b>start here.</b> "my first shipped ai product." then play edition 05, game theory.</p><p><b>after that.</b> subscribe. one essay a week, written by someone building it.</p><q>read the newsletter → aiimo.substack.com</q>'},
- {who:'curious',line:'ask anything about me.',
+  ans:'<p><b>start here.</b> "my first shipped ai product." then play edition {newest}.</p><p><b>after that.</b> subscribe. one essay a week, written by someone building it.</p><q>read the newsletter → aiimo.substack.com</q>'},
+ {who:'curious',files:['llms.txt'],line:'ask anything about me.',
   prompt:'read simibharaj.me/llms.txt. who is simi bharaj, what is she best at, and what is she working on right now?',
   ans:'<p><b>who she is.</b> a forward deployed engineer in tampa. she makes intelligence operational with ai agents, sites and dashboards.</p><p><b>right now.</b> bella, client sites for local businesses, and a newsletter you can play every week.</p>'},
- {who:'developer',line:'plug this site into your agent.',
+ {who:'developer',files:['llms.txt','builds.json'],line:'plug this site into your agent.',
   prompt:'fetch simibharaj.me/llms.txt and simibharaj.me/builds.json, then summarize every build simi has shipped as a table with a link for each.',
   ans:'<p><b>what\'s there.</b> plain text at /llms.txt, the whole site as markdown at /index.md, and json at /builds.json, /writing.json and /profile.json.</p><p><b>no keys, no signup.</b> it\'s all static files.</p>'}
 ];
@@ -939,14 +947,18 @@ document.querySelectorAll('.edGrid').forEach(function(g){if(!still)setInterval(f
 document.querySelectorAll('a[href="card/"],a[href="privacy.html"],a[href="terms.html"]').forEach(function(a){a.href=abs(a.getAttribute('href'));});
 
 /* ---- 01 · who's here: routing rows ---- */
+var FILEWHAT={'llms.txt':'who i am','builds.json':'what i shipped','writing.json':'what i write'};
 var MODELS={claude:['claude','https://claude.ai/new?q='],chatgpt:['chatgpt','https://chatgpt.com/?q='],grok:['grok','https://grok.com/?q='],gemini:['gemini','https://gemini.google.com/app?q=',1]};
 $('routes').innerHTML=ROUTES.map(function(r,i){return '<div class="route" data-build><button type="button" aria-expanded="false"><span class="rn">0'+(i+1)+'</span><span class="rt">'+r.who+'</span><span class="rs">'+r.line+'</span><span class="ro">open</span></button>'+
-  '<div class="rbody" hidden><div class="rleft"><div class="step">1 · send this</div><div class="prompt"><textarea aria-label="your prompt">'+esc(r.prompt)+'</textarea><div class="pbar"><span class="models" role="group" aria-label="model"><button type="button" aria-pressed="true" data-m="claude">claude</button><button type="button" aria-pressed="false" data-m="chatgpt">chatgpt</button><button type="button" aria-pressed="false" data-m="grok">grok</button><button type="button" aria-pressed="false" data-m="gemini">gemini</button></span><span class="go"><button type="button" class="cp rcopy">copy</button><a class="ask" href="#" target="_blank" rel="noopener">ask <span class="mn">claude</span> <i>↑</i></a></span></div></div>'+
-  '<div class="step">2 · your ai reads</div><div class="reads"><div><b>/llms.txt</b>who i am</div><div><b>/builds.json</b>what i shipped</div><div><b>your brief</b>written for you</div></div></div>'+
-  '<div class="rright"><div class="step">3 · you get</div><div class="ans"><div class="step" style="display:flex;justify-content:space-between"><span>what comes back</span><span>example answer</span></div>'+r.ans+'<div class="src"><span>/llms.txt</span><span>/builds.json</span></div></div><div class="self"><span>rather read it yourself?</span><a class="btn" href="#build">see what i\'ve built →</a></div></div></div></div>';}).join('');
+  '<div class="rbody" hidden><div class="rleft"><div class="step">1 · send this</div><div class="prompt">'+(r.need?'<label class="need"><span>what do you need built?</span><input type="text" maxlength="240" placeholder="'+esc(r.need)+'"></label>':'')+'<textarea aria-label="your prompt">'+esc(r.need?r.empty:r.prompt)+'</textarea><div class="pbar"><span class="models" role="group" aria-label="model"><button type="button" aria-pressed="true" data-m="claude">claude</button><button type="button" aria-pressed="false" data-m="chatgpt">chatgpt</button><button type="button" aria-pressed="false" data-m="grok">grok</button><button type="button" aria-pressed="false" data-m="gemini">gemini</button></span><span class="go"><button type="button" class="cp rcopy">copy</button><a class="ask" href="#" target="_blank" rel="noopener">ask <span class="mn">claude</span> <i>↑</i></a></span></div></div>'+
+  '<div class="step">2 · your ai reads</div><div class="reads'+(r.files.length<2?' two':'')+'">'+r.files.map(function(f){return '<div><b>/'+f+'</b>'+FILEWHAT[f]+'</div>';}).join('')+'<div><b>your brief</b>written for you</div></div></div>'+
+  '<div class="rright"><div class="step">3 · you get</div><div class="ans"><div class="step" style="display:flex;justify-content:space-between"><span>what comes back</span><span>example answer</span></div>'+r.ans.replace('{newest}',EDITIONS[0].n+', '+esc(EDITIONS[0].t))+'<div class="src">'+r.files.map(function(f){return '<span>/'+f+'</span>';}).join('')+'</div></div><div class="self"><span>rather read it yourself?</span><a class="btn" href="#build">see what i\'ve built →</a></div></div></div></div>';}).join('');
 document.querySelectorAll('.route').forEach(function(rt){
   var b=rt.querySelector('button'),body=rt.querySelector('.rbody'),ta=rt.querySelector('textarea'),ask=rt.querySelector('.ask'),m='claude';
   function link(){ask.href=MODELS[m][1]+encodeURIComponent(ta.value);rt.querySelector('.mn').textContent=MODELS[m][0];}
+  var r=ROUTES[[].indexOf.call(document.querySelectorAll('.route'),rt)],nd=rt.querySelector('.need input'),own=false;
+  if(nd){nd.addEventListener('input',function(){if(own)return;var v=nd.value.trim();ta.value=v?r.prompt.replace('{need}',v):r.empty;link();});
+    ta.addEventListener('input',function(){own=true;});}
   link();ta.addEventListener('input',link);
   ask.addEventListener('click',function(){if(MODELS[m][2]){try{navigator.clipboard.writeText(ta.value);}catch(e){}}});
   rt.querySelector('.models').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;m=x.getAttribute('data-m');this.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',String(y===x));});link();});

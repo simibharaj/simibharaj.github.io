@@ -4,8 +4,8 @@ forward deployed engineer. making intelligence operational. tampa.
 i simplify complex systems. i help businesses tidy and optimize their workflows.
 
 ## numbers
-- 90+ builds shipped
-- 66 custom websites for tampa businesses
+- 130+ builds shipped
+- 72 custom websites for tampa businesses
 - 60+ ai agents and workflows built and run
 - 1,000+ hours building with ai
 - 24,000+ prompts written and tested
@@ -16,7 +16,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 1. bella: a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo. https://gethealthcarebdr.com/
 2. one patient: microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed. https://simibharaj.me/one-patient/
 3. alien vs printer: the brand, the website and the sales side of a 3d print company i hold equity in. https://alienvsprinter.com/
-4. 66 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search.
+4. 72 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search.
 5. imaging scout: a parts-sourcing agent for my dad's medical imaging business. it finds the part, gets the quotes and flags what needs a human yes. https://ecotechmed.com
 6. ai, in my opinion: a weekly essay, plus a newsletter you can play. each edition is its own interactive build.
 7. the rep dashboard: a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.

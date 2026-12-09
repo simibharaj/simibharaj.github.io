@@ -52,7 +52,7 @@
     },
     {
       "rank": 5,
-      "title": "66 local business sites",
+      "title": "72 local business sites",
       "what": "custom websites for tampa businesses, each one tuned for design, seo and ai search.",
       "url": null,
       "tags": [
@@ -77,7 +77,7 @@
       "rank": 7,
       "title": "ai, in my opinion",
       "what": "a weekly essay, plus a newsletter you can play. each edition is its own interactive build.",
-      "url": null,
+      "url": "https://aiimo.substack.com",
       "tags": [
         "interactive editions",
         "writing"
@@ -94,6 +94,7 @@
     {
       "rank": 9,
       "title": "tap cards tampa",
+      "status": "historical",
       "what": "tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set.",
       "url": "https://tapcardstampa.com/",
       "tags": []
@@ -122,6 +123,7 @@
     {
       "rank": 13,
       "title": "retirement income calculator",
+      "status": "historical",
       "what": "a calculator i coded myself that shows where retirement income actually comes from.",
       "url": "https://simibharaj.me/retirement-income-calculator/",
       "tags": []

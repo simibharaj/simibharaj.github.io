@@ -67,6 +67,17 @@ def static_checks():
                 fail("line %d says %s but data/site.json says %d sites" % (html.count("\n", 0, m.start()) + 1, m.group(0), sites))
     except (OSError, ValueError, KeyError) as e:
         fail("the websites number could not be checked: %s" % e)
+    # the agent files (what visitors' AIs read) must carry the same websites number
+    try:
+        for fn in ("builds.json", "index.md"):
+            for m in re.finditer(r"(\d+) (?:local business sites|custom websites)", (ROOT / fn).read_text()):
+                if int(m.group(1)) != sites:
+                    fail("%s says %s but data/site.json says %d sites" % (fn, m.group(0), sites))
+    except Exception as e:
+        fail("the websites number in the agent files could not be checked: %s" % e)
+    # the founder prompt must never ship a bare placeholder to a visitor's AI
+    if "[describe it]" in html:
+        fail("a prompt still contains the placeholder [describe it]")
     # the builds number is typed into headings, link text and builds.json; every copy must match data/site.json
     try:
         builds = json.loads((ROOT / "data/site.json").read_text())["counts"]["builds"]
@@ -79,6 +90,9 @@ def static_checks():
         shipped = json.loads((ROOT / "builds.json").read_text()).get("total_shipped")
         if shipped != "%d+" % builds:
             fail("builds.json says %r shipped but data/site.json says %d" % (shipped, builds))
+        for m in re.finditer(r"(\d[\d,]*)\+ builds shipped", (ROOT / "index.md").read_text()):
+            if int(m.group(1).replace(",", "")) != builds:
+                fail("index.md says %s but data/site.json says %d builds" % (m.group(0), builds))
     except (OSError, ValueError, KeyError) as e:
         fail("the builds number could not be checked: %s" % e)
     for m in re.findall(r'(?:og:image|twitter:image)" content="https://simibharaj\.me/([^"?]+)', html):
