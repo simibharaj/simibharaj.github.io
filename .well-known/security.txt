@@ -1,0 +1,7 @@
+# security contact for simibharaj.me
+Contact: https://www.linkedin.com/in/simibharaj
+Contact: https://simibharaj.me/card/
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://simibharaj.me/.well-known/security.txt
+Policy: https://simibharaj.me/terms.html

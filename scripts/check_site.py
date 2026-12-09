@@ -74,6 +74,14 @@ def static_checks():
             for m in re.finditer(r"<a\b[^>]*target=[\"']_blank[\"'][^>]*>", text):
                 if "noopener" not in m.group(0):
                     fail("%s has a new-tab link without rel=noopener: %s" % (f.relative_to(ROOT), m.group(0)[:90]))
+    sec = ROOT / ".well-known" / "security.txt"
+    if not sec.exists() or not (ROOT / ".nojekyll").exists():
+        fail("the security contact file (.well-known/security.txt) or .nojekyll is missing")
+    else:
+        import datetime
+        m = re.search(r"^Expires: (\d{4}-\d{2}-\d{2})", sec.read_text(), re.M)
+        if not m or (datetime.date.fromisoformat(m.group(1)) - datetime.date.today()).days < 30:
+            fail("the security contact file expires within 30 days (or has no date). move its Expires line a year out")
     for name in ("index.html", "card/index.html", "privacy.html", "terms.html"):
         m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', (ROOT / name).read_text())
         if not m or "object-src 'none'" not in m.group(1) and "default-src 'none'" not in m.group(1) or "base-uri" not in m.group(1):
