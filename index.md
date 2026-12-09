@@ -28,7 +28,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 13. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
 
 ## code
-- healthcare-bdr-agent (JavaScript): voice plus an email sequence engine for healthcare outreach. https://github.com/simibharaj/healthcare-bdr-agent
+- healthcare-bdr-agent (JavaScript): voice plus an email sequence engine for healthcare outreach. https://gethealthcarebdr.com/
 - lead-pipeline-orchestrator (TypeScript): normalizes and scores messy inbound leads into clean crm records. https://github.com/simibharaj/lead-pipeline-orchestrator
 - agent-structured-output-validator (Python): checks model output against a schema and re-prompts with the errors. https://github.com/simibharaj/agent-structured-output-validator
 - parametric-3d-cad-library (Python): parametric models as code, with printability checks. https://github.com/simibharaj/parametric-3d-cad-library

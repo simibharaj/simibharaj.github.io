@@ -158,7 +158,7 @@
       "name": "healthcare-bdr-agent",
       "what": "voice plus an email sequence engine for healthcare outreach.",
       "language": "JavaScript",
-      "url": "https://github.com/simibharaj/healthcare-bdr-agent"
+      "url": "https://gethealthcarebdr.com/"
     },
     {
       "name": "lead-pipeline-orchestrator",

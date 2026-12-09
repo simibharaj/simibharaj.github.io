@@ -48,7 +48,6 @@ An end-to-end healthcare BDR agent harness modeled on firsthand commercial exper
 Capabilities include account research, persistent memory, contextual decision-making, voice outreach, email sequences, follow-ups, calendar booking, and CRM integration.
 
 - Product: https://gethealthcarebdr.com/
-- Repository: https://github.com/simibharaj/healthcare-bdr-agent
 
 ### Imaging Scout | Medical Imaging Procurement Intelligence
 
