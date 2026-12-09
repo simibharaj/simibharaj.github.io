@@ -624,7 +624,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <div>
         <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
         <p class="subs" data-build><b data-count="227" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
-        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/07/" target="_blank" rel="noopener">play edition 07 →</a><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">subscribe to my newsletter</a></div>
+        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/08/" target="_blank" rel="noopener">play edition 08 →</a><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">subscribe to my newsletter</a></div>
       </div>
     </div>
   </section>
@@ -798,7 +798,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <div class="kick">ai, in my opinion</div>
     <h3 class="nlh">you're in.</h3>
     <p class="nlsub">one last thing: open the email from substack sent to <b id="nlWho">you</b> and tap confirm. the next edition lands in your inbox the day it drops.</p>
-    <a class="btn solid nlplay" id="nlPlay" href="https://simibharaj.github.io/aiimo/07/" target="_blank" rel="noopener">while you wait, play edition 07 →</a>
+    <a class="btn solid nlplay" id="nlPlay" href="https://simibharaj.github.io/aiimo/08/" target="_blank" rel="noopener">while you wait, play edition 08 →</a>
     <p class="nlalt">no email in a few minutes? check spam, or <a href="https://aiimo.substack.com" target="_blank" rel="noopener">finish on substack ↗</a></p>
   </div>
   <iframe name="nlSink" id="nlSink" title="newsletter signup" hidden tabindex="-1"></iframe>
@@ -836,6 +836,7 @@ var TOOLS=[["snake-draft-copilot/","snake draft copilot","a one-page fantasy foo
 var REPOS=[["healthcare-bdr-agent","voice plus an email sequence engine for healthcare outreach.","JavaScript","https://gethealthcarebdr.com/"],["lead-pipeline-orchestrator","normalizes and scores messy inbound leads into clean crm records.","TypeScript"],["agent-structured-output-validator","checks model output against a schema and re-prompts with the errors.","Python"],["parametric-3d-cad-library","parametric models as code, with printability checks.","Python"]];
 var EDITION_BASE='https://simibharaj.github.io/aiimo/';
 var EDITIONS=[
+ {n:'08',t:'it passed. did it do the job?',s:'five ai agents each turn in a job. catch the ones that cheated before the pass lands.',img:'work/glass-08.webp'},
  {n:'07',t:'one in three shoppers was a bot',s:'a department store at midnight, with a shopping bot of your own.',img:'work/glass-07.webp'},
  {n:'06',t:'the perfect thanksgiving. generated.',s:'six ai stories for the table. the gravy is smiling at you.',img:'work/glass-06.webp'},
  {n:'05',t:'game theory',s:'six rounds of the prisoner\'s dilemma against a program from 1980. can you work out its rule?',img:'work/glass-05.webp'},
@@ -1164,7 +1165,7 @@ function adopt(el){if(N&&typeof io!=='undefined'&&io)io.observe(el);else build(e
 function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;var el=t.firstChild;box.insertBefore(el,box.firstChild);adopt(el);return el;}
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
 /* glass numerals already made for upcoming editions */
-var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1};
+var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1};
 Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];
   var known={};ESSAYS.forEach(function(e){known[e[2]]=1;});var haveEd={};EDITIONS.forEach(function(e){haveEd[e.n]=1;});
   var live={};((L&&L.editions_live)||[]).forEach(function(n){live[n]=1;});

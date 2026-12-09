@@ -3,6 +3,12 @@
   "url": "https://aiimo.substack.com",
   "editions": [
     {
+      "number": "08",
+      "title": "it passed. did it do the job?",
+      "what": "five ai agents each turn in a job. catch the ones that cheated before the pass lands.",
+      "url": "https://simibharaj.github.io/aiimo/08/"
+    },
+    {
       "number": "07",
       "title": "one in three shoppers was a bot",
       "what": "a department store at midnight, with a shopping bot of your own.",
