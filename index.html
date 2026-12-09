@@ -376,6 +376,11 @@ a.mrow:hover h4{color:var(--pink)}
 .feat b{display:block;font:400 clamp(30px,4.2vw,60px)/.95 var(--f-disp);text-transform:uppercase}
 .feat .credly{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
 .feat .credly:hover{color:var(--pink)}
+.feat .fm{display:flex;align-items:center;gap:clamp(14px,2vw,26px);min-width:0;flex:1 1 260px}
+.feat .cs{flex:none}
+.feat .badge{flex:none;line-height:0;transition:transform .2s}
+.feat .badge:hover{transform:scale(1.05)}
+.feat .badge img{display:block;width:clamp(84px,10vw,128px);height:auto}
 .cgroups{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
 .clist{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .clist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -635,7 +640,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
     <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
     <div class="feat" data-build>
-      <div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a></div>
+      <div class="fm"><a class="badge" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener" aria-label="open my claude certified developer badge on credly"><img src="work/ccdv-f-badge.webp" alt="claude certified developer foundations badge" width="128" height="128" loading="lazy" decoding="async"></a><div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a></div></div>
       <div class="cs"><em class="st ok">passed · scored 926</em><small>dec 2026</small></div>
     </div>
     <div class="cgroups">
