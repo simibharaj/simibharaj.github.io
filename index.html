@@ -34,7 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
+body{margin:0;background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) var(--gx,0px) var(--gy,0px)/22px 22px;color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--pink);color:#fff}
 [hidden]{display:none!important}
@@ -80,6 +80,18 @@ body.agent .frame{display:none}
 
 /* ---------- type ---------- */
 section{position:relative;padding:clamp(72px,11vh,130px) clamp(16px,4vw,48px);max-width:1360px;margin:0 auto}
+/* the grid: gridFit() makes the content column a whole number of dot squares wide and puts every block on the dots */
+html.gs section,html.gs footer,html.gs #agentView .agenttext{max-width:none;padding-left:var(--gpl);padding-right:var(--gpr)}
+html.gs #human .btn{height:44px;min-height:0;padding-top:0;padding-bottom:0;justify-content:center;box-sizing:border-box}html.gs #human .btn.nlbig{height:66px}html.gs .btns{align-items:flex-end}
+html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}
+/* the arcade screen draws its own dot paper: it continues the page's dots exactly (the screen starts one border-width inside the block) */
+html.gs .arcade .scr{background-position:-12.5px -12.5px}html.gs .pick .ico{width:88px;height:88px}
+@media (max-width:760px){html.gs .pick .ico{width:66px;height:66px}}
+html.gs .prev .bar,html.gs .shot .bar{height:22px;box-sizing:border-box}html.gs .knob{width:242px;height:88px}html.gs .dock{--kw:242px}html.gs .dock{padding:0 20.5px}html.gs .askwin{align-content:end;padding:22px;gap:22px}html.gs .askwin .knob{width:198px;height:66px}html.gs .askwin .dock{--kw:198px;height:110px;padding:0 20.5px;box-sizing:border-box}
+@media (max-width:640px){html.gs .knob{width:176px;height:66px}html.gs .dock{--kw:176px}html.gs .askwin .knob{width:132px;height:44px}html.gs .askwin .dock{--kw:132px;height:88px}}
+/* while the fitter measures, entrance animations must not move anything (an !important rule outranks a running animation without restarting it) */
+html.gfit #human *{transform:none!important;transition:none!important}html.gfit .wk{position:relative!important;top:auto!important}
+html.gs [style*="--gh:"]{min-height:var(--gh)!important;box-sizing:border-box!important}html.gs [style*="--gm:"]{margin-top:var(--gm)!important}html.gs [style*="--gb:"]{margin-bottom:var(--gb)!important}
 .kick{font:600 12.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;gap:10px;align-items:center}
 .kick b{background:var(--pink);color:#fff;padding:5px 8px;border-radius:3px;font-weight:600}
 .disp{font:400 clamp(64px,13vw,210px)/.86 var(--f-disp);letter-spacing:-.01em;margin:0;text-transform:uppercase}
@@ -494,7 +506,7 @@ body.agent #swarm,body.agent .hud{display:none}
 .hrow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(28px,3.4vw,56px);row-gap:20px}
 .hme{grid-column:1;grid-row:1/3;margin:0;height:min(62svh,580px,48vw);aspect-ratio:.84;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 var(--pink);background:#fff}
 .hme img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;user-select:none}
-.hrow>h1{grid-column:2;grid-row:1;align-self:start;margin:-.02em 0 0;font-size:clamp(64px,min(17vw,26.5svh,calc((min(100vw,1360px) - 2*clamp(16px,4vw,48px) - .84*min(62svh,580px,48vw) - clamp(28px,3.4vw,56px) - 14px)/2.95)),260px)}
+.hrow>h1{grid-column:2;grid-row:1;align-self:start;margin:-.02em 0 0;font-size:clamp(64px,min(17vw,26.5svh,calc((var(--gw,calc(min(100vw,1360px) - 2*clamp(16px,4vw,48px))) - .84*min(62svh,580px,48vw) - clamp(28px,3.4vw,56px) - 14px)/2.95)),260px)}
 .hbot{grid-column:2;grid-row:2;align-self:end;display:grid;gap:20px}
 .hbot .roles{font-size:clamp(18px,1.6vw,23px)}
 @media (max-width:760px){
@@ -1093,8 +1105,8 @@ document.querySelectorAll('[data-build]').forEach(function(el){el.setAttribute('
 
 function typeIn(el){var h=el.innerHTML,tmp=document.createElement('div');tmp.innerHTML=h;var txt=tmp.textContent,n=0;
   /* the heading keeps its full height while it types, so nothing around it jumps */
-  el.style.minHeight=el.offsetHeight+'px';el.classList.add('caret');el.textContent='';
-  var iv=setInterval(function(){n+=Math.max(1,Math.round(txt.length/22));if(n>=txt.length){clearInterval(iv);el.innerHTML=h;el.classList.remove('caret');el.style.minHeight='';return;}el.textContent=txt.slice(0,n);},28);}
+  el.style.minHeight=el.style.maxHeight=el.offsetHeight+'px';el.style.minWidth='0';el.classList.add('caret');el.textContent='';
+  var iv=setInterval(function(){n+=Math.max(1,Math.round(txt.length/22));if(n>=txt.length){clearInterval(iv);el.innerHTML=h;el.classList.remove('caret');el.style.minHeight=el.style.maxHeight=el.style.minWidth='';return;}el.textContent=txt.slice(0,n);},28);}
 window.fmtCount=function(el,n){return (el.hasAttribute('data-k')?Math.floor(n/1000)+'k':n.toLocaleString())+(el.getAttribute('data-suffix')||'');};
 function countUp(el){var to=+el.getAttribute('data-count'),t0=performance.now();
   (function f(t){var k=Math.min(1,(t-t0)/800);k=1-Math.pow(1-k,3);el.textContent=fmtCount(el,Math.round(to*k));if(k<1)requestAnimationFrame(f);})(t0);}
@@ -1127,22 +1139,25 @@ hud();
 
 var busy=new Set(),jobs=[],q=[],qt=null,jseq=0;
 /* agents map the page once the fonts are in, so every frame lands where its block ends up (never waits more than 0.7s) */
-var fontsOk=!document.fonts;setTimeout(function(){fontsOk=true;},700);
+var fontsOk=!document.fonts;function fontsIn(){if(fontsOk)return;gridFit();fontsOk=true;}setTimeout(fontsIn,700);
 /* the font stylesheet no longer blocks the page, so "no fonts pending" can be true before the fonts are even known.
    wait until the headline face is registered, load the faces the layout depends on, then let the agents map the page. */
-if(document.fonts&&document.fonts.load)(function(){var n=0,ok=function(){fontsOk=true;};
+if(document.fonts&&document.fonts.load)(function(){var n=0,ok=function(){fontsIn();};
   (function wait(){var known=false;document.fonts.forEach(function(f){if(/Anton/i.test(f.family))known=true;});
     if(!known&&n++<13){setTimeout(wait,50);return;}
     Promise.all([document.fonts.load('400 1em Anton'),document.fonts.load('500 1em "Inter Tight"'),document.fonts.load('600 1em "Inter Tight"')]).then(function(){return document.fonts.ready;}).then(ok,ok);})();})();function kick(){if(!running&&N){running=true;requestAnimationFrame(tick);}}
 function log(s){$('hudLog').textContent=s;}
-function rect(el){var r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};}
+/* a block's place on the page, measured with entrance animations held still so the frame lands where the block ends up */
+function rect(el){var de=document.documentElement,had=de.classList.contains('gfit');de.classList.add('gfit');var r=el.getBoundingClientRect();if(!had)de.classList.remove('gfit');return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};}
 /* the page's dot grid: a dot every 22px, first one 11px in. a frame grows outward from its block to the nearest dots */
-var GRID=22,GOFF=11;
-function snap(R){var lo=function(v){return Math.floor((v-GOFF)/GRID)*GRID+GOFF;},hi=function(v){return Math.ceil((v-GOFF)/GRID)*GRID+GOFF;},
-  maxX=lo(document.documentElement.clientWidth-1),x0=Math.max(GOFF,lo(R.x)),x1=Math.min(maxX,hi(R.x+R.w)),y0=Math.max(GOFF,lo(R.y)),y1=hi(R.y+R.h);
+var GRID=22,GX=11,GY=11;
+function snap(R){var lo=function(v,o){return Math.floor((v-o+1.7)/GRID)*GRID+o;},hi=function(v,o){return Math.ceil((v-o-1.7)/GRID)*GRID+o;},
+  maxX=lo(document.documentElement.clientWidth-1,GX),x0=Math.max(GX,lo(R.x,GX)),x1=Math.min(maxX,hi(R.x+R.w,GX)),y0=Math.max(GY,lo(R.y,GY)),y1=hi(R.y+R.h,GY);
   if(x1-x0<GRID)x1=x0+GRID;if(y1-y0<GRID)y1=y0+GRID;
   /* .frame has a 1.5px border: place it so the middle of each border line runs through the dots */
   return {x:x0-.75,y:y0-.75,w:x1-x0+1.5,h:y1-y0+1.5};}
+/* a block moved while its agents were on it (the grid was refitted): the frame follows the block */
+function regeom(){jobs.forEach(function(j){j.R=rect(j.el);j.F=snap(j.R);j.f.style.left=j.F.x+'px';j.f.style.top=j.F.y+'px';if(j.phase>=2){j.f.style.width=j.F.w+'px';j.f.style.height=j.F.h+'px';}});}
 function dispatch(el){if(el.classList.contains('built')||busy.has(el))return;var R=rect(el);
   if(!R.w||!R.h)return;var F=snap(R);
   var k=A.length>12?1:(R.w*R.h>240000?3:2),team=recruit(k,R);
@@ -1213,13 +1228,123 @@ if(N){
 
 if(N)addEventListener('hashchange',function(){cancelAll();});
 
+/* ---- the grid: the page is drawn on dot paper, and every block sits on the dots ----
+   dots are 22px apart. gridFit() makes the content column a whole number of squares wide, then puts every column
+   split, every gap, and the top, bottom, left and right edge of every block on a dot line. it runs before the agents
+   map the page, and again when the window, the page or the content changes. */
+var GFIX=[],GT=null,GBUSY=false,GLEFT=0,GRO=window.ResizeObserver?new ResizeObserver(function(){if(GBUSY)return;if(jobs.length)regeom();gridCheck();}):null;
+/* content changed size after the fit (a number counted up, a picture arrived, a font landed): fit again.
+   it only refits when more boxes are off than the last fit left, so it can never loop */
+function gridCheck(){clearTimeout(gridCheck.t);gridCheck.t=setTimeout(function(){if(GBUSY)return;if(jobs.length||document.querySelector('#human .caret')){gridCheck();return;}if(gridOff()>GLEFT)gridFit();},jobs.length?260:60);}
+/* blocks the agents build, and the visible boxes inside them (buttons, pictures, windows, rows) */
+var GSEL='#human [data-build],#human [data-snap],footer',
+    GIN='.btn,.way,.knob,.in,.wall,.routes,.prev,.shot,.clist>li,.jobs>li,.reach>*,.essay img,.tiles>*,.dock,.arcade .scr,.arcade .picks,.pick .ico',
+    GTOP='.shot,.prev,.dock,.in,.wall,.routes,.arcade .txt .btn',   /* boxes inside a block that may be nudged down onto a dot row. cells and rows follow their neighbours */
+    GNEAR='img,.prev';   /* pictures and windows round to the nearest square; everything else only grows */
+function gOff(v,o){var m=((v-o)%GRID+GRID)%GRID;return m>GRID/2?m-GRID:m;}
+/* every change the fitter makes is recorded with what was there before, so a refit starts from the page as written */
+function gSet(el,prop,val){GFIX.push([el,prop,el.style.getPropertyValue(prop),el.style.getPropertyPriority(prop)]);el.style.setProperty(prop,val,'important');}
+function gVar(el,prop,val){GFIX.push([el,prop,el.style.getPropertyValue(prop),el.style.getPropertyPriority(prop)]);el.style.setProperty(prop,val);}
+function gDrop(el,prop){for(var i=GFIX.length-1;i>=0;i--)if(GFIX[i][0]===el&&GFIX[i][1]===prop){var f=GFIX.splice(i,1)[0];if(f[2])el.style.setProperty(prop,f[2],f[3]);else el.style.removeProperty(prop);}}
+function gUndo(){for(var i=GFIX.length-1;i>=0;i--){var f=GFIX[i];if(f[2])f[0].style.setProperty(f[1],f[2],f[3]);else f[0].style.removeProperty(f[1]);}GFIX.length=0;}
+function gVis(e){return e.offsetParent!==null&&!e.closest('.arc,.askwin,[data-nosnap],[hidden]');}
+function gTargets(){return [].filter.call(document.querySelectorAll(GSEL),gVis);}
+function gInner(){return [].filter.call(document.querySelectorAll(GIN.split(',').map(function(q){return '#human '+q;}).join(',')),gVis);}
+/* a block must be on the dots to under a pixel. a box inside a block may sit one border-width in (it shares its parent's edge) */
+function gTol(e){return e.hasAttribute('data-build')||e.hasAttribute('data-snap')||e.tagName==='FOOTER'?1.2:1.7;}
+function gBad(e){var r=e.getBoundingClientRect(),f=e.tagName==='FOOTER',t=gTol(e);
+  return Math.abs(gOff(r.top+scrollY,GY))>t||(!f&&(Math.abs(gOff(r.bottom+scrollY,GY))>t||Math.abs(gOff(r.left+scrollX,GX))>t||Math.abs(gOff(r.right+scrollX,GX))>t));}
+function gridOff(){var de=document.documentElement,had=de.classList.contains('gfit');de.classList.add('gfit');var n=gTargets().concat(gInner()).filter(gBad).length;if(!had)de.classList.remove('gfit');return n;}
+function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBUSY||document.body.classList.contains('agent'))return;GBUSY=true;de.classList.add('gfit');
+  gUndo();
+  /* 1. the content column: a whole, even number of squares, centered, so both edges and the middle are on dots */
+  var minPad=cw<720?14:cw<1000?24:36,n=Math.floor(Math.min(1320,cw-2*minPad)/GRID);n-=n%(cw>=1000?4:2);
+  var gw=n*GRID,pl=Math.floor((cw-gw)/2),pr=cw-gw-pl;GX=pl%GRID;GY=0;
+  de.style.setProperty('--gw',gw+'px');de.style.setProperty('--gpl',pl+'px');de.style.setProperty('--gpr',pr+'px');
+  de.style.setProperty('--gx',(GX-GRID/2)+'px');de.style.setProperty('--gy',(GY-GRID/2)+'px');de.classList.add('gs');
+  var T=gTargets(),I=gInner(),root=document.getElementById('human'),S=[],isT=new Set(T),isI=new Set(I);
+  T.concat(I).forEach(function(e){for(var c=e;c&&c!==root&&c!==document.body;c=c.parentElement){if(S.indexOf(c)<0)S.push(c);}});
+  S.sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
+  var norm=function(v){return v<6?0:Math.max(GRID,Math.round(v/GRID)*GRID);},px=function(v){return parseFloat(v)||0;};
+  /* 2. spacing: every padding, margin and gap around a block becomes whole squares (read everything first, then write) */
+  var W=[];S.forEach(function(e){var cs=getComputedStyle(e),leaf=!e.querySelector('*')||(isI.has(e)&&!S.some(function(x){return x!==e&&e.contains(x);}));
+    if(e.tagName==='FOOTER'||e.tagName==='IMG'||e.tagName==='INPUT')return;
+    ['Top','Bottom'].forEach(function(sd){var m=px(cs['margin'+sd]);if(m>0&&Math.abs(norm(m)-m)>.3)W.push([e,'margin-'+sd.toLowerCase(),norm(m)+'px']);});
+    if(leaf||/^(A|BUTTON)$/.test(e.tagName)&&isI.has(e))return;
+    ['Top','Bottom','Left','Right'].forEach(function(sd){var pd=px(cs['padding'+sd]),bd=px(cs['border'+sd+'Width']);if(pd+bd<=0)return;
+      if((sd==='Left'||sd==='Right')&&e.tagName==='SECTION')return;var want=Math.max(0,norm(pd+bd)-bd);if(Math.abs(want-pd)>.3)W.push([e,'padding-'+sd.toLowerCase(),want+'px']);});
+    var rg=px(cs.rowGap),cg=px(cs.columnGap),d=cs.display;
+    if(d.indexOf('grid')>=0||d.indexOf('flex')>=0){if(rg>0&&Math.abs(norm(rg)-rg)>.3)W.push([e,'row-gap',Math.max(GRID,norm(rg))+'px']);
+      if(d.indexOf('flex')>=0&&cg>0&&Math.abs(norm(cg)-cg)>.3)W.push([e,'column-gap',Math.max(GRID,norm(cg))+'px']);}});
+  W.forEach(function(w){gSet(w[0],w[1],w[2]);});
+  /* 3. columns: every column edge moves to the nearest dot line, every gap between columns becomes whole squares */
+  S.forEach(function(c){var cs=getComputedStyle(c);if(cs.display.indexOf('grid')<0)return;
+    var cg=px(cs.columnGap),cols=cs.gridTemplateColumns.split(' ').map(parseFloat);if(cols.length<2||cols.some(function(w){return !(w>=1);}))return;
+    var r=c.getBoundingClientRect(),x0=r.left+scrollX+px(cs.borderLeftWidth)+px(cs.paddingLeft),xR=r.right+scrollX-px(cs.borderRightWidth)-px(cs.paddingRight);
+    var gu=cg>0?Math.max(1,Math.round(cg/GRID)):0,ends=[],pos=x0;cols.forEach(function(w){pos+=w;ends.push(pos);pos+=cg;});
+    /* a gap centered exactly on a dot line can only be an even number of squares wide (and the other way round), or the columns come out lopsided */
+    var rel=(ends[0]+cg/2-GX)/GRID,fr=rel-Math.floor(rel),onDot=Math.min(fr,1-fr)<.07,onHalf=Math.abs(fr-.5)<.07;
+    if((onDot&&gu%2)||(onHalf&&gu%2===0&&gu>0)){var lo=gu-1,hi=gu+1;gu=(lo>=1&&Math.abs(lo-cg/GRID)<=Math.abs(hi-cg/GRID))?lo:hi;}
+    var out=[],start=x0;for(var i=0;i<cols.length;i++){var end;
+      if(i===cols.length-1)end=xR;else{var cen=(ends[i]+cg/2-GX)/GRID;cen=gu%2?Math.round(cen-.5)+.5:Math.round(cen);end=cen*GRID+GX-gu*GRID/2;}
+      out.push(Math.max(GRID,end-start));start=end+gu*GRID;}
+    gSet(c,'grid-template-columns',out.map(function(w){return w.toFixed(2)+'px';}).join(' '));gSet(c,'column-gap',(gu*GRID)+'px');});
+  /* 4. widths: a box narrower than its column is rounded to whole squares */
+  S.forEach(function(e){if(e.tagName==='FOOTER'||!(isT.has(e)||isI.has(e)))return;var r=e.getBoundingClientRect(),tl=gTol(e),l=Math.abs(gOff(r.left+scrollX,GX))<=tl,rt=Math.abs(gOff(r.right+scrollX,GX))<=tl;if(l&&rt)return;
+    var p=e.parentElement.getBoundingClientRect(),cap=Math.max(GRID,Math.floor((p.width+.8)/GRID)*GRID),step=(l||rt)?GRID:2*GRID,w=Math.max(step,Math.min(cap,Math.round(r.width/step)*step));
+    gSet(e,'box-sizing','border-box');gSet(e,'width',w+'px');gSet(e,'max-width','none');gSet(e,'min-width','0');gSet(e,'flex-shrink','0');
+    /* never squeeze: if the narrower width overflows or wraps a line, take the next square up */
+    if((e.scrollWidth>e.clientWidth+1||(w<r.width-.5&&(isI.has(e)||e.getBoundingClientRect().height>r.height+2)))&&w+step<=cap)gSet(e,'width',(w+step)+'px');});
+  /* 4b. centering is frozen first: anything centered or bottom-aligned in its row keeps its place, rounded to whole squares,
+         and is then laid out from the top. otherwise every later change would re-center it off the dots */
+  var rnd=function(v){return Math.round(v/GRID)*GRID;};
+  S.forEach(function(e){if(e.tagName==='FOOTER'||(!isT.has(e)&&e.closest('[data-build]')))return;
+    var cs=getComputedStyle(e),p=e.parentElement,ps=getComputedStyle(p),pd=ps.display,col=pd.indexOf('flex')>=0&&ps.flexDirection.indexOf('column')>=0;
+    if((pd.indexOf('grid')>=0||(pd.indexOf('flex')>=0&&!col))){var al=cs.alignSelf;if(al==='auto'||al==='normal')al=ps.alignItems;
+      if(/center|end/.test(al)){var a0=e.getBoundingClientRect().top;gSet(e,'align-self','start');var a1=e.getBoundingClientRect().top;if(Math.abs(a0-a1)>.5)gSet(e,'margin-top',(px(cs.marginTop)+Math.max(0,rnd(a0-a1)))+'px');}}
+    var d=cs.display,prop=d.indexOf('grid')>=0?'align-content':(d.indexOf('flex')>=0&&cs.flexDirection.indexOf('column')>=0?'justify-content':''),kid=null;
+    if(prop&&/center|end|space/.test(cs[prop==='align-content'?'alignContent':'justifyContent'])){[].some.call(e.children,function(c){if(c.offsetParent!==null&&getComputedStyle(c).position!=='absolute'){kid=c;return true;}});
+      if(kid){var k0=kid.getBoundingClientRect().top;gSet(e,prop,'start');var k1=kid.getBoundingClientRect().top;if(Math.abs(k0-k1)>.5)gSet(e,'padding-top',(px(getComputedStyle(e).paddingTop)+Math.max(0,rnd(k0-k1)))+'px');}}});
+  /* 5. tops and heights, top of the page to the bottom: each box starts on a dot row and is a whole number of squares tall.
+        a box that holds other boxes gets its height after they have theirs */
+  var mt=function(e){return px(getComputedStyle(e).marginTop);},stack=[],topOf=function(e){return e.getBoundingClientRect().top+scrollY;};
+  /* heights: what has to land on a dot row is the box's bottom edge (a box inside a bordered parent starts a border-width in) */
+  var tall=function(e){if(e.tagName==='FOOTER'||e.matches('.knob')||!(isT.has(e)||isI.has(e)))return;var cs=getComputedStyle(e),r=e.getBoundingClientRect(),h=r.height,near=e.matches(GNEAR)&&!isT.has(e),onRow=Math.abs(gOff(r.top+scrollY,GY))<=1.7,bot=onRow?r.bottom+scrollY-GY:h;
+    var par=e.parentElement,inset=0;if(onRow&&!isT.has(e)&&(isT.has(par)||isI.has(par))&&par.lastElementChild===e){var pcs=getComputedStyle(par);if(!px(pcs.paddingBottom))inset=px(pcs.borderBottomWidth);}
+    var want=(near?Math.round(bot/GRID):Math.ceil((bot+inset-.05)/GRID))*GRID-inset,hh=h+want-bot;if(hh<GRID-2){hh+=GRID;}if(Math.abs(hh-h)<=.05)return;
+    if(near){if(cs.aspectRatio!=='auto'){gSet(e,'width',r.width+'px');gSet(e,'aspect-ratio','auto');}
+      gSet(e,'box-sizing','border-box');gSet(e,'height',hh+'px');if(e.tagName==='IMG'&&cs.objectFit==='fill')gSet(e,'object-fit','cover');return;}
+    /* a window grows by giving the extra to its picture, not by leaving a blank strip under it */
+    var fill=e.matches('.shot')&&e.querySelector('.slides');if(fill&&gVis(fill)){if(getComputedStyle(fill).aspectRatio!=='auto'){gSet(fill,'width',fill.getBoundingClientRect().width+'px');gSet(fill,'aspect-ratio','auto');}gSet(fill,'height',(fill.getBoundingClientRect().height+hh-h)+'px');if(Math.abs(e.getBoundingClientRect().height-hh)<=.05)return;}
+    if(cs.aspectRatio!=='auto'){gSet(e,'width',r.width+'px');gSet(e,'aspect-ratio','auto');}
+    gVar(e,'--gh',hh+'px');};
+  var top=function(e){var blk=isT.has(e),inn=!blk&&isI.has(e);if(inn?!e.matches(GTOP):(!blk&&e.closest('[data-build]')))return;
+    var t0=topOf(e),d=gOff(t0,GY),tl=gTol(e);if(Math.abs(d)<=(tl>1?tl:.05))return;
+    var m0=mt(e),add=d>0?GRID-d:-d;gVar(e,'--gm',(m0+add)+'px');var t1=topOf(e);
+    if(Math.abs(gOff(t1,GY))<=tl)return;
+    /* a block that moved half as far is centered in its row, so it needs twice the push */
+    if(Math.abs((t1-t0)-add/2)<1){
+      /* it moved half as far: it is centered. push it twice as hard toward the nearer row, down with space above or up with space below */
+      if(add<=GRID/2){gVar(e,'--gm',(m0+2*add)+'px');if(Math.abs(gOff(topOf(e),GY))<=tl)return;}
+      else{gDrop(e,'--gm');gVar(e,'--gb',(px(getComputedStyle(e).marginBottom)+2*(GRID-add))+'px');if(Math.abs(gOff(topOf(e),GY))<=tl)return;gDrop(e,'--gb');}}
+    gDrop(e,'--gm');};
+  for(var pass=0;pass<4;pass++){S.forEach(function(e){while(stack.length&&!stack[stack.length-1].contains(e))tall(stack.pop());top(e);stack.push(e);});while(stack.length)tall(stack.pop());
+    if(!T.concat(I).some(gBad))break;}
+  if(GRO){GRO.disconnect();T.concat(I).forEach(function(e){GRO.observe(e);});}
+  GLEFT=T.concat(I).filter(gBad).length;de.classList.remove('gfit');GBUSY=false;if(typeof regeom==='function'&&jobs.length)regeom();}
+window.__grid={fit:gridFit,off:gridOff,bad:function(){return gTargets().concat(gInner()).filter(gBad);}};
+function gridSoon(){clearTimeout(GT);GT=setTimeout(function(){gridFit();},140);}
+addEventListener('resize',gridSoon);
+if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var nd=ms[i].addedNodes[j];if(nd.nodeType===1&&!nd.classList.contains('frame')){if(nd.hasAttribute('data-build')||nd.querySelector('[data-build]'))gridSoon();else gridCheck();return;}}}).observe(document.getElementById('human'),{childList:true,subtree:true});addEventListener('load',gridCheck);
+document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG')gridCheck();},true);
+
 /* ---- pages ---- */
 var PAGES=['home','build','write','credentials','hire'];
 function route(){var h=(location.hash||'#home').slice(1);if(PAGES.indexOf(h)<0)h='home';
   document.querySelectorAll('[data-page]').forEach(function(p){p.hidden=p.getAttribute('data-page')!==h;});
   document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-nav')===h);});
   scrollTo(0,0);document.title=(h==='home'?'simi bharaj · forward deployed engineer':'simi bharaj · '+h);
-  if(h==='hire')setTimeout(function(){$('b1').focus({preventScroll:true});},900);}
+  if(h==='hire')setTimeout(function(){$('b1').focus({preventScroll:true});},900);gridFit();}
 addEventListener('hashchange',route);route();
 
 /* ---- human / agent ---- */
@@ -1236,7 +1361,7 @@ function agentText(){var L=[];
   L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed, scored 926. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- microsoft certified: azure ai apps and agents developer associate (exam ai-103): passed, dec 2026','- in progress: project management professional (pmp), pmi','',
    '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
-function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;
+function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;if(!agent)gridFit();
   $('mHuman').setAttribute('aria-pressed',String(!agent));$('mAgent').setAttribute('aria-pressed',String(agent));
   if(agent)$('agentPre').textContent=agentText();scrollTo(0,0);}
 $('mHuman').addEventListener('click',function(){setMode(false);});$('mAgent').addEventListener('click',function(){setMode(true);});

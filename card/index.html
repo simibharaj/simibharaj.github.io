@@ -16,7 +16,7 @@
 :root{--ink:#141414;--soft:#5d5a55;--line:rgba(20,20,20,.12);--paper:#ffffff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body{background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 50% -11px/22px 22px;color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:hidden}
 #water{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 .stage{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
 .hint{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;transition:opacity .4s}
@@ -65,6 +65,9 @@ body{background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,trans
 .stage{gap:16px}
 .btn{min-height:50px}
 .btn.main{background:var(--pk);border-color:var(--pk);color:#fff}@media (hover:hover){.btn.main:hover{background:#e93f88}}
+
+/* the dot grid: everything on this page is sized and spaced in whole 22px squares; the script at the end sets the card and button widths */
+.stage{gap:22px!important}.hint{height:22px;line-height:22px}.actions{gap:22px}.two{gap:44px}.btn{min-height:44px!important;height:44px}.socials{margin-top:0;height:22px;align-items:center}
 </style>
 </head>
 <body>
@@ -195,6 +198,19 @@ body{background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,trans
   };
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw(t0);}else requestAnimationFrame(draw);
 })();
+</script>
+<script>
+/* the card sits on the page's dot paper: the card and the buttons are a whole number of squares wide and tall, and start on a dot row */
+(function(){var G=22,st=document.getElementById('stage'),sc=document.querySelector('.scene'),ac=document.querySelector('.actions');if(!st||!sc||!ac)return;
+function fit(){[[sc,['width','height','aspect-ratio']],[ac,['width']],[st,['padding-top','justify-content']]].forEach(function(x){x[1].forEach(function(p){x[0].style.removeProperty(p);});});
+  var vw=document.documentElement.clientWidth,cap=Math.floor((vw-16)/(2*G))*2*G,r=sc.getBoundingClientRect(),a=ac.getBoundingClientRect();if(!r.width)return;
+  var w=Math.max(4*G,Math.min(cap,Math.round(r.width/(2*G))*2*G)),h=Math.round(w*r.height/r.width/G)*G;
+  sc.style.setProperty('aspect-ratio','auto');sc.style.width=w+'px';sc.style.height=h+'px';ac.style.width=Math.max(4*G,Math.min(cap,Math.round(a.width/(2*G))*2*G))+'px';
+  /* centered on the screen, to the nearest dot row */
+  st.style.setProperty('justify-content','flex-start');st.style.setProperty('padding-top','0px');
+  var kids=[].filter.call(st.children,function(c){return c.offsetParent!==null;}),top=kids[0].getBoundingClientRect().top+scrollY,bot=kids[kids.length-1].getBoundingClientRect().bottom+scrollY;
+  st.style.setProperty('padding-top',Math.max(G,Math.round((innerHeight-(bot-top))/2/G)*G)+'px');}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
