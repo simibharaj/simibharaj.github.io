@@ -122,6 +122,16 @@
     },
     {
       "rank": 13,
+      "title": "this site, measured",
+      "what": "posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go.",
+      "url": "https://posthog.com/",
+      "tags": [
+        "posthog",
+        "web analytics"
+      ]
+    },
+    {
+      "rank": 14,
       "title": "retirement income calculator",
       "status": "historical",
       "what": "a calculator i coded myself that shows where retirement income actually comes from.",
@@ -129,7 +139,7 @@
       "tags": []
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "audits & market research",
       "what": "website and seo audits for tampa businesses, plus market research built from county records.",
       "url": null,

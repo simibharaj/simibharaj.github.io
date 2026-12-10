@@ -24,8 +24,9 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 9. training wheels: a next-sentence copilot for insurance calls, built from 35 transcripts of my own training. https://simibharaj.me/work/training-wheels.webp
 10. the revenue desk: the crm i built for my nfc business. prospects, campaigns and the daily report in one app. https://simibharaj.me/work/revenue-desk.webp
 11. the usage archive: every prompt and hour i've put into ai since june 2025, turned into a dashboard. https://simibharaj.me/ai-usage-archive/dashboard/
-12. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
-13. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
+12. this site, measured: posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go. https://posthog.com/
+13. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
+14. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
 
 ## code
 - healthcare-bdr-agent (JavaScript): voice plus an email sequence engine for healthcare outreach. https://gethealthcarebdr.com/
