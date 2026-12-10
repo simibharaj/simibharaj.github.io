@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the rep dashboard · simi bharaj</title>
+<meta name="description" content="a dashboard i built at pfizer that the company rebuilt inside veeva and rolled out across the u.s. branded field force.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--soft:#5d5a55;--line:rgba(20,20,20,.14);--pink:#ff4f9a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) clamp(18px,5vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(40px,8vh,80px)}
+.top a{color:var(--ink);font-weight:700;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.top a.back{font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 16px}
+.top a.back:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.kick{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(64px,14vw,120px)/.86 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 22px}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:clamp(19px,2.6vw,23px);line-height:1.4;margin:0 0 8px;max-width:30em}
+h2{font:400 clamp(26px,4.4vw,34px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:56px 0 14px;padding-top:22px;border-top:1.5px solid var(--ink)}
+p{margin:0 0 14px}
+dl{margin:0}
+dt{font-weight:700;margin-top:18px}
+dd{margin:4px 0 0;color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--pink)}
+.small{color:var(--soft);font-size:14.5px;margin-top:56px}
+</style>
+<style>
+ul.plain{margin:0 0 14px;padding-left:20px}ul.plain li{margin:6px 0}
+.fig{margin:26px 0;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:18px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.nums div{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:14px}
+.nums b{display:block;font:400 34px/1 "Anton",Impact,sans-serif}
+.nums span{font-size:14px;color:var(--soft)}
+h3{font-size:18px;margin:26px 0 6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">simi bharaj</a><a class="back" href="/#build">back to my work</a></div>
+  <div class="kick">case study · pfizer</div>
+  <h1>the rep <em>dashboard.</em></h1>
+  <p class="lede">a dashboard i built at pfizer so reps could see their own progress against an ai targeting tool. pfizer rebuilt it inside veeva and rolled it out across the u.s. branded field force.</p>
+
+  <h2>the problem</h2>
+  <p>pfizer brought in an ai tool that set how often each rep should see each doctor. reps were graded on keeping up with it.</p>
+  <p>the only way to check was a report that came once a week. it arrived late and it was often wrong. i kept getting flagged for a number i had no way to watch.</p>
+
+  <h2>what i built</h2>
+  <p>the targets lived in one system that refreshed weekly. my call activity lived in veeva and synced daily. the two did not talk to each other.</p>
+  <p>i joined them in one workbook that ran like a dashboard. for every doctor in my territory it showed the visits required and the visits done, color coded so i could see who was behind before the week closed. it also flagged doctors the tool was pushing who were no longer on my list.</p>
+  <figure class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="two pfizer systems feed one dashboard, which pfizer then rebuilt inside veeva for the field force" xmlns="http://www.w3.org/2000/svg" font-family="Inter Tight,system-ui,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#141414" stroke-width="1.6"/></marker></defs>
+<g fill="#fff" stroke="#141414" stroke-width="1.5"><rect x="60" y="14" width="250" height="62" rx="10"/><rect x="370" y="14" width="250" height="62" rx="10"/><rect x="140" y="132" width="400" height="66" rx="10" fill="#ff4f9a" stroke="#ff4f9a"/><rect x="140" y="254" width="400" height="62" rx="10"/></g>
+<g text-anchor="middle" fill="#141414"><text x="185" y="41" font-weight="700" font-size="16">targeting system</text><text x="185" y="61" font-size="13">required visits per doctor, weekly</text>
+<text x="495" y="41" font-weight="700" font-size="16">veeva</text><text x="495" y="61" font-size="13">my call activity, daily</text>
+<text x="340" y="161" font-weight="700" font-size="17" fill="#fff">the dashboard i built</text><text x="340" y="182" font-size="13" fill="#fff">progress per doctor, who is behind, who is off my list</text>
+<text x="340" y="281" font-weight="700" font-size="16">rebuilt by pfizer inside veeva</text><text x="340" y="301" font-size="13">rolled out across the u.s. branded field force</text></g>
+<g stroke="#141414" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M185 76L300 130"/><path d="M495 76L380 130"/><path d="M340 198L340 252"/></g>
+</svg><figcaption>the flow only. no pfizer data appears on this page.</figcaption></figure>
+
+  <h2>what happened</h2>
+  <p>i sent it up. pfizer rebuilt my report and its logic inside veeva and rolled it out across the u.s. branded field force.</p>
+
+  <h2>what it took</h2>
+  <p>i had no engineering support. the two systems did not share data, so i built the one view a rep could use between calls.</p>
+  <p class="small">simi bharaj · tampa, florida</p>
+</main>
+</body>
+</html>

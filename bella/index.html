@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bella in production · simi bharaj</title>
+<meta name="description" content="how bella, my healthcare voice agent, runs on live calls: the rules she cannot break, what broke, how i test her and day one numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--soft:#5d5a55;--line:rgba(20,20,20,.14);--pink:#ff4f9a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) clamp(18px,5vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(40px,8vh,80px)}
+.top a{color:var(--ink);font-weight:700;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.top a.back{font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 16px}
+.top a.back:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.kick{font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{font:400 clamp(64px,14vw,120px)/.86 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 22px}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{font-size:clamp(19px,2.6vw,23px);line-height:1.4;margin:0 0 8px;max-width:30em}
+h2{font:400 clamp(26px,4.4vw,34px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:56px 0 14px;padding-top:22px;border-top:1.5px solid var(--ink)}
+p{margin:0 0 14px}
+dl{margin:0}
+dt{font-weight:700;margin-top:18px}
+dd{margin:4px 0 0;color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--pink)}
+.small{color:var(--soft);font-size:14.5px;margin-top:56px}
+</style>
+<style>
+ul.plain{margin:0 0 14px;padding-left:20px}ul.plain li{margin:6px 0}
+.fig{margin:26px 0;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:18px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.nums div{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:14px}
+.nums b{display:block;font:400 34px/1 "Anton",Impact,sans-serif}
+.nums span{font-size:14px;color:var(--soft)}
+h3{font-size:18px;margin:26px 0 6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">simi bharaj</a><a class="back" href="/#build">back to my work</a></div>
+  <div class="kick">case study · live since dec 9, 2026</div>
+  <h1>bella in <em>production.</em></h1>
+  <p class="lede">bella is a voice agent that calls healthcare practices, qualifies the office and hands warm accounts to a sales rep.</p>
+  <p>i built her from the playbook i wrote to train a human to do the same job. she went live on real calls on december 9, 2026, on a referral partnership with nexhealth.</p>
+
+  <h2>how she is built</h2>
+  <p>a voice agent places the call. a receiver script catches the result of every call and writes it to a call log. the same result goes to posthog, where a dashboard, error tracking and a daily review agent read it. i approve every change before it ships.</p>
+
+  <h2>rules she cannot break</h2>
+  <p>these live in the server, so no prompt can talk her out of them.</p>
+  <ul class="plain">
+    <li>calls only inside two windows on weekdays, in the practice's own time zone</li>
+    <li>one call per office per day, 15 calls a day at most</li>
+    <li>she stops after three failed calls in a row</li>
+    <li>an office that says no moves to do not contact and is never dialed again</li>
+    <li>no calls in states that do not allow them. those offices get email only</li>
+    <li>she never quotes a price. pricing belongs to the client's rep</li>
+    <li>one switch turns all live calling off</li>
+  </ul>
+
+  <h2>what broke, and what i changed</h2>
+  <h3>she said "sent" before anything was sent</h3>
+  <p>in simulated voicemail calls she told the office an email was on its way before the send had happened. i reordered the tool steps so she can only report a send after it succeeds, then reran the batch.</p>
+  <h3>she invented social proof</h3>
+  <p>against a skeptical caller she skipped discovery and made up a customer reference. i added rules against unsupported claims and retested with harder callers.</p>
+  <h3>my tests were grading the wrong prompt</h3>
+  <p>the test override prompt was not the prompt running live. passing scores meant nothing until i fixed that.</p>
+  <h3>duplicate and test events were polluting real data</h3>
+  <p>a code review of the call tracking found 6 high and 4 medium issues. the same call could be counted twice, test calls could mix with live ones, and private details could leak into analytics. version 10 of the receiver fixed all ten.</p>
+  <h3>a call that never connected jammed the dialer</h3>
+  <p>on day one, one failed dial blocked every call behind it. error tracking caught it, i fixed it, and calls resumed 30 minutes later.</p>
+  <h3>an analytics key was sitting in public page code</h3>
+  <p>i found it, reset it and moved the new one server side. the old key is now rejected.</p>
+
+  <h2>how i test her</h2>
+  <p>every failure from a real call becomes a test i can replay: a phone menu, being put on hold, a joke greeting. the current fix passes 26 of 26.</p>
+  <p>i also tested a higher-settings model against the live one. it scored 27 of 32 against 29 of 32, so i did not ship it.</p>
+
+  <h2>day one</h2>
+  <div class="nums">
+    <div><b>11</b><span>live calls</span></div>
+    <div><b>6</b><span>offices picked up</span></div>
+    <div><b>1</b><span>office engaged, a 142 second conversation</span></div>
+    <div><b>0</b><span>demos booked</span></div>
+  </div>
+  <p>one office gave a hard no and moved to do not contact. model cost was about 8 cents a call.</p>
+
+  <h2>still open</h2>
+  <ul class="plain">
+    <li>she hangs up on "press 1 for new patients" menus. the fix is written and being tested on a copy first</li>
+    <li>6 of the first 11 calls have outcome labels too vague to learn from. new labels are next</li>
+    <li>follow-up emails are drafted but not yet sent automatically</li>
+  </ul>
+  <p>the code is private. i walk through it on a call. <a href="https://gethealthcarebdr.com/demo" target="_blank" rel="noopener">see the product demo</a>.</p>
+
+  <p class="small">simi bharaj · tampa, florida</p>
+</main>
+</body>
+</html>
