@@ -50,6 +50,35 @@ def static_checks():
         for src in re.findall(r'<iframe[^>]*?(?:data-src|src)="(https://[^/"]+)', html):
             if src not in allowed:
                 fail("an embedded frame is blocked by the site's security policy: " + src)
+    # every edition cover numeral must match the original glass set (size, color strength, softness, white background)
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("glass_numeral", str(ROOT / "scripts/glass_numeral.py"))
+        glass = importlib.util.module_from_spec(spec); spec.loader.exec_module(glass)
+        for f in sorted((ROOT / "work").glob("glass-[0-9][0-9]*.webp")):
+            _, bad = glass.problems(str(f))
+            if bad:
+                fail("cover numeral %s does not match the set (%s). rebuild it: python3 scripts/glass_numeral.py make %s" % (f.name, "; ".join(bad), f.stem[6:8]))
+    except ImportError as e:
+        fail("cover numerals could not be measured (%s)" % e)
+    # a published edition must be everywhere on the site at once: the editions row, its numeral, and the plain-text mirror
+    try:
+        live_eds = json.loads((ROOT / "data/live.json").read_text()).get("editions_live", [])
+    except Exception:
+        live_eds = []
+    block = re.search(r"var EDITIONS=\[(.*?)\n\];", html, re.S)
+    listed = re.findall(r"\{n:'(\d{2})'", block.group(1)) if block else []
+    mirror = (ROOT / "index.md").read_text() if (ROOT / "index.md").is_file() else ""
+    for n in sorted(set(live_eds) | set(listed)):
+        if n in live_eds and n not in listed:
+            fail("edition %s is published but missing from the editions row in index.html" % n)
+        for name in ("glass-%s.webp" % n, "glass-%s-card.webp" % n):
+            if not (ROOT / "work" / name).is_file():
+                fail("edition %s has no %s. make it: python3 scripts/glass_numeral.py make %s" % (n, name, n))
+        if mirror and not re.search(r"edition %s\b" % n, mirror, re.I):
+            fail("edition %s is missing from index.md (the plain-text mirror)" % n)
+    if listed and listed != sorted(listed, reverse=True):
+        fail("the editions row is out of order; the newest edition goes first")
     # a subscriber number typed into the copy would go stale the first week the live number changes
     for m in re.finditer(r"(\d[\d,]*\+?)(?:\s+|',\s*')(?:newsletter\s+)?subscribers(?!',\s*'subs')", html):
         fail("a subscriber number is typed in by hand (line %d: %s); use data-live=\"subs\" so the weekly update reaches it" % (html.count("\n", 0, m.start()) + 1, m.group(0)))

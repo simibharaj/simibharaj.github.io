@@ -32,7 +32,7 @@ jobs:
           node-version: "20"
       - name: Install checker tools
         run: |
-          pip install --quiet playwright
+          pip install --quiet playwright pillow numpy
           npm install --global --silent lighthouse@12
       - name: Site check (desktop + iPhone, every page)
         env:
