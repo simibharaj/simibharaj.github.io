@@ -12,7 +12,7 @@ It checks the site the way a visitor sees it, on a desktop screen and on an iPho
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
   6. every page builds in reading order: top to bottom, left to right (the sliding editions row moves by design and is skipped)
-  7. the graph paper: every block and every box inside a block sits on the grid lines, on every page, on desktop and iPhone
+  7. the graph paper: big squares (12 across on desktop, 4 on a phone), and every block starts and ends on a square line, on every page, on desktop and iPhone
 
 Usage, from the repo root:  python3 scripts/check_site.py
 Needs: node, python playwright, and chrome at /usr/bin/google-chrome (or CHROME=path).
@@ -239,10 +239,11 @@ async def check_device(p, browser, dev, base):
         left = await pg.evaluate("[...document.querySelectorAll('[data-build]')].filter(e=>e.offsetParent!==null&&!e.classList.contains('built')).length")
         if left:
             fail(f"{name}: {left} blocks were never built")
-        # the page is drawn on graph paper: every block's four edges, and every box inside a block, must sit on the grid lines.
+        # the page is drawn on big-square graph paper: every block's four edges must sit on the square lines.
         # measured here from the page itself (not by the fitter's own count), with entrance animations held still
-        grid = await pg.evaluate("""(()=>{var de=document.documentElement,cs=getComputedStyle(de),G=22,gx=parseFloat(cs.getPropertyValue('--gx'))+G/2,gy=parseFloat(cs.getPropertyValue('--gy'))+G/2;
-          if(isNaN(gx)||isNaN(gy))return {err:'the page never fitted itself to the grid'};
+        grid = await pg.evaluate("""(()=>{var de=document.documentElement,cs=getComputedStyle(de),G=parseFloat(cs.getPropertyValue('--gs')),gx=parseFloat(cs.getPropertyValue('--glx')),gy=parseFloat(cs.getPropertyValue('--gly'));
+          if(isNaN(G)||isNaN(gx)||isNaN(gy))return {err:'the page never fitted itself to the grid'};
+          if(G<80)return {err:'the squares are '+G+'px: they must be the big squares (about 90 to 110px)'};
           var off=(v,o)=>{var m=((v-o)%G+G)%G;return Math.abs(m>G/2?m-G:m)};de.classList.add('gfit');var bad=[];
           document.querySelectorAll('#human [data-build]').forEach(e=>{if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
             var d=Math.max(off(r.left+scrollX,gx),off(r.right+scrollX,gx),off(r.top+scrollY,gy),off(r.bottom+scrollY,gy));

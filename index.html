@@ -34,8 +34,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-/* graph paper: a fine line every 22px and a second line on every fourth one, so each 88px square reads a touch darker. --gl is the one dial for how dark the lines are */
-body{margin:0;--gl:rgba(20,20,20,.04);background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px),linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:22px 22px,22px 22px,88px 88px,88px 88px;background-position:var(--glx,0px) var(--gly,0px),var(--glx,0px) var(--gly,0px),var(--gmx,0px) var(--gmy,0px),var(--gmx,0px) var(--gmy,0px);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
+/* graph paper: big squares. the page is laid out on them: 12 squares across on a desktop, 8 on a tablet, 4 on a phone.
+   gridFit() sets the square size (--gs) and where the lines start. --gl is the one dial for how dark the lines are */
+body{margin:0;--gl:rgba(20,20,20,.075);background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:var(--gs,110px) var(--gs,110px);background-position:var(--glx,0px) var(--gly,0px);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--pink);color:#fff}
 [hidden]{display:none!important}
@@ -84,7 +85,11 @@ section{position:relative;padding:clamp(72px,11vh,130px) clamp(16px,4vw,48px);ma
 /* the grid: gridFit() makes the content column a whole number of dot squares wide and puts every block on the dots */
 html.gs section,html.gs footer,html.gs #agentView .agenttext{max-width:none;padding-left:var(--gpl);padding-right:var(--gpr)}
 html.gs #human .btn{height:44px;min-height:0;padding-top:0;padding-bottom:0;justify-content:center;box-sizing:border-box}html.gs #human .btn.nlbig{height:66px}html.gs .btns{align-items:flex-end}
-html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}
+html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}html.gs .kick[data-build]{display:flex;align-items:flex-end;gap:.5em;padding-bottom:18px;box-sizing:border-box}
+/* on small screens the hire box has no side padding of its own (its blocks sit on the square lines); the text inside each block is inset instead */
+@media (max-width:999px){html.gs .contact .in>[data-build]{padding-left:18px;padding-right:18px;box-sizing:border-box}}
+/* a row of the essay list is one square tall */
+html.gs .essay{padding-top:14px;padding-bottom:14px}
 /* the arcade screen draws its own graph paper: the fitter lines it up with the page's lines exactly */
 html.gs .pick .ico{width:88px;height:88px}
 @media (max-width:760px){html.gs .pick .ico{width:66px;height:66px}}
@@ -352,7 +357,7 @@ a.mrow:hover h4{color:var(--pink)}
 .edstage>.arcade{grid-column:1/-1}
 .arcade{margin-top:30px;border:1.5px solid var(--ink);border-radius:18px;background:transparent;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
 .arcade .scr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px;padding:34px 38px;min-height:340px}
-.arcade .scr{background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px),linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:22px 22px,22px 22px,88px 88px,88px 88px;background-position:var(--sx,-1.5px) var(--sy,-1.5px),var(--sx,-1.5px) var(--sy,-1.5px),var(--smx,-1.5px) var(--smy,-1.5px),var(--smx,-1.5px) var(--smy,-1.5px);isolation:isolate}
+.arcade .scr{background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:var(--gs,110px) var(--gs,110px);background-position:var(--sx,0px) var(--sy,0px);isolation:isolate}
 .arcade .big img{background:transparent;mix-blend-mode:multiply}
 .arcade .scr.in>*{animation:scrin .45s ease backwards}
 @keyframes scrin{from{opacity:0;transform:translateY(8px)}}
@@ -1239,9 +1244,9 @@ var GFIX=[],GT=null,GBUSY=false,GLEFT=0,GRO=window.ResizeObserver?new ResizeObse
 function gridCheck(){clearTimeout(gridCheck.t);gridCheck.t=setTimeout(function(){if(GBUSY)return;if(jobs.length||document.querySelector('#human .caret')){gridCheck();return;}if(gridOff()>GLEFT)gridFit();},jobs.length?260:60);}
 /* blocks the agents build, and the visible boxes inside them (buttons, pictures, windows, rows) */
 var GSEL='#human [data-build],#human [data-snap],footer',
-    GIN='.btn,.way,.knob,.in,.wall,.routes,.prev,.shot,.clist>li,.jobs>li,.reach>*,.essay img,.tiles>*,.dock,.arcade .scr,.arcade .picks,.pick .ico',
-    GTOP='.shot,.prev,.dock,.in,.wall,.routes,.arcade .txt .btn',   /* boxes inside a block that may be nudged down onto a dot row. cells and rows follow their neighbours */
-    GNEAR='img,.prev';   /* pictures and windows round to the nearest square; everything else only grows */
+    GIN='.in,.wall,.routes,.tiles>*,.arcade .scr,.arcade .picks',   /* boxes that hold blocks, and the cells of a block that is itself a grid */
+    GTOP='.in,.wall,.routes',
+    GNEAR='.g-none';
 function gOff(v,o){var m=((v-o)%GRID+GRID)%GRID;return m>GRID/2?m-GRID:m;}
 /* every change the fitter makes is recorded with what was there before, so a refit starts from the page as written */
 function gSet(el,prop,val){GFIX.push([el,prop,el.style.getPropertyValue(prop),el.style.getPropertyPriority(prop)]);el.style.setProperty(prop,val,'important');}
@@ -1258,46 +1263,53 @@ function gBad(e){var r=e.getBoundingClientRect(),f=e.tagName==='FOOTER',t=gTol(e
 function gridOff(){var de=document.documentElement,had=de.classList.contains('gfit');de.classList.add('gfit');var n=gTargets().concat(gInner()).filter(gBad).length;if(!had)de.classList.remove('gfit');return n;}
 function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBUSY||document.body.classList.contains('agent'))return;GBUSY=true;de.classList.add('gfit');
   gUndo();
-  /* 1. the content column: a whole, even number of squares, centered, so both edges and the middle are on dots */
-  var minPad=cw<720?14:cw<1000?24:36,n=Math.floor(Math.min(1320,cw-2*minPad)/GRID);n-=n%(cw>=1000?4:2);
-  var gw=n*GRID,pl=Math.floor((cw-gw)/2),pr=cw-gw-pl;GX=pl%GRID;GY=0;
+  /* 1. the squares: 12 across on a desktop, 8 on a tablet, 4 on a phone. the content column is exactly that many squares wide and centered */
+  var N=cw>=1000?12:cw>=640?8:4,minPad=cw<640?12:cw<1000?24:36;GRID=Math.max(40,Math.floor(Math.min(1320,cw-2*minPad)/N));
+  var gw=N*GRID,pl=Math.floor((cw-gw)/2),pr=cw-gw-pl;GX=pl%GRID;GY=0;
   de.style.setProperty('--gw',gw+'px');de.style.setProperty('--gpl',pl+'px');de.style.setProperty('--gpr',pr+'px');
-  de.style.setProperty('--gx',(GX-GRID/2)+'px');de.style.setProperty('--gy',(GY-GRID/2)+'px');de.classList.add('gs');
-  /* the paper's lines: fine lines run through GX/GY, the darker every-fourth lines start at the content column's left edge */
-  de.style.setProperty('--glx',GX+'px');de.style.setProperty('--gly',GY+'px');de.style.setProperty('--gmx',pl+'px');de.style.setProperty('--gmy',GY+'px');
+  de.style.setProperty('--gs',GRID+'px');de.style.setProperty('--glx',GX+'px');de.style.setProperty('--gly',GY+'px');de.classList.add('gs');
   var T=gTargets(),I=gInner(),root=document.getElementById('human'),S=[],isT=new Set(T),isI=new Set(I);
   T.concat(I).forEach(function(e){for(var c=e;c&&c!==root&&c!==document.body;c=c.parentElement){if(S.indexOf(c)<0)S.push(c);}});
   S.sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
-  var norm=function(v){return v<6?0:Math.max(GRID,Math.round(v/GRID)*GRID);},px=function(v){return parseFloat(v)||0;};
-  /* 2. spacing: every padding, margin and gap around a block becomes whole squares (read everything first, then write) */
-  var W=[];S.forEach(function(e){var cs=getComputedStyle(e),leaf=!e.querySelector('*')||(isI.has(e)&&!S.some(function(x){return x!==e&&e.contains(x);}));
-    if(e.tagName==='FOOTER'||e.tagName==='IMG'||e.tagName==='INPUT')return;
+  /* spacing under 30px closes up; anything more is at least one whole square */
+  var norm=function(v){return v<30?0:Math.max(GRID,Math.round(v/GRID)*GRID);},px=function(v){return parseFloat(v)||0;},page=function(e){return !e.parentElement.closest('[data-build]');},
+      boxed=function(e){var cs=getComputedStyle(e);return /^(IMG|FIGURE|VIDEO)$/.test(e.tagName)||px(cs.borderLeftWidth)>0||cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.boxShadow!=='none';};
+  /* 2. spacing between blocks becomes whole squares: the margins of blocks, and the padding and gaps of whatever holds them.
+        what is inside a block (a card's own padding, a button) is left as designed. read everything first, then write */
+  var W=[];S.forEach(function(e){var cs=getComputedStyle(e),blk=isT.has(e);if(e.tagName==='FOOTER'||!page(e)||(!blk&&e.hasAttribute('data-build')))return;
     ['Top','Bottom'].forEach(function(sd){var m=px(cs['margin'+sd]);if(m>0&&Math.abs(norm(m)-m)>.3)W.push([e,'margin-'+sd.toLowerCase(),norm(m)+'px']);});
-    if(leaf||/^(A|BUTTON)$/.test(e.tagName)&&isI.has(e))return;
+    if(blk)return;
     ['Top','Bottom','Left','Right'].forEach(function(sd){var pd=px(cs['padding'+sd]),bd=px(cs['border'+sd+'Width']);if(pd+bd<=0)return;
-      if((sd==='Left'||sd==='Right')&&e.tagName==='SECTION')return;var want=Math.max(0,norm(pd+bd)-bd);if(Math.abs(want-pd)>.3)W.push([e,'padding-'+sd.toLowerCase(),want+'px']);});
+      if((sd==='Left'||sd==='Right')&&e.tagName==='SECTION')return;var want=Math.max(0,norm(pd+bd)-bd);if(norm(pd+bd)===0)want=0;if(Math.abs(want-pd)>.3)W.push([e,'padding-'+sd.toLowerCase(),want+'px']);});
     var rg=px(cs.rowGap),cg=px(cs.columnGap),d=cs.display;
-    if(d.indexOf('grid')>=0||d.indexOf('flex')>=0){if(rg>0&&Math.abs(norm(rg)-rg)>.3)W.push([e,'row-gap',Math.max(GRID,norm(rg))+'px']);
-      if(d.indexOf('flex')>=0&&cg>0&&Math.abs(norm(cg)-cg)>.3)W.push([e,'column-gap',Math.max(GRID,norm(cg))+'px']);}});
+    if(d.indexOf('grid')>=0||d.indexOf('flex')>=0){if(rg>0&&Math.abs(norm(rg)-rg)>.3)W.push([e,'row-gap',norm(rg)+'px']);
+      if(d.indexOf('flex')>=0&&cg>0&&Math.abs(norm(cg)-cg)>.3)W.push([e,'column-gap',norm(cg)+'px']);}});
   W.forEach(function(w){gSet(w[0],w[1],w[2]);});
-  /* 3. columns: every column edge moves to the nearest dot line, every gap between columns becomes whole squares */
-  S.forEach(function(c){var cs=getComputedStyle(c);if(cs.display.indexOf('grid')<0)return;
+  /* 3. columns: every column edge moves to the nearest square line. a gap between columns becomes whole squares,
+        or closes up when it was narrower than half a square (text then keeps its breathing room as padding inside its own block) */
+  var closed=[];
+  S.forEach(function(c){var cs=getComputedStyle(c);if(cs.display.indexOf('grid')<0||!((page(c)&&!isT.has(c))||c.matches('.tiles,.wall')))return;
     var cg=px(cs.columnGap),cols=cs.gridTemplateColumns.split(' ').map(parseFloat);if(cols.length<2||cols.some(function(w){return !(w>=1);}))return;
     var r=c.getBoundingClientRect(),x0=r.left+scrollX+px(cs.borderLeftWidth)+px(cs.paddingLeft),xR=r.right+scrollX-px(cs.borderRightWidth)-px(cs.paddingRight);
-    var gu=cg>0?Math.max(1,Math.round(cg/GRID)):0,ends=[],pos=x0;cols.forEach(function(w){pos+=w;ends.push(pos);pos+=cg;});
-    /* a gap centered exactly on a dot line can only be an even number of squares wide (and the other way round), or the columns come out lopsided */
-    var rel=(ends[0]+cg/2-GX)/GRID,fr=rel-Math.floor(rel),onDot=Math.min(fr,1-fr)<.07,onHalf=Math.abs(fr-.5)<.07;
-    if((onDot&&gu%2)||(onHalf&&gu%2===0&&gu>0)){var lo=gu-1,hi=gu+1;gu=(lo>=1&&Math.abs(lo-cg/GRID)<=Math.abs(hi-cg/GRID))?lo:hi;}
+    var gu=Math.round(cg/GRID),ends=[],pos=x0;cols.forEach(function(w){pos+=w;ends.push(pos);pos+=cg;});
+    /* a gap centered exactly on a line can only be an even number of squares wide (and the other way round), or the columns come out lopsided */
+    var rel=(ends[0]+cg/2-GX)/GRID,fr=rel-Math.floor(rel),onLine=Math.min(fr,1-fr)<.07,onHalf=Math.abs(fr-.5)<.07;
+    if((onLine&&gu%2)||(onHalf&&gu%2===0)){var lo=gu-1,hi=gu+1;gu=(lo>=0&&Math.abs(lo-cg/GRID)<=Math.abs(hi-cg/GRID))?lo:hi;}
     var out=[],start=x0;for(var i=0;i<cols.length;i++){var end;
       if(i===cols.length-1)end=xR;else{var cen=(ends[i]+cg/2-GX)/GRID;cen=gu%2?Math.round(cen-.5)+.5:Math.round(cen);end=cen*GRID+GX-gu*GRID/2;}
       out.push(Math.max(GRID,end-start));start=end+gu*GRID;}
-    gSet(c,'grid-template-columns',out.map(function(w){return w.toFixed(2)+'px';}).join(' '));gSet(c,'column-gap',(gu*GRID)+'px');});
+    gSet(c,'grid-template-columns',out.map(function(w){return w.toFixed(2)+'px';}).join(' '));gSet(c,'column-gap',(gu*GRID)+'px');
+    if(cg>0&&gu===0&&!isT.has(c))closed.push([c,cg,x0]);});
+  closed.forEach(function(k){T.forEach(function(e){if(!k[0].contains(e)||e===k[0]||boxed(e))return;var r=e.getBoundingClientRect();
+    if(r.left+scrollX>k[2]+GRID/2&&px(getComputedStyle(e).paddingLeft)<k[1]){gSet(e,'box-sizing','border-box');gSet(e,'padding-left',k[1]+'px');}});});
   /* 4. widths: a box narrower than its column is rounded to whole squares */
   S.forEach(function(e){if(e.tagName==='FOOTER'||!(isT.has(e)||isI.has(e)))return;var r=e.getBoundingClientRect(),tl=gTol(e),l=Math.abs(gOff(r.left+scrollX,GX))<=tl,rt=Math.abs(gOff(r.right+scrollX,GX))<=tl;if(l&&rt)return;
     var p=e.parentElement.getBoundingClientRect(),cap=Math.max(GRID,Math.floor((p.width+.8)/GRID)*GRID),step=(l||rt)?GRID:2*GRID,w=Math.max(step,Math.min(cap,Math.round(r.width/step)*step));
     gSet(e,'box-sizing','border-box');gSet(e,'width',w+'px');gSet(e,'max-width','none');gSet(e,'min-width','0');gSet(e,'flex-shrink','0');
     /* never squeeze: if the narrower width overflows or wraps a line, take the next square up */
     if((e.scrollWidth>e.clientWidth+1||(w<r.width-.5&&(isI.has(e)||e.getBoundingClientRect().height>r.height+2)))&&w+step<=cap)gSet(e,'width',(w+step)+'px');});
+  /* the name in the hero is set as large as its squares allow, never wider */
+  [].forEach.call(document.querySelectorAll('#human .hrow h1'),function(h){if(h.offsetParent!==null&&h.scrollWidth>h.clientWidth+1)gSet(h,'font-size',(px(getComputedStyle(h).fontSize)*h.clientWidth/h.scrollWidth*.985).toFixed(2)+'px');});
   /* 4b. centering is frozen first: anything centered or bottom-aligned in its row keeps its place, rounded to whole squares,
          and is then laid out from the top. otherwise every later change would re-center it off the dots */
   var rnd=function(v){return Math.round(v/GRID)*GRID;};
@@ -1320,6 +1332,8 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
     /* a window grows by giving the extra to its picture, not by leaving a blank strip under it */
     var fill=e.matches('.shot')&&e.querySelector('.slides');if(fill&&gVis(fill)){if(getComputedStyle(fill).aspectRatio!=='auto'){gSet(fill,'width',fill.getBoundingClientRect().width+'px');gSet(fill,'aspect-ratio','auto');}gSet(fill,'height',(fill.getBoundingClientRect().height+hh-h)+'px');if(Math.abs(e.getBoundingClientRect().height-hh)<=.05)return;}
     if(cs.aspectRatio!=='auto'){gSet(e,'width',r.width+'px');gSet(e,'aspect-ratio','auto');}
+    /* a grid that is made taller must not stretch its rows to fill: the rows keep their own whole-square heights */
+    if(cs.display.indexOf('grid')>=0&&!isT.has(e))gSet(e,'align-content','start');
     gVar(e,'--gh',hh+'px');};
   var top=function(e){var blk=isT.has(e),inn=!blk&&isI.has(e);if(inn?!e.matches(GTOP):(!blk&&e.closest('[data-build]')))return;
     var t0=topOf(e),d=gOff(t0,GY),tl=gTol(e);if(Math.abs(d)<=(tl>1?tl:.05))return;
@@ -1335,7 +1349,7 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
     if(!T.concat(I).some(gBad))break;}
   if(GRO){GRO.disconnect();T.concat(I).forEach(function(e){GRO.observe(e);});}
   [].forEach.call(document.querySelectorAll('#human .arcade .scr'),function(sc){if(sc.offsetParent===null)return;var r=sc.getBoundingClientRect(),cs=getComputedStyle(sc),x=r.left+scrollX+px(cs.borderLeftWidth),y=r.top+scrollY+px(cs.borderTopWidth),at=function(v,o,g){return -((((v-o)%g)+g)%g)+'px';};
-    gVar(sc,'--sx',at(x,GX,GRID));gVar(sc,'--sy',at(y,GY,GRID));gVar(sc,'--smx',at(x,pl,4*GRID));gVar(sc,'--smy',at(y,GY,4*GRID));});
+    gVar(sc,'--sx',at(x,GX,GRID));gVar(sc,'--sy',at(y,GY,GRID));});
   GLEFT=T.concat(I).filter(gBad).length;de.classList.remove('gfit');GBUSY=false;if(typeof regeom==='function'&&jobs.length)regeom();}
 window.__grid={fit:gridFit,off:gridOff,bad:function(){return gTargets().concat(gInner()).filter(gBad);}};
 function gridSoon(){clearTimeout(GT);GT=setTimeout(function(){gridFit();},140);}
