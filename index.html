@@ -34,7 +34,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) var(--gx,0px) var(--gy,0px)/22px 22px;color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
+/* graph paper: a fine line every 22px and a second line on every fourth one, so each 88px square reads a touch darker. --gl is the one dial for how dark the lines are */
+body{margin:0;--gl:rgba(20,20,20,.04);background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px),linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:22px 22px,22px 22px,88px 88px,88px 88px;background-position:var(--glx,0px) var(--gly,0px),var(--glx,0px) var(--gly,0px),var(--gmx,0px) var(--gmy,0px),var(--gmx,0px) var(--gmy,0px);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--pink);color:#fff}
 [hidden]{display:none!important}
@@ -84,8 +85,8 @@ section{position:relative;padding:clamp(72px,11vh,130px) clamp(16px,4vw,48px);ma
 html.gs section,html.gs footer,html.gs #agentView .agenttext{max-width:none;padding-left:var(--gpl);padding-right:var(--gpr)}
 html.gs #human .btn{height:44px;min-height:0;padding-top:0;padding-bottom:0;justify-content:center;box-sizing:border-box}html.gs #human .btn.nlbig{height:66px}html.gs .btns{align-items:flex-end}
 html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}
-/* the arcade screen draws its own dot paper: it continues the page's dots exactly (the screen starts one border-width inside the block) */
-html.gs .arcade .scr{background-position:-12.5px -12.5px}html.gs .pick .ico{width:88px;height:88px}
+/* the arcade screen draws its own graph paper: the fitter lines it up with the page's lines exactly */
+html.gs .pick .ico{width:88px;height:88px}
 @media (max-width:760px){html.gs .pick .ico{width:66px;height:66px}}
 html.gs .prev .bar,html.gs .shot .bar{height:22px;box-sizing:border-box}html.gs .knob{width:242px;height:88px}html.gs .dock{--kw:242px}html.gs .dock{padding:0 20.5px}html.gs .askwin{align-content:end;padding:22px;gap:22px}html.gs .askwin .knob{width:198px;height:66px}html.gs .askwin .dock{--kw:198px;height:110px;padding:0 20.5px;box-sizing:border-box}
 @media (max-width:640px){html.gs .knob{width:176px;height:66px}html.gs .dock{--kw:176px}html.gs .askwin .knob{width:132px;height:44px}html.gs .askwin .dock{--kw:132px;height:88px}}
@@ -351,7 +352,7 @@ a.mrow:hover h4{color:var(--pink)}
 .edstage>.arcade{grid-column:1/-1}
 .arcade{margin-top:30px;border:1.5px solid var(--ink);border-radius:18px;background:transparent;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
 .arcade .scr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px;padding:34px 38px;min-height:340px}
-.arcade .scr{background:var(--paper) radial-gradient(circle,rgba(20,20,20,.17) 1px,transparent 1.5px) 0 0/22px 22px;isolation:isolate}
+.arcade .scr{background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px),linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:22px 22px,22px 22px,88px 88px,88px 88px;background-position:var(--sx,-1.5px) var(--sy,-1.5px),var(--sx,-1.5px) var(--sy,-1.5px),var(--smx,-1.5px) var(--smy,-1.5px),var(--smx,-1.5px) var(--smy,-1.5px);isolation:isolate}
 .arcade .big img{background:transparent;mix-blend-mode:multiply}
 .arcade .scr.in>*{animation:scrin .45s ease backwards}
 @keyframes scrin{from{opacity:0;transform:translateY(8px)}}
@@ -1262,6 +1263,8 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
   var gw=n*GRID,pl=Math.floor((cw-gw)/2),pr=cw-gw-pl;GX=pl%GRID;GY=0;
   de.style.setProperty('--gw',gw+'px');de.style.setProperty('--gpl',pl+'px');de.style.setProperty('--gpr',pr+'px');
   de.style.setProperty('--gx',(GX-GRID/2)+'px');de.style.setProperty('--gy',(GY-GRID/2)+'px');de.classList.add('gs');
+  /* the paper's lines: fine lines run through GX/GY, the darker every-fourth lines start at the content column's left edge */
+  de.style.setProperty('--glx',GX+'px');de.style.setProperty('--gly',GY+'px');de.style.setProperty('--gmx',pl+'px');de.style.setProperty('--gmy',GY+'px');
   var T=gTargets(),I=gInner(),root=document.getElementById('human'),S=[],isT=new Set(T),isI=new Set(I);
   T.concat(I).forEach(function(e){for(var c=e;c&&c!==root&&c!==document.body;c=c.parentElement){if(S.indexOf(c)<0)S.push(c);}});
   S.sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
@@ -1331,6 +1334,8 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
   for(var pass=0;pass<4;pass++){S.forEach(function(e){while(stack.length&&!stack[stack.length-1].contains(e))tall(stack.pop());top(e);stack.push(e);});while(stack.length)tall(stack.pop());
     if(!T.concat(I).some(gBad))break;}
   if(GRO){GRO.disconnect();T.concat(I).forEach(function(e){GRO.observe(e);});}
+  [].forEach.call(document.querySelectorAll('#human .arcade .scr'),function(sc){if(sc.offsetParent===null)return;var r=sc.getBoundingClientRect(),cs=getComputedStyle(sc),x=r.left+scrollX+px(cs.borderLeftWidth),y=r.top+scrollY+px(cs.borderTopWidth),at=function(v,o,g){return -((((v-o)%g)+g)%g)+'px';};
+    gVar(sc,'--sx',at(x,GX,GRID));gVar(sc,'--sy',at(y,GY,GRID));gVar(sc,'--smx',at(x,pl,4*GRID));gVar(sc,'--smy',at(y,GY,4*GRID));});
   GLEFT=T.concat(I).filter(gBad).length;de.classList.remove('gfit');GBUSY=false;if(typeof regeom==='function'&&jobs.length)regeom();}
 window.__grid={fit:gridFit,off:gridOff,bad:function(){return gTargets().concat(gInner()).filter(gBad);}};
 function gridSoon(){clearTimeout(GT);GT=setTimeout(function(){gridFit();},140);}
