@@ -166,6 +166,12 @@
   ],
   "repos": [
     {
+      "name": "bella-reliability",
+      "what": "how i test, monitor and secure bella. tests run on every push.",
+      "language": "JavaScript",
+      "url": "https://github.com/simibharaj/bella-reliability"
+    },
+    {
       "name": "healthcare-bdr-agent",
       "what": "voice plus an email sequence engine for healthcare outreach.",
       "language": "JavaScript",
