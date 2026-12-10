@@ -191,7 +191,7 @@ async def check_device(p, browser, dev, base):
             if not order or order[0] != "hme":
                 fail(f"{name}: the photo was not built first (first was {order[:1]})")
         # the first screen must build in reading order
-        seq = await pg.evaluate("(__m.els||[]).filter(e=>!e.closest('#edtrack')).map(e=>{var r=e.getBoundingClientRect();return [(e.className||'').toString().split(' ')[0],0,Math.round(r.top+scrollY),Math.round(r.left)]})")
+        seq = await pg.evaluate("(__m.els||[]).filter(e=>!e.closest('.edarc .arc')).map(e=>{var r=e.getBoundingClientRect();return [(e.className||'').toString().split(' ')[0],0,Math.round(r.top+scrollY),Math.round(r.left)]})")
         for a, b in zip(seq, seq[1:]):
             if b[2] + 12 < a[2] or (abs(b[2] - a[2]) <= 12 and b[3] + 4 < a[3]):
                 fail(f"{name}: built out of order, {b[0]} (y{b[2]}) came after {a[0]} (y{a[2]})")
@@ -224,14 +224,14 @@ async def check_device(p, browser, dev, base):
         if h == "#write":
             ed = await pg.evaluate("""(()=>{var E=(window.SITE_DATA&&SITE_DATA.editions)||[];var n=E.map(e=>e.n).sort().pop();
               var play=(document.getElementById('playNew')||{}).textContent||'';
-              var row=document.querySelector('#edtrack .ed:not(.clone)');
+              var row=document.querySelector('#eds .edfeat .ed');
               var card=document.querySelector('.wk[data-ed] .slide img');
               return {n:n,play:play,row:row?row.textContent:'',card:card?card.getAttribute('src'):''}})()""")
             n = ed["n"]
             if n and n not in ed["play"]:
                 fail(f"{name}: the play button does not show the newest edition {n}: '{ed['play']}'")
             if n and n not in ed["row"]:
-                fail(f"{name}: the editions row does not start with edition {n}")
+                fail(f"{name}: the pinned edition is not the newest, edition {n}")
             if n and f"glass-{n}" not in ed["card"]:
                 fail(f"{name}: the newsletter card does not lead with edition {n} ({ed['card']})")
         await ctx.close()
