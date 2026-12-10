@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 357,
+  "contributions": 377,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-04T20:52:53Z",
+    "pushed": "2026-12-10T00:35:01Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -56,11 +56,11 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-08T14:40:49Z",
+    "pushed": "2026-12-09T19:11:14Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-08T19:46:04Z",
+    "pushed": "2026-12-10T00:36:35Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -81,9 +81,10 @@
   "04",
   "05",
   "06",
-  "07"
+  "07",
+  "08"
  ],
- "updated": "2026-12-08T21:56:15Z",
+ "updated": "2026-12-10T00:53:57Z",
  "problems": [],
  "posts": [
   {
@@ -230,6 +231,12 @@
    "url": "https://simibharaj.github.io/aiimo/07/",
    "title": "One in three shoppers was a bot.",
    "sub": "A department store at midnight, with a shopping bot of your own."
+  },
+  {
+   "n": "08",
+   "url": "https://simibharaj.github.io/aiimo/08/",
+   "title": "It passed. Did it do the job?",
+   "sub": "Play edition 08. Seven AI agents say they passed. Spot the fakes."
   }
  ]
 }
