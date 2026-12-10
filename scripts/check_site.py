@@ -12,7 +12,7 @@ It checks the site the way a visitor sees it, on a desktop screen and on an iPho
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
   6. every page builds in reading order: top to bottom, left to right (the sliding editions row moves by design and is skipped)
-  7. the graph paper: big squares (12 across on desktop, 4 on a phone), and every block starts and ends on a square line, on every page, on desktop and iPhone
+  7. the dot paper: big squares with a dot at each corner (12 across on desktop, 4 on a phone), and every block starts and ends on a row and column of dots, on every page, on desktop and iPhone
 
 Usage, from the repo root:  python3 scripts/check_site.py
 Needs: node, python playwright, and chrome at /usr/bin/google-chrome (or CHROME=path).

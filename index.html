@@ -34,9 +34,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-/* graph paper: big squares. the page is laid out on them: 12 squares across on a desktop, 8 on a tablet, 4 on a phone.
-   gridFit() sets the square size (--gs) and where the lines start. --gl is the one dial for how dark the lines are */
-body{margin:0;--gl:rgba(20,20,20,.075);background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:var(--gs,110px) var(--gs,110px);background-position:var(--glx,0px) var(--gly,0px);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
+/* dot paper: one dot at every corner of a big square. the page is laid out on those squares: 12 across on a desktop, 8 on a tablet, 4 on a phone.
+   gridFit() sets the square size (--gs) and where the dots start */
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,20,20,.22) 1.6px,transparent 2.2px);background-size:var(--gs,110px) var(--gs,110px);background-position:calc(var(--glx,0px) - var(--gs,110px)/2) calc(var(--gly,0px) - var(--gs,110px)/2);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--pink);color:#fff}
 [hidden]{display:none!important}
@@ -90,7 +90,7 @@ html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}html.gs .ki
 @media (max-width:999px){html.gs .contact .in>[data-build]{padding-left:18px;padding-right:18px;box-sizing:border-box}}
 /* a row of the essay list is one square tall */
 html.gs .essay{padding-top:14px;padding-bottom:14px}
-/* the arcade screen draws its own graph paper: the fitter lines it up with the page's lines exactly */
+/* the arcade screen draws its own dot paper: the fitter lines it up with the page's dots exactly */
 html.gs .pick .ico{width:88px;height:88px}
 @media (max-width:760px){html.gs .pick .ico{width:66px;height:66px}}
 html.gs .prev .bar,html.gs .shot .bar{height:22px;box-sizing:border-box}html.gs .knob{width:242px;height:88px}html.gs .dock{--kw:242px}html.gs .dock{padding:0 20.5px}html.gs .askwin{align-content:end;padding:22px;gap:22px}html.gs .askwin .knob{width:198px;height:66px}html.gs .askwin .dock{--kw:198px;height:110px;padding:0 20.5px;box-sizing:border-box}
@@ -357,7 +357,7 @@ a.mrow:hover h4{color:var(--pink)}
 .edstage>.arcade{grid-column:1/-1}
 .arcade{margin-top:30px;border:1.5px solid var(--ink);border-radius:18px;background:transparent;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
 .arcade .scr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px;padding:34px 38px;min-height:340px}
-.arcade .scr{background-color:var(--paper);background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:var(--gs,110px) var(--gs,110px);background-position:var(--sx,0px) var(--sy,0px);isolation:isolate}
+.arcade .scr{background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,20,20,.22) 1.6px,transparent 2.2px);background-size:var(--gs,110px) var(--gs,110px);background-position:calc(var(--sx,0px) - var(--gs,110px)/2) calc(var(--sy,0px) - var(--gs,110px)/2);isolation:isolate}
 .arcade .big img{background:transparent;mix-blend-mode:multiply}
 .arcade .scr.in>*{animation:scrin .45s ease backwards}
 @keyframes scrin{from{opacity:0;transform:translateY(8px)}}
