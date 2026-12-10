@@ -59,6 +59,17 @@ def static_checks():
             fail("data/site.json counts.subs is not a positive whole number: %r" % (subs,))
     except Exception as e:
         fail("data/site.json does not read: %s" % e)
+    # the site only ever uses the name simi bharaj, and her email address is never written out in a public file
+    for f in ROOT.rglob("*"):
+        if ".git" in f.parts or not f.is_file() or f.name == "check_site.py":
+            continue
+        if f.suffix.lower() not in (".html", ".txt", ".md", ".json", ".js", ".xml", ".svg", ".webmanifest", ".yml", ".py", ".vcf"):
+            continue
+        text = f.read_text(errors="replace")
+        if re.search(r"simrat", text, re.I):
+            fail("%s shows her legal first name. the site only uses simi" % f.relative_to(ROOT))
+        if re.search(r"[A-Za-z0-9._+-]+@gmail\.com", text):
+            fail("%s has a personal email address written out in plain text" % f.relative_to(ROOT))
     # security layers: no keys in public files, no outside script tags, every new-tab link sealed, browser rules present
     KEYS = re.compile(r"sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[bap]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?key|secret|password|bearer)[\"' ]*[:=][\"' ]*[A-Za-z0-9_\-]{20,}", re.I)
     for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*/index.html")) + list(ROOT.glob("*.json")) + list(ROOT.glob("*.txt")) + list(ROOT.glob("*.js")) + list(ROOT.glob("data/*.json")) + list(ROOT.glob("scripts/*.py")):

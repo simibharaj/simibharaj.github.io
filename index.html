@@ -1048,7 +1048,13 @@ hud();
 
 var busy=new Set(),jobs=[],q=[],qt=null,jseq=0;
 /* agents map the page once the fonts are in, so every frame lands where its block ends up (never waits more than 0.7s) */
-var fontsOk=!document.fonts;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fontsOk=true;});setTimeout(function(){fontsOk=true;},700);function kick(){if(!running&&N){running=true;requestAnimationFrame(tick);}}
+var fontsOk=!document.fonts;setTimeout(function(){fontsOk=true;},700);
+/* the font stylesheet no longer blocks the page, so "no fonts pending" can be true before the fonts are even known.
+   wait until the headline face is registered, load the faces the layout depends on, then let the agents map the page. */
+if(document.fonts&&document.fonts.load)(function(){var n=0,ok=function(){fontsOk=true;};
+  (function wait(){var known=false;document.fonts.forEach(function(f){if(/Anton/i.test(f.family))known=true;});
+    if(!known&&n++<13){setTimeout(wait,50);return;}
+    Promise.all([document.fonts.load('400 1em Anton'),document.fonts.load('500 1em "Inter Tight"'),document.fonts.load('600 1em "Inter Tight"')]).then(function(){return document.fonts.ready;}).then(ok,ok);})();})();function kick(){if(!running&&N){running=true;requestAnimationFrame(tick);}}
 function log(s){$('hudLog').textContent=s;}
 function rect(el){var r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};}
 function dispatch(el){if(el.classList.contains('built')||busy.has(el))return;var R=rect(el);
