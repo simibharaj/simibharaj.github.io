@@ -53,8 +53,6 @@ Capabilities include account research, persistent memory, contextual decision-ma
 
 An agentic sourcing and intelligence system designed to streamline medical imaging equipment and parts discovery, supplier research, and procurement workflows.
 
-- https://ecotechmed.com
-
 ### Clinical Data Engineering
 
 A Databricks hospital readmissions pipeline processing 20,000 synthetic patient encounters, demonstrating healthcare data engineering and analytical workflow development.
