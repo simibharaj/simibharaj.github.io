@@ -35,7 +35,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 
 ## writing: ai, in my opinion
 https://aiimo.substack.com
-- edition 08: it passed. did it do the job? ten ai agents say they passed. one question each: did it do the job? answer fast and build a combo. https://simibharaj.github.io/aiimo/08/
+- edition 08: it passed. did it do the job? seven ai agents say they passed. one question each: did it do the job? answer fast and build a combo. https://simibharaj.github.io/aiimo/08/
 - edition 07: one in three shoppers was a bot. a department store at midnight, with a shopping bot of your own. https://simibharaj.github.io/aiimo/07/
 - edition 06: the perfect thanksgiving. generated. six ai stories for the table. the gravy is smiling at you. https://simibharaj.github.io/aiimo/06/
 - edition 05: game theory. six rounds of the prisoner's dilemma against a program from 1980. can you work out its rule? https://simibharaj.github.io/aiimo/05/
