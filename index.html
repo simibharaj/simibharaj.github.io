@@ -1329,8 +1329,11 @@ if(N){
       cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,12);cx.lineTo(3.4,9);cx.lineTo(6,14.5);cx.lineTo(8,13.6);cx.lineTo(5.4,8.2);cx.lineTo(9.5,8.2);cx.closePath();cx.fill();cx.stroke();
       cx.restore();}
     if(A.length||jobs.length)requestAnimationFrame(tick);else{running=false;last=0;cx.clearRect(0,0,W,H);}}
-  setInterval(function(){document.querySelectorAll('[data-build]:not(.built)').forEach(function(el){var r=el.getBoundingClientRect();
-    if(r.bottom<0){build(el);return;}if(r.top<innerHeight&&r.bottom>0){el._seen=el._seen||Date.now();if(Date.now()-el._seen>3500&&!busy.has(el))build(el);}});},400);
+  /* a block that has sat on screen too long is shown without its agents, but never ahead of a block above it that is still being built:
+     the page always fills in top to bottom */
+  setInterval(function(){var held=false;document.querySelectorAll('[data-build]:not(.built)').forEach(function(el){var r=el.getBoundingClientRect();
+    if(r.bottom<0){build(el);return;}if(busy.has(el)){if(r.top<innerHeight&&r.bottom>0)held=true;return;}
+    if(r.top<innerHeight&&r.bottom>0){el._seen=el._seen||Date.now();if(!held&&Date.now()-el._seen>3500)build(el);else held=true;}});},400);
   addEventListener('resize',function(){jobs.slice().forEach(function(j){end(j,true);});});
 }
 
