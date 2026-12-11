@@ -12,7 +12,7 @@ It checks the site the way a visitor sees it, on a desktop screen and on an iPho
      no agent is left on screen after the build is done, and there are no script errors
   5. the home page: the photo is built first and the first screen finishes within the time budget
   6. every page builds in reading order: top to bottom, left to right (the sliding editions row moves by design and is skipped)
-  7. the dot paper: big squares with a dot at each corner (12 across on desktop, 4 on a phone), and every block starts and ends on a row and column of dots, on every page, on desktop and iPhone
+  7. the dot paper: big squares with a dot at each corner (12 across on desktop, 4 on a phone). every block's sides sit on a column of dots; boxes start and end on a row of dots, plain text on a row or halfway between two, on every page, on desktop and iPhone
 
 Usage, from the repo root:  python3 scripts/check_site.py
 Needs: node, python playwright, and chrome at /usr/bin/google-chrome (or CHROME=path).
@@ -246,7 +246,8 @@ async def check_device(p, browser, dev, base):
           if(G<80)return {err:'the squares are '+G+'px: they must be the big squares (about 90 to 110px)'};
           var off=(v,o)=>{var m=((v-o)%G+G)%G;return Math.abs(m>G/2?m-G:m)};de.classList.add('gfit');var bad=[];
           document.querySelectorAll('#human [data-build]').forEach(e=>{if(e.offsetParent===null)return;var r=e.getBoundingClientRect();
-            var d=Math.max(off(r.left+scrollX,gx),off(r.right+scrollX,gx),off(r.top+scrollY,gy),off(r.bottom+scrollY,gy));
+            var U=window.__grid&&__grid.unit?__grid.unit(e):G,offU=(v,o)=>{var m=((v-o)%U+U)%U;return Math.abs(m>U/2?m-U:m)};
+            var d=Math.max(off(r.left+scrollX,gx),off(r.right+scrollX,gx),offU(r.top+scrollY,gy),offU(r.bottom+scrollY,gy));
             if(d>1.2)bad.push((e.className||'').toString().replace(' built','').split(' ')[0]+' ('+d.toFixed(1)+'px)')});
           var inner=(window.__grid?__grid.bad():[]).filter(e=>!e.hasAttribute('data-build')&&e.tagName!=='FOOTER').map(e=>(e.className||e.tagName).toString().split(' ')[0]);
           de.classList.remove('gfit');return {bad:bad,inner:inner}})()""")
