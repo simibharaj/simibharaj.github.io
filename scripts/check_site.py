@@ -21,7 +21,7 @@ import asyncio, functools, http.server, json, os, pathlib, re, socketserver, sub
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
-PAGES = [x if x != "#home" else "" for x in os.environ["CHECK_PAGES"].split(",")] if os.environ.get("CHECK_PAGES") else ["", "#build", "#write", "#credentials", "#hire"]
+PAGES = [x if x != "#home" else "" for x in os.environ["CHECK_PAGES"].split(",")] if os.environ.get("CHECK_PAGES") else ["", "#build", "#audit", "#write", "#credentials", "#hire"]
 FIRST_SCREEN_BUDGET_MS = 5500
 problems = []
 
