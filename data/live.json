@@ -1,10 +1,10 @@
 {
  "github": {
-  "contributions": 377,
+  "contributions": 421,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
-    "pushed": "2026-12-08T14:31:39Z",
+    "pushed": "2026-12-10T19:57:52Z",
     "lang": "Python"
    },
    "ai-accountability-gate": {
@@ -16,16 +16,20 @@
     "lang": "HTML"
    },
    "ai-usage-archive": {
-    "pushed": "2026-12-08T14:39:12Z",
+    "pushed": "2026-12-10T19:58:53Z",
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-10T00:35:01Z",
+    "pushed": "2026-12-10T02:02:03Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
     "pushed": "2026-10-11T04:18:18Z",
     "lang": "Python"
+   },
+   "bella-reliability": {
+    "pushed": "2026-12-10T05:46:27Z",
+    "lang": "JavaScript"
    },
    "databricks-healthcare-readmissions": {
     "pushed": "2026-10-16T03:28:14Z",
@@ -36,11 +40,11 @@
     "lang": "JavaScript"
    },
    "lead-pipeline-orchestrator": {
-    "pushed": "2026-12-08T14:46:28Z",
+    "pushed": "2026-12-10T19:55:11Z",
     "lang": "TypeScript"
    },
    "monte-carlo-portfolio-simulator": {
-    "pushed": "2026-12-08T14:30:16Z",
+    "pushed": "2026-12-10T19:56:08Z",
     "lang": "Python"
    },
    "openai-academy": {
@@ -51,16 +55,20 @@
     "pushed": "2026-10-05T20:08:59Z",
     "lang": "Python"
    },
+   "repo-pulse": {
+    "pushed": "2026-12-10T17:57:24Z",
+    "lang": "Python"
+   },
    "retirement-income-calculator": {
     "pushed": "2026-12-08T14:31:11Z",
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-09T19:11:14Z",
+    "pushed": "2026-12-10T20:01:57Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-10T00:36:35Z",
+    "pushed": "2026-12-10T16:23:33Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -72,7 +80,7 @@
     "lang": "JavaScript"
    }
   },
-  "public_repos": 17
+  "public_repos": 19
  },
  "editions_live": [
   "01",
@@ -84,9 +92,17 @@
   "07",
   "08"
  ],
- "updated": "2026-12-10T00:53:57Z",
+ "updated": "2026-12-11T03:24:22Z",
  "problems": [],
  "posts": [
+  {
+   "title": "It passed. Did it do the job?",
+   "sub": "The pass is about to land. Catch the AI that cheated before it does.",
+   "url": "https://aiimo.substack.com/p/edition-08-it-passed-did-it-do-the",
+   "date": "2026-12-09",
+   "img": "https://substack-post-media.s3.amazonaws.com/public/images/c6ea943b-3ec4-4e26-a5a8-9689583166f2_1200x675.jpeg",
+   "edition": "08"
+  },
   {
    "title": "one in three shoppers was a bot",
    "sub": "walk into a department store at midnight with a shopping bot of your own",
@@ -192,7 +208,7 @@
    "edition": null
   }
  ],
- "post_count": 13,
+ "post_count": 14,
  "editions": [
   {
    "n": "01",
