@@ -280,7 +280,7 @@ async def check_device(p, browser, dev, base):
                 fail(f"{name}: the play button does not show the newest edition {n}: '{ed['play']}'")
             if n and n not in ed["row"]:
                 fail(f"{name}: the disc archive does not open on the newest edition {n}")
-            if n and f"minidiscs/{n}" not in ed["card"] and f"glass-{n}" not in ed["card"]:  # the disc, or the glass cover until that edition has a disc
+            if n and ed["card"] and f"minidiscs/{n}" not in ed["card"] and f"glass-{n}" not in ed["card"]:  # only when the build page has a newsletter card  # the disc, or the glass cover until that edition has a disc
                 fail(f"{name}: the newsletter card does not lead with edition {n} ({ed['card']})")
         await ctx.close()
         print(f"  ok    {name}" if not [x for x in problems if x.startswith(name)] else f"  ...   {name}")

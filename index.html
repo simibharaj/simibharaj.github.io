@@ -195,8 +195,14 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .door h2{font:400 clamp(40px,4.4vw,68px)/.9 var(--f-disp);text-transform:uppercase;margin:0}
 .door h2 em{font-style:normal;color:var(--pink)}
 .door p{margin:0;color:var(--soft)}
+.rline{font:500 clamp(24px,3vw,40px)/1.3 var(--f-body,inherit);letter-spacing:-.02em;margin:0;max-width:1100px}
+.rline a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px;white-space:nowrap}
+.rline a:hover{color:var(--pink)}
+.rline sup{font:500 11px/1 var(--f-mono);color:var(--soft);margin-left:3px;vertical-align:super;display:inline-block;text-decoration:none}
+.doors.d3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;column-gap:0!important}
+@media (min-width:861px){.doors.d3 .door{border-radius:0;box-shadow:none}.doors.d3 .door+.door{border-left:0}.doors.d3 .door:first-child{border-radius:14px 0 0 14px}.doors.d3 .door:last-child{border-radius:0 14px 14px 0}.doors.d3 .door:hover{transform:none;box-shadow:none;background:var(--paper-2,#fdf2f7)}}
 .door span{font-weight:600}
-@media (max-width:860px){.doors{grid-template-columns:1fr}}
+@media (max-width:860px){.doors,.doors.d3{grid-template-columns:1fr}.rline a{white-space:normal}}
 
 /* ---------- developers ---------- */
 .dev{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:start}
@@ -336,6 +342,8 @@ img[src*="glass-"]{object-fit:contain!important;object-position:center!important
 .mrow p{margin:0;color:var(--soft);font-size:15px}
 .mrow .ar{font-weight:600;font-size:15px;white-space:nowrap}
 a.mrow:hover h4{color:var(--pink)}
+@media (min-width:1000px){.more{display:grid;grid-template-columns:calc(var(--gs,55px)*11) calc(var(--gs,55px)*11);column-gap:calc(var(--gs,55px)*2);align-items:start}}
+@media (max-width:640px){.mrow{grid-template-columns:36px 1fr;gap:10px;padding:14px 0}.mrow .num{font-size:24px}.mrow h4{font-size:24px;margin-bottom:4px}.mrow p{font-size:14px;line-height:1.4}.mrow .ar{display:none}}
 @media (max-width:860px){.more{grid-template-columns:1fr}}
 
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -465,6 +473,27 @@ a.mrow:hover h4{color:var(--pink)}
 .feat .badge{flex:none;line-height:0;transition:transform .2s}
 .feat .badge:hover{transform:scale(1.05)}
 .feat .badge img{display:block;width:clamp(84px,10vw,128px);height:auto}
+/* certificate flip: the row lifts off the page and turns over to show the certificate; it floats above the page so the dots never move */
+.cert-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--pink);background:none;border:0;padding:0;cursor:pointer}
+.cert-go:hover{color:var(--ink)}
+.clist li.has-cert{cursor:pointer}
+.cflip{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,0);transition:background .5s;perspective:1800px}
+.cflip.on{background:rgba(255,255,255,.92)}
+.cf-card{position:fixed;transform-style:preserve-3d;transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+.cf-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
+.cf-front{display:flex;align-items:center;padding:18px 22px;font:400 clamp(20px,2.6vw,34px)/1 var(--f-disp);text-transform:uppercase}
+.cf-back{transform:rotateY(180deg);display:grid;grid-template-rows:minmax(0,1fr) auto;box-shadow:10px 10px 0 var(--pink)}
+.cf-img{display:grid;place-items:center;align-content:center;gap:16px;padding:22px;min-height:0}
+.cf-img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.cf-img.badge img{width:min(220px,46vw);height:auto}
+.cf-img b{font:400 clamp(24px,3.4vw,40px)/.95 var(--f-disp);text-transform:uppercase;text-align:center}
+.cf-img b em{font-style:normal;color:var(--pink)}
+.cf-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.cf-meta a{font-weight:600;color:var(--ink);border-bottom:2px solid var(--pink);text-decoration:none}
+.cf-x{position:fixed;top:16px;right:16px;z-index:61;font:600 14px/1 var(--f-body);background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;opacity:0;transition:opacity .3s .3s}
+.cflip.on .cf-x{opacity:1}
+@media (prefers-reduced-motion:reduce){.cf-card,.cflip{transition:none}}
+
 .cgroups{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
 .clist{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .clist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -676,14 +705,11 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
 
   <section data-sec="who's here">
     <div class="kick" data-build>02 · who's here?</div>
-    <div class="routes" id="routes"></div>
-  </section>
-
-  <section data-sec="what i do">
-    <div class="kick" data-build>03 · what i do</div>
-    <div class="doors">
-      <a class="door" href="#build" data-build><div class="kick">/build</div><h2>130+ builds.<br><em>shipped.</em></h2><p>voice agents, sourcing agents, 72 sites for tampa businesses and the dashboards behind them.</p><span>see my work →</span></a>
-      <a class="door" href="#credentials" data-build><div class="kick">/credentials</div><h2>the<br><em>record.</em></h2><p>mcgill, anthropic academy and openai certifications, and the proof wall.</p><span>see the record →</span></a>
+    <p class="rline" data-build>hiring? <a href="#build">see where i fit<sup>01</sup></a>. need your site fixed? <a href="#audit">start with an audit<sup>02</sup></a>. learning ai? <a href="#write">read my newsletter<sup>03</sup></a>. or just <a href="#hire" data-ask>ask your ai about me<sup>04</sup></a>.</p>
+    <div class="doors d3">
+      <a class="door" href="#build" data-build><div class="kick">/build · for teams hiring</div><h2>130+ builds.<br><em>shipped.</em></h2><p>voice agents, sourcing agents and the dashboards behind them.</p><span>see my work →</span></a>
+      <a class="door" href="#audit" data-build><div class="kick">/audit · for businesses</div><h2>$500<br><em>audit.</em></h2><p>every audit covers seo, page speed and ai findability. then i build.</p><span>see the audit →</span></a>
+      <a class="door" href="#write" data-build><div class="kick">/write · for people learning ai</div><h2>ai, in my<br><em>opinion.</em></h2><p>an essay every week about what ai actually does to work and to people.</p><span>read my newsletter →</span></a>
     </div>
   </section>
 
@@ -721,16 +747,6 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <div class="cards" id="tools"></div>
     <div class="kick" data-build style="margin-top:40px">code on github</div>
     <div class="cards" id="repos"></div>
-  </section>
-  <section data-sec="what i bring">
-    <div class="kick" data-build style="margin-bottom:22px">what i bring</div>
-    <div class="stack">
-      <div class="row" data-build>agent design<small>multi-agent systems that run daily and know where they break</small></div>
-      <div class="row" data-build>voice agents<small>real calls, real practices, real follow-ups</small></div>
-      <div class="row" data-build>dashboards<small>dense information made easy to see and use</small></div>
-      <div class="row" data-build>web design<small>sites tuned for design, seo and ai search</small></div>
-      <div class="row" data-build>python<small>plus java, html and css</small></div>
-    </div>
   </section>
 </div>
 
@@ -776,7 +792,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
     <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
     <div class="feat" data-build>
-      <div class="fm"><a class="badge" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener" aria-label="open my claude certified developer badge on credly"><img src="work/ccdv-f-badge.webp" alt="claude certified developer foundations badge" width="128" height="128" loading="lazy" decoding="async"></a><div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a></div></div>
+      <div class="fm"><a class="badge" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener" aria-label="open my claude certified developer badge on credly"><img src="work/ccdv-f-badge.webp" alt="claude certified developer foundations badge" width="128" height="128" loading="lazy" decoding="async"></a><div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a><br><button type="button" class="cert-go" data-cert="ccdv-f">see the certificate ↻</button></div></div>
       <div class="cs"><em class="st ok">passed · scored 926</em><small>dec 2026</small></div>
     </div>
     <div class="cgroups">
@@ -824,6 +840,16 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <div data-build><b data-live="years" data-count="7" data-suffix="+">0</b><span>years in healthcare sales</span></div>
     </div>
   </section>
+  <section data-sec="what i bring">
+    <div class="kick" data-build style="margin-bottom:22px">what i bring</div>
+    <div class="stack">
+      <div class="row" data-build>agent design<small>multi-agent systems that run daily and know where they break</small></div>
+      <div class="row" data-build>voice agents<small>real calls, real practices, real follow-ups</small></div>
+      <div class="row" data-build>dashboards<small>dense information made easy to see and use</small></div>
+      <div class="row" data-build>web design<small>sites tuned for design, seo and ai search</small></div>
+      <div class="row" data-build>python<small>plus java, html and css</small></div>
+    </div>
+  </section>
   <section data-sec="about me">
     <div class="kick" data-build style="margin-bottom:26px">about me</div>
     <div class="loop">
@@ -865,6 +891,10 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
         <a href="card/"><b>save my contact</b><span>my card, ready for your phone</span></a>
       </div>
     </div>
+  </section>
+  <section data-sec="ask your ai" id="ask">
+    <div class="kick" data-build>or ask your ai about me</div>
+    <div class="routes" id="routes"></div>
   </section>
 </div>
 
@@ -948,12 +978,10 @@ var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
- {t:'alien vs printer',meta:'co-owner · brand, site and sales',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',st:[],tags:['brand','e-commerce','3d printing'],url:'https://alienvsprinter.com/',screens:['work/avp.webp'],win:'alienvsprinter.com'},
- {t:'72 local business sites',meta:'2026 · web design + seo',d:'custom websites for tampa businesses, each one tuned for design, seo and ai search.',st:[['72','sites shipped'],['$500','website audit']],tags:['web design','seo','ai search'],url:'#audit',go:'see the audit and the gallery →',ar:1.5,screens:['work/sites/b-one-exotics-tampa.webp','work/sites/pahhni.webp','work/sites/iv-menu.webp','work/sites/medspa-planner.webp','work/sites/frontdesk.webp','work/sites/c45.webp'],win:'site gallery'},
- {t:'imaging scout',meta:'2026 · built with my dad',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.',st:[],tags:['ai agent','parts sourcing','medical imaging'],screens:['work/scout.webp','work/scout-2.webp'],win:'imaging deal scout'},
- {t:'ai, in my opinion',meta:'weekly · writer and builder',d:'a weekly essay, plus a newsletter you can play. each edition is its own interactive build.',st:[['227+','subscribers','subs']],tags:['weekly newsletter','ai news','essays'],url:'#write',screens:'editions',win:'ai, in my opinion'}
 ];
 var MORE=[
+ {t:'alien vs printer',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',url:'https://alienvsprinter.com/'},
+ {t:'imaging scout',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.'},
  {t:'bella in production',d:'how bella runs on live calls: the rules she cannot break, what broke, how i test her and day one numbers.',url:'bella/'},
  {t:'the rep dashboard',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.',url:'rep-dashboard/'},
  {t:'tap cards tampa',d:'tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set.',url:'https://tapcardstampa.com/'},
@@ -1058,6 +1086,34 @@ function topCard(){var cs=document.querySelectorAll('.wk'),best=null;cs.forEach(
 addEventListener('scroll',topCard,{passive:true});addEventListener('hashchange',function(){setTimeout(topCard,50);});
 $('more').innerHTML=MORE.map(function(m,i){var n=('0'+(FEATURED.length+i+1)).slice(-2);var tag=m.url?'a':'div';
   return '<'+tag+' class="mrow"'+(m.url?' href="'+abs(m.url)+'"'+ext(abs(m.url)):'')+' data-build><span class="num">'+n+'</span><div><h4>'+esc(m.t)+'</h4><p>'+esc(m.d)+'</p></div><span class="ar">'+(m.url?'open ↗':'')+'</span></'+tag+'>';}).join('');
+/* certificate flip. add a certificate by putting its image in work/certs/ and an entry here, keyed by the title shown in the list */
+var CERTS={
+ 'ccdv-f':{title:'claude certified developer: foundations',img:'work/ccdv-f-badge.webp',badge:true,big:'scored <em>926</em>',meta:'anthropic · passed · dec 2026',url:'https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10',link:'verify on credly ↗'}
+};
+(function(){
+  var byTitle={};Object.keys(CERTS).forEach(function(k){byTitle[CERTS[k].title]=k;});
+  document.querySelectorAll('.clist li').forEach(function(li){var b=li.querySelector('b');var k=b&&byTitle[b.textContent.trim()];if(!k||k==='ccdv-f')return;
+    li.classList.add('has-cert');li.setAttribute('data-cert',k);var d=li.querySelector('div');var go=document.createElement('button');go.type='button';go.className='cert-go';go.setAttribute('data-cert',k);go.textContent='see the certificate ↻';d.appendChild(go);});
+  var open=null;
+  function rectOf(el){var r=el.getBoundingClientRect();return {l:r.left,t:r.top,w:r.width,h:Math.max(r.height,56)};}
+  function place(c,r){c.style.left=r.l+'px';c.style.top=r.t+'px';c.style.width=r.w+'px';c.style.height=r.h+'px';}
+  function show(src,k){if(open)return;var d=CERTS[k];if(!d)return;var from=src.closest('.feat,li')||src;
+    var ov=document.createElement('div');ov.className='cflip';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',d.title);
+    ov.innerHTML='<button type="button" class="cf-x">close</button><div class="cf-card"><div class="cf-face cf-front">'+esc(d.title)+'</div><div class="cf-face cf-back"><div class="cf-img'+(d.badge?' badge':'')+'"><img src="'+esc(d.img)+'" alt="'+esc(d.title)+' certificate">'+(d.big?'<b>'+d.big+'</b>':'')+'</div><div class="cf-meta"><span>'+esc(d.meta||'')+'</span>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.link||'verify ↗')+'</a>':'')+'</div></div></div>';
+    document.body.appendChild(ov);var c=ov.querySelector('.cf-card');place(c,rectOf(from));c.getBoundingClientRect();
+    var W=innerWidth,H=innerHeight,w,h;
+    if(d.badge){w=Math.min(520,W-32);h=Math.min(500,H-120);}else{var ar=d.ar||1.294;w=Math.min(920,W-32);h=Math.min(w/ar+52,H-120);w=Math.min(w,(h-52)*ar);}
+    requestAnimationFrame(function(){ov.classList.add('on');place(c,{l:(W-w)/2,t:(H-h)/2+20,w:w,h:h});c.style.transform='rotateY(180deg)';});
+    open={ov:ov,c:c,from:from,back:document.activeElement};
+    ov.querySelector('.cf-x').focus({preventScroll:true});
+    ov.addEventListener('click',function(e){if(e.target.closest('a'))return;close();});
+    if(window.posthog&&posthog.capture)try{posthog.capture('certificate_flip',{cert:k});}catch(_){}}
+  function close(){if(!open)return;var o=open;open=null;o.ov.classList.remove('on');place(o.c,rectOf(o.from));o.c.style.transform='rotateY(0deg)';
+    setTimeout(function(){o.ov.remove();if(o.back&&o.back.focus)o.back.focus({preventScroll:true});},matchMedia('(prefers-reduced-motion: reduce)').matches?0:700);}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cert]');if(!t||e.target.closest('a'))return;e.preventDefault();show(t,t.getAttribute('data-cert'));});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  addEventListener('hashchange',close);
+})();
 $('tools').innerHTML=TOOLS.map(function(t){return '<a class="card" data-build href="'+abs(t[0])+'"'+ext(abs(t[0]))+'><small>try it</small><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></a>';}).join('');
 $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build href="'+(r[3]||'https://github.com/simibharaj/'+r[0])+'" target="_blank" rel="noopener"><small>'+r[2]+'</small><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></a>';}).join('');
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
@@ -1069,9 +1125,10 @@ function discImage(edition) {
 function discAction(edition) {
   return edUrl(edition).startsWith(EDITION_BASE) ? 'play' : 'read';
 }
-function discPicture(edition) {
+function discPicture(edition, small) {
   var source = discImage(edition);
-  return source ? '<img src="' + esc(source) + '" alt="" width="400" height="400">' : '<b>' + esc(edition.n) + '</b>';
+  if (small && /^work\/minidiscs\/0[1-8]\.webp$/.test(source)) source = source.replace('minidiscs/', 'minidiscs/sm/');
+  return source ? '<img src="' + esc(source) + '" alt="" width="400" height="400" loading="lazy" decoding="async">' : '<b>' + esc(edition.n) + '</b>';
 }
 function showDisc(stage, edition) {
   stage.dataset.selected = edition.n;
@@ -1096,7 +1153,7 @@ function renderDiscs(stage) {
   stage.classList.add('md-stage');
   var rows = EDITIONS.map(function(e) {
     return '<button type="button" class="md-row" data-edition="' + esc(e.n) + '" aria-controls="' + stage.id + '-disc">' +
-      discPicture(e) + '<small>' + esc(e.n) + '</small><span>' + esc(e.t) + '</span><span class="md-mark" aria-hidden="true"></span></button>';
+      discPicture(e, true) + '<small>' + esc(e.n) + '</small><span>' + esc(e.t) + '</span><span class="md-mark" aria-hidden="true"></span></button>';
   }).join('');
   stage.innerHTML = '<div class="md-layout"><div class="md-feature" data-build><div class="md-panel" id="' + stage.id + '-disc" aria-live="polite"></div></div>' +
     '<div><div class="md-index" data-build><strong>edition archive</strong><span>' + EDITIONS.length + ' discs</span></div>' +
@@ -1161,8 +1218,10 @@ function bindArc(o){var st=o.st;
   requestAnimationFrame(frame);})();
 edRender();
 var CDN='https://substackcdn.com/image/fetch/w_640,c_limit,f_auto,q_auto:good,fl_progressive:steep/';
-window.covFail=function(i){var r=i.getAttribute('data-raw');if(r&&i.src!==r){i.src=r;}else{i.closest('.essay').classList.add('nocov');i.remove();}};
-$('essays').innerHTML=ESSAYS.map(function(e){return '<a class="essay" data-build href="'+e[2]+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="'+CDN+encodeURIComponent(e[3])+'" data-raw="'+e[3]+'" onerror="covFail(this)"><span><b>'+esc(e[0])+'</b><span>'+esc(e[1])+'</span></span><em>read ↗</em></a>';}).join('');
+var COVLOCAL={'61534ed5':1,'f219037a':1,'c8758c18':1,'b090b3bc':1,'dfcc7071':1};
+function covSrc(u){var m=/\/images\/([0-9a-f]{8})/.exec(u||'');return m&&COVLOCAL[m[1]]?'work/essays/'+m[1]+'.webp':CDN+encodeURIComponent(u);}
+window.covFail=function(i){var r=i.getAttribute('data-raw'),c=CDN+encodeURIComponent(r||'');if(r&&/work\/essays\//.test(i.src)){i.src=c;}else if(r&&i.src!==r){i.src=r;}else{i.closest('.essay').classList.add('nocov');i.remove();}};
+$('essays').innerHTML=ESSAYS.map(function(e){return '<a class="essay" data-build href="'+e[2]+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="'+covSrc(e[3])+'" data-raw="'+e[3]+'" onerror="covFail(this)"><span><b>'+esc(e[0])+'</b><span>'+esc(e[1])+'</span></span><em>read ↗</em></a>';}).join('');
 document.querySelectorAll('.edGrid').forEach(function(g){if(!still)setInterval(function(){var c=g.children;c[Math.floor(Math.random()*c.length)].style.background=['#ff4f9a','#141414','#ffc9dc','#efedea'][Math.floor(Math.random()*4)];},220);});
 
 
@@ -1483,7 +1542,9 @@ function route(){var h=(location.hash||'#home').slice(1);if(PAGES.indexOf(h)<0)h
   document.querySelectorAll('[data-page]').forEach(function(p){p.hidden=p.getAttribute('data-page')!==h;});
   document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-nav')===h);});
   scrollTo(0,0);document.title=(h==='home'?'simi bharaj · forward deployed engineer':'simi bharaj · '+h);
-  if(h==='hire')setTimeout(function(){$('b1').focus({preventScroll:true});},900);gridFit();}
+  if(h==='hire'&&!window.__ask)setTimeout(function(){$('b1').focus({preventScroll:true});},900);gridFit();
+  if(h==='hire'&&window.__ask){window.__ask=0;setTimeout(function(){var t=$('ask');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:'smooth'});},350);}}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-ask]'))window.__ask=1;},true);
 addEventListener('hashchange',route);route();
 
 /* ---- human / agent ---- */
@@ -1538,7 +1599,7 @@ Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function
       var url=live[p.edition]?EDITION_BASE+p.edition+'/':p.url,img=GLASS[p.edition]?'work/glass-'+p.edition+'.webp':(p.img?CDN+encodeURIComponent(p.img):'');
       EDITIONS.push({n:p.edition,t:String(p.title||'').toLowerCase(),s:String(p.sub||'').toLowerCase(),img:img,u:url});edAdded=true;}
     else{if(known[p.url])return;known[p.url]=1;ESSAYS.unshift([p.title,p.sub,p.url,p.img]);
-      addTop($('essays'),'<a class="essay" data-build href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.img?'<img loading="lazy" alt="" src="'+CDN+encodeURIComponent(p.img)+'" data-raw="'+esc(p.img)+'" onerror="covFail(this)">':'')+'<span><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></span><em>read ↗</em></a>');}});
+      addTop($('essays'),'<a class="essay" data-build href="'+esc(p.url)+'" target="_blank" rel="noopener">'+(p.img?'<img loading="lazy" decoding="async" alt="" src="'+covSrc(p.img)+'" data-raw="'+esc(p.img)+'" onerror="covFail(this)">':'')+'<span><b>'+esc(p.title)+'</b><span>'+esc(p.sub||'')+'</span></span><em>read ↗</em></a>');}});
   ((L&&L.editions)||[]).forEach(function(e){if(!e||!e.title||!okNum(e.n)||(e.url&&!okUrl(e.url))||haveEd[e.n]||!live[e.n])return;haveEd[e.n]=1;
     EDITIONS.push({n:e.n,t:String(e.title).toLowerCase(),s:String(e.sub||'').toLowerCase(),img:GLASS[e.n]?'work/glass-'+e.n+'.webp':'',u:e.url});edAdded=true;});
   if(edAdded)edRender();
