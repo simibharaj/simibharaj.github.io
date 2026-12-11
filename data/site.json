@@ -1,5 +1,5 @@
 {
- "_note": "Edit counts by hand, except subs: Simi's weekly scheduled updater writes the linkedin + substack subscriber total there. Every number on the site with the same name updates from here. Numbers only go up, except subs, which follow the weekly total exactly. contrib and posts update daily from data/live.json. guides show on the write page once live is true.",
+ "_note": "Edit counts by hand, except subs: Simi's weekly scheduled updater writes the linkedin + substack subscriber total there. Every number on the site with the same name updates from here. Numbers only go up, except subs, which follow the weekly total exactly. contrib and posts update daily from data/live.json. guides show on the write page once live is true. stack is the \"my current stack\" section on the credentials page; edit the groups and the updated month (yyyy-mm) to change it.",
  "counts": {
   "builds": 130,
   "hours": 1000,
@@ -12,5 +12,55 @@
   "platforms": 10,
   "years": 7
  },
- "guides": []
+ "guides": [],
+ "stack": {
+  "updated": "2026-12",
+  "groups": [
+   {
+    "g": "build",
+    "items": [
+     "claude code",
+     "codex",
+     "python",
+     "github"
+    ]
+   },
+   {
+    "g": "agents and automation",
+    "items": [
+     "polar",
+     "claude"
+    ]
+   },
+   {
+    "g": "voice",
+    "items": [
+     "elevenlabs"
+    ]
+   },
+   {
+    "g": "design and media",
+    "items": [
+     "canva",
+     "google flow"
+    ]
+   },
+   {
+    "g": "research",
+    "items": [
+     "perplexity",
+     "gemini",
+     "grok"
+    ]
+   },
+   {
+    "g": "measure and publish",
+    "items": [
+     "posthog",
+     "buffer",
+     "substack"
+    ]
+   }
+  ]
+ }
 }
