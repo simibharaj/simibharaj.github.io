@@ -90,7 +90,7 @@ html.gs .shot.imgs{align-self:start}html.gs .essay{align-items:start}html.gs .ki
 @media (max-width:999px){html.gs .contact .in>[data-build]{padding-left:18px;padding-right:18px;box-sizing:border-box}}
 /* a row of the essay list is one square tall */
 html.gs .essay{padding-top:14px;padding-bottom:14px}
-/* the arcade screen draws its own dot paper: the fitter lines it up with the page's dots exactly */
+/* the disc face draws its own dot paper: the fitter lines it up with the page's dots exactly */
 html.gs .pick .ico{width:88px;height:88px}
 @media (max-width:760px){html.gs .pick .ico{width:66px;height:66px}}
 html.gs .prev .bar,html.gs .shot .bar{height:22px;box-sizing:border-box}html.gs .knob{width:242px;height:88px}html.gs .dock{--kw:242px}html.gs .dock{padding:0 20.5px}html.gs .askwin{align-content:end;padding:22px;gap:22px}html.gs .askwin .knob{width:198px;height:66px}html.gs .askwin .dock{--kw:198px;height:110px;padding:0 20.5px;box-sizing:border-box}
@@ -353,33 +353,45 @@ a.mrow:hover h4{color:var(--pink)}
 .edtrack{display:flex;gap:22px;width:max-content;padding:0 22px;will-change:transform}
 .nlhome .nlhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px;margin-top:18px}
 .nlhome .nlhead .disp{margin:0}
-/* arcade */
-.edstage>.arcade{grid-column:1/-1}
-.arcade{margin-top:30px;border:1.5px solid var(--ink);border-radius:18px;background:transparent;box-shadow:8px 8px 0 var(--pink);overflow:hidden}
-.arcade .scr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px;padding:34px 38px;min-height:340px}
-.arcade .scr{background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,20,20,.22) 1.6px,transparent 2.2px);background-size:var(--gs,110px) var(--gs,110px);background-position:calc(var(--sx,0px) - var(--gs,110px)/2) calc(var(--sy,0px) - var(--gs,110px)/2);isolation:isolate}
-.arcade .big img{background:transparent;mix-blend-mode:multiply}
-.arcade .scr.in>*{animation:scrin .45s ease backwards}
-@keyframes scrin{from{opacity:0;transform:translateY(8px)}}
-.arcade .big{display:block}
-.arcade .big img{display:block;width:100%;height:auto;animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.arcade .lbl{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.arcade .lbl em{font-style:normal;color:var(--pink)}
-.arcade h3{font:400 clamp(30px,3.4vw,50px)/.95 var(--f-disp);text-transform:uppercase;margin:14px 0 12px}
-.arcade .txt p{margin:0 0 22px;color:var(--soft)}
-.arcade .picks{display:flex;gap:16px;padding:24px 28px 22px;border-top:1.5px solid var(--ink);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--tint)}
-.arcade .picks::-webkit-scrollbar{display:none}
-.pick{flex:0 0 auto;display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:start;font:inherit;color:var(--ink)}
-.pick .ico{display:grid;place-items:center;width:96px;height:96px;border-radius:22px;background:#fff;border:1.5px solid var(--ink);overflow:hidden;transition:transform .25s,box-shadow .25s}
-.pick .ico img{width:118%;height:auto}
-.pick .pn{font:600 12px/1 var(--f-body);letter-spacing:.1em;color:var(--soft)}
-.pick:hover .ico{transform:translateY(-3px)}
-.pick.on .ico{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--pink);transform:translateY(-4px)}
-.pick.on .pn{color:var(--pink)}
-.pick:focus-visible{outline:none}.pick:focus-visible .ico{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
-@media (max-width:760px){.arcade .scr{grid-template-columns:1fr;gap:16px;padding:24px 22px;min-height:0}.pick .ico{width:76px;height:76px;border-radius:18px}}
-@media (prefers-reduced-motion:reduce){.arcade .big img,.arcade .scr.in{animation:none}}
+/* MiniDisc edition archive */
+.md-heading{padding-top:clamp(90px,10vw,140px);padding-bottom:0}
+.md-heading h2.disp{font-size:clamp(55px,8.3vw,122px);margin:.19em 0 .17em}
+.md-heading .lede{max-width:62ch}
+.edstage.md-stage{display:block;margin-top:20px}
+.md-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);align-items:start;gap:clamp(22px,3vw,46px)}
+.md-feature{min-width:0;background:white;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.md-bar,.md-index{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 .79rem/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.md-bar{background:var(--ink);color:white;padding:9px 14px}
+.md-bar b{color:var(--lime)}
+.md-face{display:grid;place-items:center;background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,20,20,.22) 1.6px,transparent 2.2px);background-size:var(--gs,110px) var(--gs,110px);background-position:calc(var(--sx,0px) - var(--gs,110px)/2) calc(var(--sy,0px) - var(--gs,110px)/2);padding:14px;overflow:hidden}
+.md-face img{display:block;width:clamp(158px,21vw,294px);aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-5deg);transition:transform .18s ease}
+.md-face:hover img{transform:rotate(-2deg)}
+.md-caption{padding:15px clamp(15px,2vw,27px) 20px;border-top:2px solid var(--ink)}
+.md-caption h3{margin:0 0 7px;font:400 clamp(29px,3vw,48px)/1.02 var(--f-disp);text-transform:uppercase;overflow-wrap:anywhere}
+.md-caption p{margin:0 0 15px;line-height:1.35}
+.md-caption .btn{padding:10px 16px;background:var(--pink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.md-index{border-block:2px solid var(--ink);padding:8px 0;background:white}
+.md-list{display:grid}
+.md-row{display:grid;width:100%;grid-template-columns:40px 38px minmax(0,1fr) 18px;align-items:center;gap:12px;border:0;border-bottom:1.5px solid var(--ink);background:rgba(255,255,255,.97);color:var(--ink);font:650 clamp(16px,1.45vw,22px)/1.13 var(--f-body);text-align:left;padding:7px 12px;min-height:54px;cursor:pointer}
+.md-row small{font:500 .83rem/1 var(--f-mono)}
+.md-row img{width:40px;height:40px;object-fit:contain;mix-blend-mode:multiply}
+.md-row[aria-pressed=true]{background:var(--lime)}
+.md-row:hover{background:#ffdfed}
+.md-row[aria-pressed=true]:hover{background:var(--lime)}
+.md-row .md-mark{font:500 18px/1 var(--f-mono);text-align:center}
+.md-row:focus-visible,.md-feature a:focus-visible{outline:3px solid #364aff;outline-offset:-3px}
+.md-end{margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.md-end .subs{margin:0 16px 0 0}.md-end .subs b{font-size:48px}
+.md-heading + section{padding-top:14px}
+@media(max-width:720px){
+  .md-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .md-face img{width:clamp(140px,44vw,240px)}
+  .md-row{min-height:48px;gap:9px;grid-template-columns:38px 25px minmax(0,1fr) 16px;padding:6px 8px}
+  .md-row img{width:36px;height:36px}
+  .md-heading .lede{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.md-feature img,.md-stage .built,.md-stage .part{animation:none!important;transition:none!important}}
+.md-feature{scroll-margin-top:76px}
 .edstage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:30px}
 .edfeat .ed{display:grid;gap:12px;text-decoration:none;max-width:400px}
 .edstage .ed .prev{aspect-ratio:1000/790}
@@ -740,19 +752,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
 
 <!-- ================= WRITE ================= -->
 <div data-page="write" hidden>
-  <section data-sec="writing" style="padding-top:140px;padding-bottom:28px">
-    <div class="write">
-      <h2 class="disp" data-build data-type>i write<br><em>every week.</em></h2>
-      <div>
-        <p class="lede" data-build style="margin-bottom:22px">ai, in my opinion. an essay every week about what ai actually does to work and to people, from someone building it.</p>
-        <p class="subs" data-build><b data-count="227" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p>
-        <div class="btns" data-build><a class="btn solid" id="playNew" href="https://simibharaj.github.io/aiimo/08/" target="_blank" rel="noopener">play edition 08 →</a><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">subscribe to my newsletter</a></div>
-      </div>
-    </div>
+  <section class="md-heading" data-sec="writing">
+    <h2 class="disp" data-build data-type>ai, in my <em>opinion.</em></h2>
+    <p class="lede" data-build>an essay every week about what ai actually does to work and to people, from someone building it. pick a disc to explore.</p>
   </section>
-  <section data-sec="editions" style="padding-top:20px">
-    <div class="kick" data-build>play an edition</div>
+  <section data-sec="editions" style="padding-bottom:40px">
     <div class="edstage" id="eds"></div>
+    <div class="md-end" data-build><p class="subs"><b data-count="227" data-suffix="+" data-live="subs">0</b><span>subscribers across linkedin and substack</span></p><a class="btn nlopen" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener">subscribe to my newsletter</a></div>
   </section>
   <section data-sec="essays" style="padding-top:20px">
     <div class="kick" data-build style="margin-bottom:14px">essays</div>
@@ -1051,29 +1057,70 @@ $('more').innerHTML=MORE.map(function(m,i){var n=('0'+(FEATURED.length+i+1)).sli
 $('tools').innerHTML=TOOLS.map(function(t){return '<a class="card" data-build href="'+abs(t[0])+'"'+ext(abs(t[0]))+'><small>try it</small><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></a>';}).join('');
 $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build href="'+(r[3]||'https://github.com/simibharaj/'+r[0])+'" target="_blank" rel="noopener"><small>'+r[2]+'</small><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></a>';}).join('');
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
-function cardImg(e){return e.img&&/glass-\d+\.webp$/.test(e.img)?e.img.replace(/\.webp$/,'-card.webp'):e.img;}
-/* the arcade: a game-select screen. the newest edition is selected when the page opens; the glass icons pick the rest. */
-function arcadePick(st,i){var e=EDITIONS[i];if(!e)return;st._i=i;
-  [].forEach.call(st.querySelectorAll('.pick'),function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
-  var sc=st.querySelector('.scr');sc.classList.remove('in');void sc.offsetWidth;
-  sc.innerHTML='<a class="big" href="'+edUrl(e)+'" target="_blank" rel="noopener" draggable="false">'+(e.img?'<img src="'+cardImg(e)+'" data-raw="'+e.img+'" alt="edition '+e.n+'" draggable="false">':'<b>'+esc(e.n)+'</b>')+'</a>'+
-    '<div class="txt"><div class="lbl">'+(i===0?'<em>new this week</em> · ':'')+'edition '+e.n+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.s||'')+'</p><a class="btn solid" href="'+edUrl(e)+'" target="_blank" rel="noopener">play edition '+e.n+' →</a></div>';
-  [].forEach.call(st.querySelectorAll('img[data-raw]'),function(im){if(im._f)return;im._f=1;im.addEventListener('error',function(){var r=im.getAttribute('data-raw');if(r&&im.getAttribute('src')!==r)im.src=r;});});
-  sc.classList.add('in');}
-function edCard(e,i){var lab=(i===0?'new · ':'')+'edition '+e.n,c=e.img&&/glass-\d+\.webp$/.test(e.img)?e.img.replace(/\.webp$/,'-card.webp'):'';
-  return '<a class="ed'+(i===0?' new':'')+'" href="'+edUrl(e)+'" target="_blank" rel="noopener" draggable="false">'+win(lab,e.img?'<img src="'+(c||e.img)+'"'+(c?' data-raw="'+e.img+'"':'')+' alt="edition '+e.n+'" loading="lazy" draggable="false">':'<div class="res"><b>'+esc(e.n)+'</b></div>')+'<h4>'+esc(e.t)+'</h4><p>'+esc(e.s||'')+'</p></a>';}
-function edRender(){EDITIONS.sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;});
-  ['eds','edsHome'].forEach(function(id){var st=$(id);if(!st)return;var was=!!st.querySelector('.built');
-  st.innerHTML='<div class="arcade" data-build><div class="scr" aria-live="polite"></div><div class="picks" role="tablist" aria-label="pick an edition">'+EDITIONS.map(function(e,i){return '<button type="button" class="pick" role="tab" data-i="'+i+'"><span class="ico">'+(e.img?'<img src="'+cardImg(e)+'" data-raw="'+e.img+'" alt="" draggable="false">':'<b>'+esc(e.n)+'</b>')+'</span><span class="pn">'+(i===0?'new · ':'')+e.n+'</span></button>';}).join('')+'</div></div>';
-  arcadePick(st,0);
-  st.querySelector('.picks').addEventListener('click',function(ev){var b=ev.target.closest('.pick');if(b)arcadePick(st,+b.getAttribute('data-i'));});
-  st.querySelector('.picks').addEventListener('keydown',function(ev){var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!k)return;ev.preventDefault();var i=Math.max(0,Math.min(EDITIONS.length-1,(st._i||0)+k));arcadePick(st,i);st.querySelectorAll('.pick')[i].focus();});
-  [].forEach.call(st.querySelectorAll('img[data-raw]'),function(im){im.addEventListener('error',function(){var r=im.getAttribute('data-raw');if(r&&im.getAttribute('src')!==r)im.src=r;});});
-  if(was)[].forEach.call(st.querySelectorAll('[data-build]'),function(el){el.removeAttribute('data-build');el.classList.add('built');});
-  else if(edRender.done)[].forEach.call(st.querySelectorAll('[data-build]'),function(el){adopt(el);});
+/* The same two archive mounts share the edition feed and the portfolio's build engine. */
+function discImage(edition) {
+  if (/^0[1-8]$/.test(edition.n)) return 'work/minidiscs/' + edition.n + '.webp';
+  return edition.img || '';
+}
+function discAction(edition) {
+  return edUrl(edition).startsWith(EDITION_BASE) ? 'play' : 'read';
+}
+function discPicture(edition) {
+  var source = discImage(edition);
+  return source ? '<img src="' + esc(source) + '" alt="" width="400" height="400">' : '<b>' + esc(edition.n) + '</b>';
+}
+function showDisc(stage, edition) {
+  stage.dataset.selected = edition.n;
+  var url = esc(edUrl(edition));
+  var action = discAction(edition) + ' edition ' + esc(edition.n);
+  var panel = stage.querySelector('.md-panel');
+  panel.innerHTML = '<div class="md-bar"><span>selected disc</span><b>edition ' + esc(edition.n) + '</b></div>' +
+    '<a class="md-face" target="_blank" rel="noopener" href="' + url + '" aria-label="' + action + '">' + discPicture(edition) + '</a>' +
+    '<div class="md-caption"><h3>' + esc(edition.t) + '</h3><p>' + esc(edition.s || '') + '</p>' +
+    '<a class="btn" href="' + url + '" target="_blank" rel="noopener">' + action + ' ↗</a></div>';
+  stage.querySelectorAll('.md-row').forEach(function(row) {
+    var selected = row.dataset.edition === edition.n;
+    row.setAttribute('aria-pressed', String(selected));
+    row.querySelector('.md-mark').textContent = selected ? '●' : '+';
   });
+}
+function renderDiscs(stage) {
+  var selected = EDITIONS.find(function(e) {return e.n === stage.dataset.selected;}) || EDITIONS[0];
+  if (!selected) return;
+  var previousFocus = stage.contains(document.activeElement) && document.activeElement.closest('.md-row');
+  var wasBuilt = !!stage.querySelector('.built');
+  stage.classList.add('md-stage');
+  var rows = EDITIONS.map(function(e) {
+    return '<button type="button" class="md-row" data-edition="' + esc(e.n) + '" aria-controls="' + stage.id + '-disc">' +
+      discPicture(e) + '<small>' + esc(e.n) + '</small><span>' + esc(e.t) + '</span><span class="md-mark" aria-hidden="true"></span></button>';
+  }).join('');
+  stage.innerHTML = '<div class="md-layout"><div class="md-feature" data-build><div class="md-panel" id="' + stage.id + '-disc" aria-live="polite"></div></div>' +
+    '<div><div class="md-index" data-build><strong>edition archive</strong><span>' + EDITIONS.length + ' discs</span></div>' +
+    '<div class="md-list" data-build role="group" aria-label="select an edition">' + rows + '</div></div></div>';
+  showDisc(stage, selected);
+  stage.querySelector('.md-list').addEventListener('click', function(event) {
+    var row = event.target.closest('.md-row');
+    if (!row) return;
+    var edition = EDITIONS.find(function(e) {return e.n === row.dataset.edition;});
+    if (edition) {
+      showDisc(stage, edition);
+      if (matchMedia('(max-width:720px)').matches) {
+        stage.querySelector('.md-feature').scrollIntoView({behavior: still ? 'instant' : 'smooth', block:'start'});
+      }
+    }
+  });
+  if (previousFocus) {
+    var replacement = Array.from(stage.querySelectorAll('.md-row')).find(function(row){return row.dataset.edition === previousFocus.dataset.edition;});
+    if (replacement) replacement.focus({preventScroll:true});
+  }
+  if (edRender.done) stage.querySelectorAll('[data-build]').forEach(function(el) {
+    if (wasBuilt) build(el); else if (typeof io !== 'undefined' && io) io.observe(el); else build(el);
+  });
+}
+function edRender(){EDITIONS.sort(function(a,b){return b.n.localeCompare(a.n);});
+  ['eds','edsHome'].forEach(function(id){var stage=$(id);if(stage)renderDiscs(stage);});
   edRender.done=true;
-  var e=EDITIONS[0];if(e)[].forEach.call(document.querySelectorAll('#playNew,.playnew'),function(b){b.href=edUrl(e);b.textContent='play edition '+e.n+' →';});
+  var e=EDITIONS[0];if(e)[].forEach.call(document.querySelectorAll('#playNew,.playnew'),function(b){b.href=edUrl(e);b.textContent=discAction(e)+' edition '+e.n+' →';});
   var nc=document.querySelector('.wk[data-ed]');if(nc&&typeof edShots==='function'){var im=edShots(),sl=nc.querySelector('.slides'),first=sl&&sl.querySelector('img');
     if(sl&&im.length&&(!first||first.getAttribute('src')!==abs(im[0]))){sl.innerHTML=im.map(function(x,k){return '<div class="slide'+(k?'':' cur')+'">'+screen(x,'ai, in my opinion')+'</div>';}).join('');
       var dd=nc.querySelector('.dots');if(dd)dd.innerHTML=im.map(function(x,k){return '<button type="button" aria-label="screen '+(k+1)+'"'+(k?'':' aria-current="true"')+'></button>';}).join('');if(nc._show)nc._show(0);}}}
@@ -1297,7 +1344,7 @@ var GFIX=[],GT=null,GBUSY=false,GLEFT=0,GRO=window.ResizeObserver?new ResizeObse
 function gridCheck(){clearTimeout(gridCheck.t);gridCheck.t=setTimeout(function(){if(GBUSY)return;if(jobs.length||document.querySelector('#human .caret')){gridCheck();return;}if(gridOff()>GLEFT)gridFit();},jobs.length?260:60);}
 /* blocks the agents build, and the visible boxes inside them (buttons, pictures, windows, rows) */
 var GSEL='#human [data-build],#human [data-snap],footer',
-    GIN='.in,.wall,.routes,.tiles>*,.arcade .scr,.arcade .picks',   /* boxes that hold blocks, and the cells of a block that is itself a grid */
+    GIN='.in,.wall,.routes,.tiles>*',   /* boxes that hold blocks, and the cells of a block that is itself a grid */
     GTOP='.in,.wall,.routes',
     GNEAR='.g-none';
 function gOff(v,o){var m=((v-o)%GRID+GRID)%GRID;return m>GRID/2?m-GRID:m;}
@@ -1326,7 +1373,7 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
   S.sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
   /* spacing under 30px closes up; anything more is at least one whole square */
   var norm=function(v){return v<30?0:Math.max(GRID,Math.round(v/GRID)*GRID);},px=function(v){return parseFloat(v)||0;},page=function(e){return !e.parentElement.closest('[data-build]');},
-      boxed=function(e){var cs=getComputedStyle(e);return /^(IMG|FIGURE|VIDEO)$/.test(e.tagName)||px(cs.borderLeftWidth)>0||cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.boxShadow!=='none';};
+      boxed=function(e){var cs=getComputedStyle(e);return /^(IMG|FIGURE|VIDEO)$/.test(e.tagName)||e.matches('.md-list')||px(cs.borderLeftWidth)>0||cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.boxShadow!=='none';};
   /* 2. spacing between blocks becomes whole squares: the margins of blocks, and the padding and gaps of whatever holds them.
         what is inside a block (a card's own padding, a button) is left as designed. read everything first, then write */
   var W=[];S.forEach(function(e){var cs=getComputedStyle(e),blk=isT.has(e);if(e.tagName==='FOOTER'||!page(e)||(!blk&&e.hasAttribute('data-build')))return;
@@ -1401,8 +1448,9 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
   for(var pass=0;pass<4;pass++){S.forEach(function(e){while(stack.length&&!stack[stack.length-1].contains(e))tall(stack.pop());top(e);stack.push(e);});while(stack.length)tall(stack.pop());
     if(!T.concat(I).some(gBad))break;}
   if(GRO){GRO.disconnect();T.concat(I).forEach(function(e){GRO.observe(e);});}
-  [].forEach.call(document.querySelectorAll('#human .arcade .scr'),function(sc){if(sc.offsetParent===null)return;var r=sc.getBoundingClientRect(),cs=getComputedStyle(sc),x=r.left+scrollX+px(cs.borderLeftWidth),y=r.top+scrollY+px(cs.borderTopWidth),at=function(v,o,g){return -((((v-o)%g)+g)%g)+'px';};
-    gVar(sc,'--sx',at(x,GX,GRID));gVar(sc,'--sy',at(y,GY,GRID));});
+  [].forEach.call(document.querySelectorAll('#human .md-face'),function(sc){if(sc.offsetParent===null)return;var r=sc.getBoundingClientRect(),cs=getComputedStyle(sc),x=r.left+scrollX+px(cs.borderLeftWidth),y=r.top+scrollY+px(cs.borderTopWidth),at=function(v,o,g){return -((((v-o)%g)+g)%g)+'px';};
+    /* set on the card, not the face: picking a disc redraws the face, and the new one inherits the same offsets */
+    var host=sc.closest('.md-feature')||sc;gVar(host,'--sx',at(x,GX,GRID));gVar(host,'--sy',at(y,GY,GRID));});
   GLEFT=T.concat(I).filter(gBad).length;de.classList.remove('gfit');GBUSY=false;if(typeof regeom==='function'&&jobs.length)regeom();}
 window.__grid={fit:gridFit,off:gridOff,bad:function(){return gTargets().concat(gInner()).filter(gBad);}};
 function gridSoon(){clearTimeout(GT);GT=setTimeout(function(){gridFit();},140);}

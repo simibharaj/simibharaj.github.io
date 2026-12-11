@@ -270,15 +270,15 @@ async def check_device(p, browser, dev, base):
             fail(f"{name}: script error {errs[0]}")
         if h == "#write":
             ed = await pg.evaluate("""(()=>{var E=(window.SITE_DATA&&SITE_DATA.editions)||[];var n=E.map(e=>e.n).sort().pop();
-              var play=(document.getElementById('playNew')||{}).textContent||'';
-              var row=document.querySelector('#eds .scr .lbl');
+              var pb=document.getElementById('playNew'),play=pb?pb.textContent:null;
+              var row=document.querySelector('#eds .md-bar b');
               var card=document.querySelector('.wk[data-ed] .slide img');
               return {n:n,play:play,row:row?row.textContent:'',card:card?card.getAttribute('src'):''}})()""")
             n = ed["n"]
-            if n and n not in ed["play"]:
+            if n and ed["play"] is not None and n not in ed["play"]:
                 fail(f"{name}: the play button does not show the newest edition {n}: '{ed['play']}'")
             if n and n not in ed["row"]:
-                fail(f"{name}: the arcade does not open on the newest edition {n}")
+                fail(f"{name}: the disc archive does not open on the newest edition {n}")
             if n and f"glass-{n}" not in ed["card"]:
                 fail(f"{name}: the newsletter card does not lead with edition {n} ({ed['card']})")
         await ctx.close()
