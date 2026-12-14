@@ -610,6 +610,11 @@ body.agent #swarm,body.agent .hud{display:none}
 .hrow>h1{grid-column:2;grid-row:1;align-self:start;margin:-.02em 0 0;font-size:clamp(64px,min(17vw,26.5svh,calc((var(--gw,calc(min(100vw,1360px) - 2*clamp(16px,4vw,48px))) - .84*min(62svh,580px,48vw) - clamp(28px,3.4vw,56px) - 14px)/2.95)),260px)}
 .hbot{grid-column:2;grid-row:2;align-self:end;display:grid;gap:20px}
 .hbot .roles{font-size:clamp(18px,1.6vw,23px)}
+/* the photo keeps its width and grows to the height of the column beside it, so the buttons always finish level with the photo's bottom edge */
+@media (min-width:761px){.hme{width:calc(min(62svh,580px,48vw)*.9);height:auto;min-height:min(62svh,580px,48vw);aspect-ratio:auto;align-self:stretch}
+.hbot .roles{display:flex;flex-direction:column;align-items:flex-start}.hbot .roles li{margin:auto 0}}
+@media (max-width:760px){.hbot .roles{display:flex;flex-direction:column;align-items:flex-start}.hbot .roles li{margin-top:auto}}
+@media (max-width:639px){.hbot .roles{padding-bottom:8px}}  /* the photo's frame sits 8px above its block's edge (room for its pink shadow); the last line meets the frame */
 @media (max-width:760px){
   .hero{padding-top:112px;padding-bottom:20px;gap:30px}
   .hrow{grid-template-columns:42% minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:16px;row-gap:0}
@@ -791,7 +796,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <figure class="hme" data-build><img src="work/simi-hero-900.webp" srcset="work/simi-hero-600.webp 600w, work/simi-hero-900.webp 900w, work/simi-hero.webp 1179w" sizes="(max-width:700px) 60vw, 490px" width="1179" height="1174" alt="simi bharaj" fetchpriority="high" decoding="async" draggable="false"></figure>
       <h1 class="disp" data-build data-type>simi<br>bharaj</h1>
       <div class="hbot">
-        <ul class="roles" data-build><li><span class="nw">founder, bella.</span><br><span class="nw">forward deployed engineer.</span><br><span class="nw">making intelligence operational.</span></li></ul>
+        <ul class="roles" data-build><li><span class="nw">founder.</span><br><span class="nw">forward deployed engineer.</span><br><span class="nw">making intelligence operational.</span></li></ul>
         <div class="btns" data-build><a class="btn solid nlopen nlbig" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7518478320943071232" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.2l8 5.8 8-5.8"/></svg>subscribe to my newsletter</a><a class="btn" href="#build">see my work</a><a class="btn" href="#credentials">see my credentials</a></div>
       </div>
     </div>
