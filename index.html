@@ -64,8 +64,11 @@ nav.top .links a.pg:hover,nav.top .links a.pg.cur{text-decoration:underline;text
 @media (max-width:760px){nav.top{flex-wrap:wrap;row-gap:12px;column-gap:10px}nav.top .links{display:contents}nav.top .mark{order:0;margin-right:auto}nav.top .hire{order:1}nav.top .mode{order:2}nav.top::after{content:'';order:3;flex-basis:100%;height:0}nav.top .links a.pg{display:block;order:4;flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:600;padding:10px 2px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;white-space:nowrap}
 nav.top .links a.pg.cur,nav.top .links a.pg:hover{background:var(--ink);color:#fff;text-decoration:none}
 nav.top{column-gap:8px;background:#fff;border-bottom:1px solid var(--line);padding-bottom:12px}}
-/* five page buttons: each one is as wide as its word plus an even share of the row, and the smallest phones get a slightly smaller word, so every label fits */
-@media (max-width:359px){nav.top{column-gap:6px}nav.top .links a.pg{font-size:12px;padding-left:1px;padding-right:1px}}
+/* the page buttons: on a computer they sit in the menu as before. on a phone they are one row of their own that can never wrap,
+   so the menu is always exactly two rows and never grows over the page. the words scale with the screen so every label fits */
+nav.top .pages{display:contents}
+@media (max-width:760px){nav.top .pages{display:flex;order:4;flex:1 0 100%;flex-wrap:nowrap;gap:8px;min-width:0}
+nav.top .links a.pg{font-size:clamp(11.5px,3.45vw,13.5px)}}
 
 /* ---------- build-in (the live site's engine): blocks stay hidden until a small team frames them, the block wipes in, the team leaves ---------- */
 .armed [data-build]:not(.built){opacity:0;pointer-events:none}
@@ -777,11 +780,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
 <nav class="top" aria-label="site">
   <a class="mark" href="#home">simi bharaj</a>
   <div class="links">
+    <span class="pages">
     <a class="pg" href="#audit" data-nav="audit">audit</a>
     <a class="pg" href="#credentials" data-nav="credentials">credentials</a>
     <a class="pg" href="robotics-lab/">lab</a>
     <a class="pg" href="#write" data-nav="write">newsletter</a>
     <a class="pg" href="#build" data-nav="build">projects</a>
+    </span>
     <a class="hire" href="#hire">hire me</a>
     <span class="mode" role="group" aria-label="view as"><button type="button" id="mHuman" aria-pressed="true">human</button><button type="button" id="mAgent" aria-pressed="false">agent</button></span>
   </div>
@@ -1576,7 +1581,7 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
   var N=cw>=1000?24:cw>=640?16:8,minPad=cw<640?12:cw<1000?24:36;GRID=Math.max(36,Math.floor(Math.min(1320,cw-2*minPad)/N));
   var gw=N*GRID,pl=Math.floor((cw-gw)/2),pr=cw-gw-pl;GX=pl%GRID;GY=0;
   de.style.setProperty('--gw',gw+'px');de.style.setProperty('--gpl',pl+'px');de.style.setProperty('--gpr',pr+'px');
-  de.style.setProperty('--gs',GRID+'px');var navb=document.querySelector('nav.top');de.style.setProperty('--gtop',(Math.ceil(((navb?navb.offsetHeight:76)+(cw<640?12:30))/GRID)*GRID)+'px');de.style.setProperty('--glx',GX+'px');de.style.setProperty('--gly',GY+'px');de.classList.add('gs');
+  de.style.setProperty('--gs',GRID+'px');var navb=document.querySelector('nav.top');de.style.setProperty('--gtop',(Math.ceil(((navb?navb.offsetHeight:76)+(cw<640?38:30))/GRID)*GRID)+'px');de.style.setProperty('--glx',GX+'px');de.style.setProperty('--gly',GY+'px');de.classList.add('gs');
   var T=gTargets(),I=gInner(),root=document.getElementById('human'),S=[],isT=new Set(T),isI=new Set(I);
   T.concat(I).forEach(function(e){for(var c=e;c&&c!==root&&c!==document.body;c=c.parentElement){if(S.indexOf(c)<0)S.push(c);}});
   S.sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
