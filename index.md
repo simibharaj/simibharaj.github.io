@@ -14,8 +14,8 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 
 ## builds
 1. bella: a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo. https://gethealthcarebdr.com/ case study: https://simibharaj.me/bella/
-2. one patient: microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed. https://simibharaj.me/one-patient/
-3. robotics lab: a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code. https://simibharaj.me/robotics-lab/
+2. robotics lab: a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code. https://simibharaj.me/robotics-lab/
+3. one patient: microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed. https://simibharaj.me/one-patient/
 4. alien vs printer: the brand, the website and the sales side of a 3d print company i hold equity in. https://alienvsprinter.com/
 5. 72 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search. https://simibharaj.me/templates/
 6. imaging scout: a parts-sourcing agent for my dad's medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.

@@ -71,8 +71,8 @@ An AI-powered insurance sales copilot designed around real-time transcription, c
 
 ### Additional Software & Engineering Projects
 
-- [One Patient](https://simibharaj.me/one-patient/)
 - [Robotics Lab](https://simibharaj.me/robotics-lab/): A 3D electronics lab in your browser. Explore, solder and wire a real Arduino, all generated in code.
+- [One Patient](https://simibharaj.me/one-patient/)
 - [Lead Pipeline Orchestrator](https://github.com/simibharaj/lead-pipeline-orchestrator)
 - [Parametric 3D CAD Library](https://github.com/simibharaj/parametric-3d-cad-library)
 - [Revenue Desk](https://simibharaj.me/work/revenue-desk.webp)

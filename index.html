@@ -354,6 +354,16 @@ a.mrow:hover h4{color:var(--pink)}
 .mtile p{margin:0;color:var(--soft);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mtile .ar{font-weight:600;font-size:14px;margin-top:4px}
 a.mtile:hover{background:#fff7fb}a.mtile:hover .mt-img img{transform:scale(1.04)}a.mtile:hover h4{color:var(--pink)}
+/* every card drawn the same way: one 1px ink line on every edge and every seam (each card draws its edge 1px up and left, over its neighbour's),
+   and every screenshot sits on the same pale mat in the same small window as the big cards, cropped from its top left corner */
+.mtile.mrow{position:relative;overflow:visible;box-shadow:none}
+.mtile.mrow::after{content:'';position:absolute;inset:-1px 0 0 -1px;border:1px solid var(--ink);pointer-events:none;z-index:2}
+.mtile .mt-img{border-bottom:1px solid var(--ink);background:var(--tint);padding:12px 12px 0;box-sizing:border-box}
+.mtile .mt-win{display:flex;flex-direction:column;height:100%;border:1px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;overflow:hidden;background:#fff}
+.mtile .mt-win .bar{height:18px;flex:none;padding:0 8px;gap:4px;border-bottom:1px solid var(--line)}
+.mtile .mt-win .bar i{width:5px;height:5px}
+.mtile .mt-win img{flex:1;min-height:0;height:auto;object-position:left top}
+@media (max-width:639px){.mtile .mt-img{padding:8px 8px 0}.mtile .mt-win{border-radius:6px 6px 0 0}.mtile .mt-win .bar{height:13px;padding:0 6px;gap:3px}.mtile .mt-win .bar i{width:4px;height:4px}}
 @media (max-width:999px){.more{grid-template-columns:repeat(2,calc(var(--gs,48px)*8))!important}.mtile.mrow{height:calc(var(--gs,48px)*9)}.mtile .mt-img{height:calc(var(--gs,48px)*5)}}
 @media (max-width:639px){.more{grid-template-columns:repeat(2,calc(var(--gs,45px)*4))!important}.mtile.mrow{height:calc(var(--gs,45px)*6)}.mtile .mt-img{height:calc(var(--gs,45px)*2.6)}.mtile .mt-tx{padding:10px 10px 12px;gap:4px}.mtile h4{font-size:17px}.mtile p{-webkit-line-clamp:2;font-size:12.5px}.mtile .ar{display:none}}
 /* the what-you-need card shows the closest work for each choice */
@@ -1085,14 +1095,13 @@ var SITE='https://simibharaj.me/';
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
+ {t:'robotics lab',meta:'2026 · solo build',d:'a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.',st:[],tags:['react','typescript','three.js','arduino'],url:'robotics-lab/',screens:['work/robotics-lab.webp','work/robotics-lab-2.webp'],win:'simibharaj.me/robotics-lab'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
 ];
 var MORE=[
- {t:'robotics lab',img:'work/robotics-lab.webp',d:'a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.',url:'robotics-lab/'},
  {t:'alien vs printer',img:'work/avp.webp',d:'the brand, the website and the sales side of a 3d print company i hold equity in.',url:'https://alienvsprinter.com/'},
  {t:'imaging scout',img:'work/scout.webp',d:'a parts-sourcing agent for my dad\'s medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.'},
- {t:'bella in production',img:'work/bella-3.webp',d:'how bella runs on live calls: the rules she cannot break, what broke, how i test her and day one numbers.',url:'bella/'},
  {t:'the rep dashboard',img:'work/rep-dashboard.webp',d:'a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.',url:'rep-dashboard/'},
  {t:'tap cards tampa',img:'work/tap-site.webp',d:'tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set.',url:'https://tapcardstampa.com/'},
  {t:'training wheels',img:'work/training-wheels.webp',d:'a next-sentence copilot for insurance calls, built from 35 transcripts of my own training.',url:'work/training-wheels.webp'},
@@ -1195,7 +1204,7 @@ document.addEventListener('error',function(e){var im=e.target;if(!im||im.tagName
 function topCard(){var cs=document.querySelectorAll('.wk'),best=null;cs.forEach(function(c){var r=c.getBoundingClientRect();if(r.top<innerHeight*.55&&r.bottom>120)best=c;});cs.forEach(function(c){c.classList.toggle('on',c===best);});}
 addEventListener('scroll',topCard,{passive:true});addEventListener('hashchange',function(){setTimeout(topCard,50);});
 $('more').innerHTML=MORE.map(function(m,i){var n=('0'+(FEATURED.length+i+1)).slice(-2);var tag=m.url?'a':'div';
-  return '<'+tag+' class="mrow mtile"'+(m.url?' href="'+abs(m.url)+'"'+ext(abs(m.url)):'')+' data-build>'+(m.img?'<span class="mt-img"><img src="'+esc(m.img)+'" alt="" width="1120" height="700" loading="lazy" decoding="async"></span>':'')+'<span class="mt-tx"><span class="num">'+n+'</span><h4>'+esc(m.t)+'</h4><p>'+esc(m.d)+'</p>'+(m.url?'<span class="ar">open ↗</span>':'')+'</span></'+tag+'>';}).join('');
+  return '<'+tag+' class="mrow mtile"'+(m.url?' href="'+abs(m.url)+'"'+ext(abs(m.url)):'')+' data-build>'+(m.img?'<span class="mt-img"><span class="mt-win"><span class="bar"><i></i><i></i><i></i></span><img src="'+esc(m.img)+'" alt="" width="1120" height="700" loading="lazy" decoding="async"></span></span>':'')+'<span class="mt-tx"><span class="num">'+n+'</span><h4>'+esc(m.t)+'</h4><p>'+esc(m.d)+'</p>'+(m.url?'<span class="ar">open ↗</span>':'')+'</span></'+tag+'>';}).join('');
 /* certificate flip. add a certificate by putting its image in work/certs/ and an entry here, keyed by the title shown in the list */
 var CERTS={
  'ccdv-f':{title:'claude certified developer: foundations',img:'work/ccdv-f-badge.webp',badge:true,big:'scored <em>926</em>',meta:'anthropic · passed · dec 2026',url:'https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10',link:'verify on credly ↗'}

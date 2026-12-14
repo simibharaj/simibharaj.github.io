@@ -17,6 +17,19 @@
     },
     {
       "rank": 2,
+      "title": "robotics lab",
+      "what": "a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.",
+      "url": "https://simibharaj.me/robotics-lab/",
+      "tags": [
+        "react",
+        "typescript",
+        "three.js",
+        "arduino"
+      ],
+      "role": "2026 · solo build"
+    },
+    {
+      "rank": 3,
       "title": "one patient",
       "what": "microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.",
       "url": "https://simibharaj.me/one-patient/",
@@ -29,26 +42,13 @@
       "role": "2026 · solo build"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "title": "ai delivery bootcamp",
       "what": "a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.",
       "tags": [
         "exam prep",
         "voice clone",
         "claude · azure · pmp"
-      ],
-      "role": "2026 · solo build"
-    },
-    {
-      "rank": 4,
-      "title": "robotics lab",
-      "what": "a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.",
-      "url": "https://simibharaj.me/robotics-lab/",
-      "tags": [
-        "react",
-        "typescript",
-        "three.js",
-        "arduino"
       ],
       "role": "2026 · solo build"
     },
