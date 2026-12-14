@@ -7,8 +7,8 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 - 130+ builds shipped
 - 72 custom websites for tampa businesses
 - 60+ ai agents and workflows built and run
-- 1,000+ hours building with ai
-- 24,000+ prompts written and tested
+- 1,500+ hours building with ai
+- 37,000+ prompts written and tested (chatgpt 23,242, claude 5,198, gemini 3,323, polar 2,820, codex 713, perplexity 598, google ai mode 456, grok 334, claude code 305, deepseek 103)
 - 220+ newsletter subscribers
 - 7+ years in healthcare sales
 

@@ -26,7 +26,7 @@ Simi independently designs, builds, tests, and implements AI-powered software ac
 
 - Built 60+ AI agents and workflows.
 - Created [66 website builds](https://simibharaj.me/templates/).
-- Authored and tested 24,000+ AI prompts across multiple platforms.
+- Authored and tested 37,000+ AI prompts across 10 AI tools since 2023 (counted from her own exports and accounts).
 - Developed a Databricks hospital readmissions pipeline using 20,000 synthetic patient encounters.
 - Built a Veeva engagement dashboard adopted across Pfizer's entire U.S. branded field force.
 - Averaged 111.2% sales attainment across six cycles at Pfizer.

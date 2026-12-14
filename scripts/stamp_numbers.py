@@ -142,9 +142,12 @@ def usable(n, exact):
 
 
 def fmt(n, attrs):
-    """Same as the page's fmtCount: 1000 with data-k reads 1k, otherwise 24,000; then the suffix."""
+    """Same as the page's fmtCount: 1000 with data-k reads 1k (1500 reads 1.5k), otherwise 24,000; then the suffix."""
     n = int(n)
-    text = "%dk" % (n // 1000) if re.search(r"(?:^|\s)data-k(?=[\s=>]|$)", attrs) else "{:,}".format(n)
+    if re.search(r"(?:^|\s)data-k(?=[\s=>]|$)", attrs):
+        text = ("%g" % ((n // 100) / 10) if n < 10000 and n % 1000 else "%d" % (n // 1000)) + "k"
+    else:
+        text = "{:,}".format(n)
     suf = re.search(r'\bdata-suffix="([^"]*)"', attrs)
     return text + (html.unescape(suf.group(1)) if suf else "")
 
