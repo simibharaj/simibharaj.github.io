@@ -1,7 +1,8 @@
 name: live data
 
 # Refreshes data/live.json once a day (GitHub contributions, repo activity,
-# newsletter posts). The site reads that file when it loads.
+# newsletter posts). The site reads that file when it loads, and the numbers
+# are also written into index.html for anything that reads the page without running it.
 on:
   schedule:
     - cron: "17 10 * * *"   # daily, 5:17 AM Eastern (6:17 during daylight time)
@@ -24,12 +25,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/live.py
+      - name: Write the numbers into the page
+        # so search engines and visitors' AIs read the real figures, not 0. never stops the refresh.
+        run: python3 scripts/stamp_numbers.py || echo "numbers left as they were"
       - name: Save if anything changed
         run: |
           # sole-author rule: every commit in this repo is authored as simibharaj
           git config user.name "simibharaj"
           git config user.email "79777990+simibharaj@users.noreply.github.com"
-          git add data/live.json
+          git add data/live.json index.html
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "live data: daily refresh"
           git pull --rebase --autostash origin main
