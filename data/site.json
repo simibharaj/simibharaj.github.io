@@ -2,7 +2,7 @@
  "_note": "Edit counts by hand, except subs: Simi's weekly scheduled updater writes the linkedin + substack subscriber total there. Every number on the site with the same name updates from here. Numbers only go up, except subs, which follow the weekly total exactly. contrib and posts update daily from data/live.json. guides show on the write page once live is true. stack is the \"my current stack\" section on the credentials page; edit the groups and the updated month (yyyy-mm) to change it. ai_usage is the per-platform prompt breakdown shown under the numbers; it comes from the Notion page \"AI Usage Metrics\" and is written by a twice-weekly scheduled task (exact figures here, rounded down in counts).",
  "counts": {
   "builds": 130,
-  "hours": 1500,
+  "hours": 1600,
   "prompts": 37000,
   "sites": 72,
   "agents": 60,
@@ -65,18 +65,18 @@
  },
  "ai_usage": {
   "updated": "2026-12-13",
-  "prompts": 37092,
-  "hours": 1591,
+  "prompts": 37121,
+  "hours": 1611,
   "since": "2023-04-18",
   "platforms": [
    {
     "name": "ChatGPT",
-    "prompts": 23242,
+    "prompts": 23304,
     "since": "2023-04-18"
    },
    {
     "name": "Claude",
-    "prompts": 5198,
+    "prompts": 5202,
     "since": "2026-02-26"
    },
    {
@@ -91,7 +91,7 @@
    },
    {
     "name": "Codex",
-    "prompts": 713,
+    "prompts": 714,
     "since": "2026-10-06"
    },
    {
@@ -111,7 +111,7 @@
    },
    {
     "name": "Claude Code",
-    "prompts": 305,
+    "prompts": 267,
     "since": "2026-09-21"
    },
    {
