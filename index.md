@@ -15,18 +15,19 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 ## builds
 1. bella: a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo. https://gethealthcarebdr.com/ case study: https://simibharaj.me/bella/
 2. one patient: microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed. https://simibharaj.me/one-patient/
-3. alien vs printer: the brand, the website and the sales side of a 3d print company i hold equity in. https://alienvsprinter.com/
-4. 72 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search. https://simibharaj.me/templates/
-5. imaging scout: a parts-sourcing agent for my dad's medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.
-6. ai, in my opinion: a weekly essay, plus a newsletter you can play. each edition is its own interactive build.
-7. the rep dashboard: a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force. https://simibharaj.me/rep-dashboard/
-8. tap cards tampa: tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set. https://tapcardstampa.com/
-9. training wheels: a next-sentence copilot for insurance calls, built from 35 transcripts of my own training. https://simibharaj.me/work/training-wheels.webp
-10. the revenue desk: the crm i built for my nfc business. prospects, campaigns and the daily report in one app. https://simibharaj.me/work/revenue-desk.webp
-11. the usage archive: every prompt and hour i've put into ai since june 2025, turned into a dashboard. https://simibharaj.me/ai-usage-archive/dashboard/
-12. this site, measured: posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go. https://posthog.com/
-13. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
-14. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
+3. robotics lab: a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code. https://simibharaj.me/robotics-lab/
+4. alien vs printer: the brand, the website and the sales side of a 3d print company i hold equity in. https://alienvsprinter.com/
+5. 72 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search. https://simibharaj.me/templates/
+6. imaging scout: a parts-sourcing agent for my dad's medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.
+7. ai, in my opinion: a weekly essay, plus a newsletter you can play. each edition is its own interactive build.
+8. the rep dashboard: a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force. https://simibharaj.me/rep-dashboard/
+9. tap cards tampa: tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set. https://tapcardstampa.com/
+10. training wheels: a next-sentence copilot for insurance calls, built from 35 transcripts of my own training. https://simibharaj.me/work/training-wheels.webp
+11. the revenue desk: the crm i built for my nfc business. prospects, campaigns and the daily report in one app. https://simibharaj.me/work/revenue-desk.webp
+12. the usage archive: every prompt and hour i've put into ai since june 2025, turned into a dashboard. https://simibharaj.me/ai-usage-archive/dashboard/
+13. this site, measured: posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go. https://posthog.com/
+14. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
+15. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
 
 ## code
 - healthcare-bdr-agent (JavaScript): voice plus an email sequence engine for healthcare outreach. https://gethealthcarebdr.com/
