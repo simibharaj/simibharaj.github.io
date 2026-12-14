@@ -1,0 +1,5 @@
+Arduino Uno Rev3 through-hole board design by Arduino.
+Copper routing, component pads, vias and passive positions were extracted from the UNO-TH Rev3e reference design and re-rendered in this interactive model.
+Source: https://content.arduino.cc/assets/UNO-TH_Rev3e-reference.zip
+Reference design and derived coordinate dataset: Creative Commons Attribution-ShareAlike.
+Arduino hardware licensing guidance: https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino

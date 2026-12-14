@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:04.960
+You are building a status light, like the light on a desk robot that tells you it is awake.
+
+00:00:05.420 --> 00:00:11.548
+The Arduino turns one pin on and off. For the light to blink, current needs a complete path out and back.
+
+00:00:12.003 --> 00:00:16.146
+Start with the resistor. It limits how much current flows through the light.
+
+00:00:16.628 --> 00:00:23.063
+Find the printed number five and the letter C. Tap where they meet. The bench seats one leg there and the other in nine C.
+
+00:00:23.545 --> 00:00:27.046
+The L E D has a direction. Its long leg is the positive side.
+
+00:00:27.503 --> 00:00:36.045
+Tap nine E. Under the breadboard, holes nine A through nine E share a metal strip. That connects the long leg to the resistor. The short leg sits in ten E.
+
+00:00:36.503 --> 00:00:40.562
+A jumper is a wire with two bare ends. Tap D thirteen to start one.
+
+00:00:41.045 --> 00:00:47.730
+Tap five A to finish it. Five A shares its strip with five C. Now the output pin feeds the resistor, then the light.
+
+00:00:48.212 --> 00:00:53.846
+The light still needs a return path. Tap ten A. It shares a strip with the short leg in ten E.
+
+00:00:54.337 --> 00:01:00.097
+Tap the marked hole beside eight on the lower minus rail. The holes along this rail are joined underneath.
+
+00:01:00.587 --> 00:01:05.973
+The blue minus line is only a label until you connect it to ground. Tap ground on the Uno.
+
+00:01:06.462 --> 00:01:11.757
+Then tap the marked hole beside thirty on that same rail. You have closed the loop back to the board.
+
+00:01:12.212 --> 00:01:16.342
+Press Run circuit. Watch the red light and the output reading change together.
+
+00:01:16.795 --> 00:01:25.132
+The sketch holds the pin high for half a second, then low for half a second. The program sets the timing. The wiring gives current a path to follow.
