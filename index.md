@@ -1,5 +1,5 @@
 # simi bharaj
-forward deployed engineer. making intelligence operational. tampa.
+forward deployed engineer | founder, bella | making intelligence operational. tampa.
 
 i simplify complex systems. i help businesses tidy and optimize their workflows.
 
