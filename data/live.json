@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 469,
+  "contributions": 502,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-10T02:02:03Z",
+    "pushed": "2026-12-15T02:09:18Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -64,11 +64,11 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-13T20:45:45Z",
+    "pushed": "2026-12-14T02:13:15Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-13T23:38:14Z",
+    "pushed": "2026-12-14T20:24:37Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -90,9 +90,10 @@
   "05",
   "06",
   "07",
-  "08"
+  "08",
+  "09"
  ],
- "updated": "2026-12-14T01:54:11Z",
+ "updated": "2026-12-15T07:39:09Z",
  "problems": [],
  "posts": [
   {
@@ -253,6 +254,12 @@
    "url": "https://simibharaj.github.io/aiimo/08/",
    "title": "It passed. Did it do the job?",
    "sub": "Play edition 08. Seven AI agents say the job is done. You decide if it counts."
+  },
+  {
+   "n": "09",
+   "url": "https://simibharaj.github.io/aiimo/09/",
+   "title": "Wire your first circuit",
+   "sub": "Six short bites: a robot soldier on show, a 199,784-line AI proof, and an LED you wire and code yourself."
   }
  ]
 }
