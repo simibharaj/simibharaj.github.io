@@ -1459,7 +1459,9 @@ document.querySelectorAll('.route').forEach(function(rt){
   rt.querySelector('.models').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;m=x.getAttribute('data-m');this.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',String(y===x));});link();});
   rt.querySelector('.rcopy').addEventListener('click',function(){var me=this;try{navigator.clipboard.writeText(ta.value).then(function(){me.textContent='copied';setTimeout(function(){me.textContent='copy';},1400);});}catch(e){}});
   b.addEventListener('click',function(){var open=body.hidden;document.querySelectorAll('.route').forEach(function(o){o.classList.remove('open');o.querySelector('.rbody').hidden=true;o.querySelector('button').setAttribute('aria-expanded','false');o.querySelector('.ro').textContent='open';});
-    if(open){rt.classList.add('open');body.hidden=false;b.setAttribute('aria-expanded','true');rt.querySelector('.ro').textContent='close';}});
+    if(open){rt.classList.add('open');body.hidden=false;b.setAttribute('aria-expanded','true');rt.querySelector('.ro').textContent='close';}
+    /* the grid pinned this row at its open height: measure again so a closed row shrinks back */
+    if(typeof gridFit==='function')gridFit();});
 });
 document.querySelectorAll('[data-copy]').forEach(function(c){c.addEventListener('click',function(){var me=this;try{navigator.clipboard.writeText(me.getAttribute('data-copy')).then(function(){me.textContent='copied';setTimeout(function(){me.textContent='copy';},1400);});}catch(e){}});});
 
@@ -1667,7 +1669,9 @@ function gridFit(){var de=document.documentElement,cw=de.clientWidth;if(!cw||GBU
     ['Top','Bottom'].forEach(function(sd){var m=px(cs['margin'+sd]);if(m>0&&Math.abs(norm(m)-m)>.3)W.push([e,'margin-'+sd.toLowerCase(),norm(m)+'px']);});
     if(blk)return;
     ['Top','Bottom','Left','Right'].forEach(function(sd){var pd=px(cs['padding'+sd]),bd=px(cs['border'+sd+'Width']);if(pd+bd<=0)return;
-      if(e.tagName==='SECTION')return;var want=Math.max(0,norm(pd+bd)-bd);if(norm(pd+bd)===0)want=0;if(Math.abs(want-pd)>.3)W.push([e,'padding-'+sd.toLowerCase(),want+'px']);});
+      if(e.tagName==='SECTION')return;var want=Math.max(0,norm(pd+bd)-bd);if(norm(pd+bd)===0)want=0;if(Math.abs(want-pd)>.3)W.push([e,'padding-'+sd.toLowerCase(),want+'px']);
+      /* a bordered box whose side padding just closed up: move it out by its border, so the blocks inside sit on the dots, not a border-width in */
+      if(!want&&pd>.3&&bd>0&&(sd==='Left'||sd==='Right'))W.push([e,'margin-'+sd.toLowerCase(),(px(cs['margin'+sd])-bd)+'px']);});
     var rg=px(cs.rowGap),cg=px(cs.columnGap),d=cs.display;
     if(d.indexOf('grid')>=0||d.indexOf('flex')>=0){if(rg>0&&Math.abs(norm(rg)-rg)>.3)W.push([e,'row-gap',norm(rg)+'px']);
       if(d.indexOf('flex')>=0&&cg>0&&Math.abs(norm(cg)-cg)>.3)W.push([e,'column-gap',norm(cg)+'px']);}});
@@ -1749,6 +1753,8 @@ window.__grid={unit:function(e){return gU(e);},fit:gridFit,off:gridOff,bad:funct
 function gridSoon(){clearTimeout(GT);GT=setTimeout(function(){gridFit();},140);}
 addEventListener('resize',gridSoon);
 if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var nd=ms[i].addedNodes[j];if(nd.nodeType===1&&!nd.classList.contains('frame')){if(nd.hasAttribute('data-build')||nd.querySelector('[data-build]'))gridSoon();else gridCheck();return;}}}).observe(document.getElementById('human'),{childList:true,subtree:true});addEventListener('load',gridCheck);
+/* a box that opens or closes (hidden, or a details element) changes height without adding nodes: refit before the next paint so nothing keeps a stale height, even for a frame */
+if(window.MutationObserver)new MutationObserver(function(){gridFit();}).observe(document.getElementById('human'),{attributes:true,subtree:true,attributeFilter:['hidden','open']});
 document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG')gridCheck();},true);
 
 /* ---- pages ---- */
