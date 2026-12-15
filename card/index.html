@@ -153,7 +153,10 @@ body{background-color:var(--paper);background-image:radial-gradient(circle,rgba(
 
   // actions
   $("call").addEventListener("click",function(e){e.preventDefault();reveal();location.href="tel:"+d(P)});
-  $("mail").addEventListener("click",function(e){e.preventDefault();reveal();location.href="mailto:"+d(M)});
+  // on a computer the email button starts the email in gmail, in a new tab, never the mail app. phones keep their own email app
+  $("mail").addEventListener("click",function(e){e.preventDefault();reveal();
+    if(matchMedia("(hover: none) and (pointer: coarse)").matches)location.href="mailto:"+d(M);
+    else window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(d(M)),"_blank","noopener")});
   $("save").addEventListener("click",function(){
     reveal();
     var v=["BEGIN:VCARD","VERSION:3.0","N:Bharaj;Simi;;;","FN:Simi Bharaj","TITLE:Forward Deployed Engineer | Founder, Bella | Making Intelligence Operational",
