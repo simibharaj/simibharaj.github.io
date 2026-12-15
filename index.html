@@ -695,7 +695,7 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 [data-page="audit"] .au-go:focus-visible{outline:3px solid var(--ink);outline-offset:-7px}
 .au-alt{color:var(--ink);font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .au-note{flex-basis:100%;margin:0;font-size:15px;line-height:1.4;color:var(--soft)}
-.au-help{flex-basis:100%;margin:0;font-size:14px;line-height:1.4;color:var(--soft)}.au-help:empty{display:none}.au-help a{color:var(--ink)}
+.au-help{flex-basis:100%;margin:0;font-size:14px;line-height:1.4;color:var(--soft)}.au-help:empty{display:none}.au-help a{color:var(--ink)}.au-adds .au-help{padding:12px clamp(20px,2.4vw,30px);background:#fff;border-bottom:1px solid var(--line)}.au-cq{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.au-cq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .au-w{display:block;border:1.5px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
 .au-wbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;background:var(--ink);color:#fff;font:500 12.5px/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
 .au-wbar>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.au-wbar b{font-weight:500;color:var(--pink);white-space:nowrap}
@@ -973,6 +973,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
         <p class="fill sm" data-fill="q" hidden><span class="fw1">i'm building</span> <input id="q1" aria-label="what you're building" placeholder="an ai tool"> <span class="fw2">for</span> <input id="q2" aria-label="who it's for" placeholder="our clinics"><span class="fw3">, and i need it</span> <span class="when" id="qwhen"><button type="button" aria-pressed="true">in six weeks</button> / <button type="button" aria-pressed="false">this quarter</button> / <button type="button" aria-pressed="false">when it's right</button></span>.</p>
         <div class="proof" id="qproof" aria-live="polite"><div class="pl">closest to what you need</div><div class="pr"></div></div>
         <div class="btns two"><a class="btn solid" id="qmail" href="#build">email me</a><a class="btn" id="qtext" href="#build">text me</a><a id="qsend" href="#hire" hidden></a></div>
+        <p class="au-help" id="qhelp" role="status"></p>
       </div>
     </div>
     <div class="wall">
@@ -1022,7 +1023,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     </ol>
     <div class="au-addw" data-build><details class="au-adds au-w">
       <summary class="au-wbar"><span>add-ons · 9 extras · from $150</span><b class="au-tog"><span class="o">see all 9</span><span class="c">close</span></b></summary>
-      <ul class="au-menu"><li><b>speed check + fix plan</b><span>what slows your site down, in fix order</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed check + fix plan" aria-label="request speed check + fix plan">request</a></li><li><b>speed fixes</b><span>done for you, tested before and after</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed fixes" aria-label="request speed fixes">request</a></li><li><b>ai search report</b><span>what chatgpt, gemini and google’s ai say about you</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="ai search report" aria-label="request ai search report">request</a></li><li><b>competitor deep-dive</b><span>you next to your top 3 rivals</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="competitor deep-dive" aria-label="request competitor deep-dive">request</a></li><li><b>listings cleanup</b><span>every wrong listing fixed, 30+ directories</span><em>$250</em><a class="au-rq" href="#audit" data-au="mail" data-ad="listings cleanup" aria-label="request listings cleanup">request</a></li><li><b>review requests</b><span>a text that asks happy customers for reviews</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="review requests" aria-label="request review requests">request</a></li><li><b>call + booking tracking</b><span>see which searches turn into calls</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="call + booking tracking" aria-label="request call + booking tracking">request</a></li><li><b>monthly monitoring</b><span>checked every month, plus 2 small fixes</span><em>$250<small>/mo</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="monthly monitoring" aria-label="request monthly monitoring">request</a></li><li><b>anything else</b><span>quoted in writing first</span><em>$75<small>/hr</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="anything else" aria-label="request anything else">request</a></li></ul>
+      <ul class="au-menu"><li><b>speed check + fix plan</b><span>what slows your site down, in fix order</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed check + fix plan" aria-label="request speed check + fix plan">request</a></li><li><b>speed fixes</b><span>done for you, tested before and after</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed fixes" aria-label="request speed fixes">request</a></li><li><b>ai search report</b><span>what chatgpt, gemini and google’s ai say about you</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="ai search report" aria-label="request ai search report">request</a></li><li><b>competitor deep-dive</b><span>you next to your top 3 rivals</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="competitor deep-dive" aria-label="request competitor deep-dive">request</a></li><li><b>listings cleanup</b><span>every wrong listing fixed, 30+ directories</span><em>$250</em><a class="au-rq" href="#audit" data-au="mail" data-ad="listings cleanup" aria-label="request listings cleanup">request</a></li><li><b>review requests</b><span>a text that asks happy customers for reviews</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="review requests" aria-label="request review requests">request</a></li><li><b>call + booking tracking</b><span>see which searches turn into calls</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="call + booking tracking" aria-label="request call + booking tracking">request</a></li><li><b>monthly monitoring</b><span>checked every month, plus 2 small fixes</span><em>$250<small>/mo</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="monthly monitoring" aria-label="request monthly monitoring">request</a></li><li><b>anything else</b><span>quoted in writing first</span><em>$75<small>/hr</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="anything else" aria-label="request anything else">request</a></li></ul><p class="au-help" role="status"></p>
       <p class="au-fine">small-business prices. bigger sites cost more, and your audit shows yours.</p>
     </details></div>
     <div class="kick" data-build style="margin:72px 0 18px">sites i’ve built. all live</div>
@@ -1964,24 +1965,40 @@ $('qsend').addEventListener('click',function(){var n=$('qways').querySelector('[
 var HINT={build:'an ai tool for our clinics, ideally this quarter.',audit:'my site is yourbusiness.com. we lose people at booking.',role:'a forward deployed role, remote or tampa.',fractional:'a few hours a week on our ai rollout.',other:'a partnership with our team.'};
 function kOf(w){var b=w&&w.querySelector('[aria-pressed="true"]'),n=b?b.getAttribute('data-w'):'build';return n;}
 function compose(w,t){var n=kOf(w),k=(NEEDS[n]||NEEDS.build).k;t=(t||'').trim();return 'hi simi, i’m looking for '+k+'.'+(t?' '+t:' want to talk?');}
-function mailTo(w,t){location.href='mailto:'+M[1]+'.'+M[0]+'@'+M[2]+'?subject='+encodeURIComponent('simibharaj.me: '+(NEEDS[kOf(w)]||NEEDS.build).k)+'&body='+encodeURIComponent(compose(w,t));}
-function textTo(w,t){location.href='sms:+1'+T.join('')+'?&body='+encodeURIComponent(compose(w,t));}
-/* audit: the request buttons open an email or a text to me with the request started, right from this page.
-   on a computer with no mail or messages app nothing opens, so the address and number show under the button */
+/* email never opens the mail app on a computer: there it starts the email in gmail, in a new tab, and a line under the
+   button lets people copy the request for any other email. phones keep their own email app, which is set up there */
+function goTo(u){location.href=u;}
+function emAddr(){return M[1]+'.'+M[0]+'@'+M[2];}
+function onPhone(){return matchMedia('(hover: none) and (pointer: coarse)').matches;}
+function gmailHref(su,body){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(emAddr())+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);}
+function copyText(t,ok,no){var fb=function(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy');}catch(_){}a.remove();if(r)ok();else no();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();}
+function mailHelp(h,body){if(!h)return;var b=document.createElement('button');b.type='button';b.className='au-cq';b.textContent='copy the request';
+  b.addEventListener('click',function(){copyText(body,function(){h.textContent='copied. now paste it into an email to '+emAddr()+'.';},
+    function(){h.textContent='copy this and email it to '+emAddr()+': '+body;});});
+  h.textContent='gmail opened in a new tab. not on gmail? ';h.append(b,' and email it to '+emAddr()+'.');}
+function sendMail(su,body,h){if(onPhone()){goTo('mailto:'+emAddr()+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body));return;}
+  window.open(gmailHref(su,body),'_blank','noopener');mailHelp(h,body);}
+function mailTo(w,t,h){sendMail('simibharaj.me: '+(NEEDS[kOf(w)]||NEEDS.build).k,compose(w,t),h);}
+function textTo(w,t){goTo('sms:+1'+T.join('')+'?&body='+encodeURIComponent(compose(w,t)));}
+/* audit: the request buttons start an email to me (gmail in a new tab on a computer, the email app on a phone) or a text,
+   with the request already written. if a text doesn't open on a computer, the address and number show under the button */
 function auSite(){var i=document.getElementById('auSite');return i?i.value.trim():'';}
-function auHref(k,ad){var em=M[1]+'.'+M[0]+'@'+M[2];
-  if(ad){var other=ad==='anything else';
-    return 'mailto:'+em+'?subject='+encodeURIComponent('request: '+(other?'something else':ad))+'&body='+encodeURIComponent(
-      (other?'hi simi, i’d like help with something that isn’t on your list:\n\n':'hi simi, i’d like the '+ad+'.\n\n')+'my website: '+auSite()+'\n');}
-  return k==='text'?'sms:+1'+T.join('')+'?&body='+encodeURIComponent('hi simi, i’d like a free audit. my website is '+auSite()):
-    'mailto:'+em+'?subject='+encodeURIComponent('free audit request')+'&body='+encodeURIComponent('hi simi, i’d like a free audit.\n\nmy website: '+auSite()+'\nwhat customers should be able to do there (book, buy, call, get a quote): \n');}
-function auHelp(h){var em=M[1]+'.'+M[0]+'@'+M[2];h.innerHTML='nothing opened? email <a href="'+auHref('mail')+'">'+em+'</a> or text <a href="'+auHref('text')+'">'+T.join('-')+'</a>.';}
+function auMsg(ad){if(ad){var other=ad==='anything else';
+    return {su:'request: '+(other?'something else':ad),body:(other?'hi simi, i’d like help with something that isn’t on your list:\n\n':'hi simi, i’d like the '+ad+'.\n\n')+'my website: '+auSite()+'\n'};}
+  return {su:'free audit request',body:'hi simi, i’d like a free audit.\n\nmy website: '+auSite()+'\nwhat customers should be able to do there (book, buy, call, get a quote): \n'};}
+function auHref(k,ad){if(k==='text')return 'sms:+1'+T.join('')+'?&body='+encodeURIComponent('hi simi, i’d like a free audit. my website is '+auSite());
+  var m=auMsg(ad);return onPhone()?'mailto:'+emAddr()+'?subject='+encodeURIComponent(m.su)+'&body='+encodeURIComponent(m.body):gmailHref(m.su,m.body);}
+function auHelp(h){var u=auHref('mail'),nt=/^mailto:/.test(u)?'':' target="_blank" rel="noopener"';
+  h.innerHTML='nothing opened? email <a href="'+u+'"'+nt+'>'+emAddr()+'</a> or text <a href="'+auHref('text')+'">'+T.join('-')+'</a>.';}
 /* the free audit prompt: the website they type goes into it, and "copy the prompt" copies it */
 function auFill(){var v=auSite()||'[your website]';document.querySelectorAll('.au-pt').forEach(function(p){p.textContent=p.getAttribute('data-tpl').split('{site}').join(v);});}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='auSite')auFill();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-au]');if(!a)return;e.preventDefault();
-  location.href=auHref(a.getAttribute('data-au'),a.getAttribute('data-ad'));
-  var h=a.parentNode.querySelector('.au-help');if(h)setTimeout(function(){if(!document.hidden)auHelp(h);},1600);});
+  var k=a.getAttribute('data-au'),h=(a.closest('.au-p3,.au-adds')||a.parentNode).querySelector('.au-help');
+  if(k==='mail'){var m=auMsg(a.getAttribute('data-ad'));sendMail(m.su,m.body,h);return;}
+  goTo(auHref(k));if(h)setTimeout(function(){if(!document.hidden)auHelp(h);},1600);});
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.au-cp');if(!c)return;
   var box=c.closest('.au-diy'),pre=box.querySelector('.au-pt'),st=box.querySelector('.au-cs'),
       ok=function(){st.textContent='now paste it into chatgpt.';c.textContent='copied';clearTimeout(c._t);c._t=setTimeout(function(){c.textContent='copy the prompt';},2600);},
@@ -1991,7 +2008,7 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
 window.__au={href:auHref,help:auHelp,fill:auFill};
 [['ways','bmsg','send','textBtn'],['qways','qmsg','qmail','qtext']].forEach(function(x){var w=$(x[0]),box=$(x[1]);if(!w||!box)return;
   w.addEventListener('click',function(e){var b=e.target.closest('.way');if(b)box.placeholder=HINT[b.getAttribute('data-w')]||'';});
-  $(x[2]).addEventListener('click',function(e){e.preventDefault();mailTo(w,box.value);});
+  $(x[2]).addEventListener('click',function(e){e.preventDefault();mailTo(w,box.value,$(x[0]==='ways'?'out':'qhelp'));});
   $(x[3]).addEventListener('click',function(e){e.preventDefault();textTo(w,box.value);});});
 $('qsend').addEventListener('click',function(){var n=kOf($('qways'));needSet($('ways'),document.querySelector('[data-fill="b"]'),n);$('bmsg').value=$('qmsg').value;});
 (function(){var d=$('nlDlg');if(!d||typeof d.showModal!=='function')return;
