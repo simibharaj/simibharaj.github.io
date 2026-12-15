@@ -230,10 +230,15 @@ h2.disp{font-size:clamp(52px,9.5vw,150px)}
 .wall .big b{font-size:clamp(84px,12vw,200px)}
 .wall .wide{grid-column:span 4;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wall .pk b{color:var(--pink)}
-.wall.aiu{grid-template-columns:repeat(5,minmax(0,1fr))}
-.wall.aiu b{font-size:clamp(34px,3.4vw,56px)}
+/* prompts by platform: a plain two-column list, biggest first */
+.aiu{columns:2;column-gap:clamp(28px,4vw,64px);border-top:1.5px solid var(--ink)}
+.aiu>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.aiu b{order:2;font:400 clamp(22px,2vw,28px)/1 var(--f-disp);letter-spacing:.01em}
+.aiu span{color:var(--soft);font-size:15px}
+.aiu span i{font-style:normal;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.aiu{columns:1}}
 .wall .wide span{font-size:clamp(17px,1.6vw,22px);color:var(--ink);padding-bottom:12px;max-width:none}
-@media (max-width:860px){.wall,.wall.aiu{grid-template-columns:1fr 1fr}.wall .big,.wall .wide{grid-column:span 2}}
+@media (max-width:860px){.wall{grid-template-columns:1fr 1fr}.wall .big,.wall .wide{grid-column:span 2}}
 
 /* ---------- builds ---------- */
 .sys-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:34px}
@@ -392,20 +397,13 @@ a.mtile:hover{background:#fff7fb}a.mtile:hover .mt-img img{transform:scale(1.04)
 .card small{font-size:12px;font-weight:600;color:var(--pink)}
 @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
 
-.stack .row{font:400 clamp(44px,9vw,150px)/.9 var(--f-disp);text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding:8px 0 4px;display:flex;justify-content:space-between;align-items:end;gap:20px;transition:color .25s}
-.stack .row small{font:500 14px/1.3 var(--f-body);text-transform:none;color:var(--soft);max-width:26ch;text-align:right;padding-bottom:10px}
-.stack .row:hover{color:var(--pink)}
-/* my current stack: one block per job, edge to edge on the dots */
-.stk{display:grid;grid-template-columns:repeat(3,calc(var(--gs,55px)*8));margin-top:18px}
-.stk .sg{height:calc(var(--gs,55px)*3);box-sizing:border-box;box-shadow:inset 0 0 0 .75px var(--ink);background:#fff;padding:18px 20px;display:grid;align-content:start;gap:10px;overflow:hidden}
-.stk .sg small{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.stk .sg div{display:flex;flex-wrap:wrap;gap:6px 8px}
-.stk .sg span{font:400 clamp(22px,2vw,30px)/1 var(--f-disp);text-transform:uppercase}
-.stk .sg span+span::before{content:'· ';color:var(--pink)}
-@media (max-width:999px){.stk{grid-template-columns:repeat(2,calc(var(--gs,48px)*8))}.stk .sg{height:calc(var(--gs,48px)*3)}}
-@media (max-width:639px){.stk{grid-template-columns:calc(var(--gs,45px)*8)}.stk .sg{height:calc(var(--gs,45px)*2);padding:12px 14px;gap:6px}.stk .sg span{font-size:20px}}
-
-@media (max-width:640px){.stack .row small{display:none}}
+/* what i bring: one skill per line, its name on the left and what it means on the right */
+.skills{list-style:none;margin:0;padding:0}
+.skills .row:first-child{border-top:1.5px solid var(--ink)}
+.skills .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px clamp(16px,3vw,48px);align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.skills .row b{font:400 clamp(22px,2vw,30px)/1 var(--f-disp);text-transform:uppercase}
+.skills .row span{color:var(--soft);font-size:clamp(15px,1.2vw,17px);line-height:1.4}
+@media (max-width:640px){.skills .row{grid-template-columns:1fr}}
 
 /* ---------- write ---------- */
 .write{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:end}
@@ -511,7 +509,7 @@ a.mtile:hover{background:#fff7fb}a.mtile:hover .mt-img img{transform:scale(1.04)
 @media (max-width:860px){.loop{grid-template-columns:1fr}}
 .verify{display:inline-block;margin-top:18px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:2px}
 .verify:hover{color:var(--pink)}
-.feat{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:30px;padding:clamp(20px,2.6vw,30px);border:1.5px solid var(--ink);border-left:8px solid var(--pink);border-radius:12px;box-shadow:8px 8px 0 var(--pink);background:#fff}
+.feat{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:30px;padding:clamp(20px,2.6vw,30px);border:1.5px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--pink);background:#fff}
 .feat .fk{display:block;font:600 12.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
 .feat b{display:block;font:400 clamp(30px,4.2vw,60px)/.95 var(--f-disp);text-transform:uppercase}
 .feat .credly{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
@@ -542,7 +540,22 @@ a.mtile:hover{background:#fff7fb}a.mtile:hover .mt-img img{transform:scale(1.04)
 .cflip.on .cf-x{opacity:1}
 @media (prefers-reduced-motion:reduce){.cf-card,.cflip{transition:none}}
 
-.cgroups{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.jump a{font:600 14px/1 var(--f-body);color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:8px;padding:9px 12px}
+.jump a:hover,.jump a:focus-visible{background:var(--ink);color:#fff}
+.jump a.verify{margin:0 0 0 auto;border:0;border-bottom:2px solid var(--pink);border-radius:0;padding:0 0 2px}
+.jump a.verify:hover,.jump a.verify:focus-visible{background:none;color:var(--pink)}
+@media (max-width:640px){.jump a.verify{margin:8px 0 0}}
+/* certificates: one group per row, the group's name on the left */
+.cr-list{margin-top:44px}
+.cgrp:first-child{border-top:1.5px solid var(--ink)}
+.cgrp{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:10px clamp(16px,3vw,48px);padding:18px 0;border-bottom:1px solid var(--line)}
+.cgrp h3{margin:0;padding-top:4px;font:600 12.5px/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.cgrp .clist{margin:0;border-top:0}
+.cgrp .clist li{align-items:baseline;padding:0;border-bottom:0}
+.cgrp .clist li+li{margin-top:16px}
+.cgrp .clist small{color:var(--soft);font-size:14px;white-space:nowrap}
+@media (max-width:640px){.cgrp{grid-template-columns:1fr}.cgrp h3{padding-top:0}}
 .clist{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .clist li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .clist b{display:block;font-weight:600;font-size:clamp(16px,1.3vw,18px);line-height:1.25}
@@ -552,7 +565,6 @@ a.mtile:hover{background:#fff7fb}a.mtile:hover .mt-img img{transform:scale(1.04)
 em.st{font:700 11px/1 var(--f-body);letter-spacing:.07em;text-transform:uppercase;padding:6px 8px;border-radius:5px;border:1.5px solid var(--pink);color:var(--pink);font-style:normal;white-space:nowrap}
 em.st.ok{background:var(--pink);color:#fff}
 em.st.done{border-color:var(--ink);color:var(--ink)}
-@media (max-width:860px){.cgroups{grid-template-columns:1fr}}
 @media (max-width:640px){.feat .cs{flex-direction:row;align-items:center;gap:12px}}
 @media (max-width:860px){.creds{grid-template-columns:1fr}}
 
@@ -783,7 +795,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <span class="pages">
     <a class="pg" href="#audit" data-nav="audit">audit</a>
     <a class="pg" href="#credentials" data-nav="credentials">credentials</a>
-    <a class="pg" href="robotics-lab/">lab</a>
+    <a class="pg" href="robotics-lab/#/pick/explore">lab</a>
     <a class="pg" href="#write" data-nav="write">newsletter</a>
     <a class="pg" href="#build" data-nav="build">projects</a>
     </span>
@@ -906,42 +918,47 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
   <section data-sec="credentials" style="padding-top:140px">
     <div class="kick" data-build>/credentials</div>
     <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
-    <a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener" data-build>verify every certificate on linkedin ↗</a>
+    <nav class="jump" aria-label="on this page" data-build><a href="#credentials" data-jump="cr-numbers">the numbers</a><a href="#credentials" data-jump="cr-skills">what i bring</a><a href="#credentials" data-jump="cr-about">about me</a><a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener">verify every certificate on linkedin ↗</a></nav>
     <div class="feat" data-build>
       <div class="fm"><a class="badge" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener" aria-label="open my claude certified developer badge on credly"><img src="work/ccdv-f-badge.webp" alt="claude certified developer foundations badge" width="128" height="128" loading="lazy" decoding="async"></a><div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a><br><button type="button" class="cert-go" data-cert="ccdv-f">see the certificate ↻</button></div></div>
       <div class="cs"><em class="st ok">passed · scored 926</em><small>dec 2026</small></div>
     </div>
-    <div class="cgroups">
-      <div class="cg">
-        <div class="kick" data-build>ai certifications</div>
-        <ul class="clist" data-build>
-          <li><div><b>azure ai apps and agents developer associate</b><span>microsoft · exam ai-103</span></div><div class="cs"><em class="st done">passed</em><small>dec 2026</small></div></li>
-          <li><div><b>building with the claude api</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
-          <li><div><b>introduction to model context protocol</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
-          <li><div><b>introduction to agent skills</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
-          <li><div><b>claude code in action</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
-          <li><div><b>ai fluency for small businesses</b><span>anthropic academy</span></div><div class="cs"><em class="st done">completed</em><small>oct 2026</small></div></li>
-          <li><div><b>openai certifications</b><span>openai</span></div><div class="cs"><em class="st done">completed</em></div></li>
+    <div class="cr-list">
+      <div class="cred cgrp" data-build>
+        <h3>exams passed</h3>
+        <ul class="clist">
+          <li><div><b>azure ai apps and agents developer associate</b><span>microsoft · exam ai-103</span></div><small>dec 2026</small></li>
         </ul>
       </div>
-      <div class="cg">
-        <div class="kick" data-build>in progress</div>
-        <ul class="clist" data-build>
-          <li><div><b>project management professional (pmp)</b><span>pmi</span></div><div class="cs"><em class="st ">in progress</em></div></li>
+      <div class="cred cgrp" data-build>
+        <h3>courses</h3>
+        <ul class="clist">
+          <li><div><b>anthropic academy · 5 courses</b><span>building with the claude api, introduction to model context protocol, introduction to agent skills, claude code in action, ai fluency for small businesses</span></div><small>oct 2026</small></li>
+          <li><div><b>openai certifications</b><span>openai</span></div></li>
         </ul>
-        <div class="kick" data-build style="margin-top:34px">education</div>
-        <ul class="clist" data-build>
-          <li><div><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div><div class="cs"><em class="st done">degree</em><small>2019</small></div></li>
-          <li><div><b>computer science coursework</b><span>python and java</span></div><div class="cs"><em class="st done">completed</em></div></li>
+      </div>
+      <div class="cred cgrp" data-build>
+        <h3>in progress</h3>
+        <ul class="clist">
+          <li><div><b>project management professional (pmp)</b><span>pmi</span></div></li>
         </ul>
-        <div class="kick" data-build style="margin-top:34px">clinical</div>
-        <ul class="clist" data-build>
-          <li><div><b>acls · bls</b><span>advanced and basic life support</span></div><div class="cs"><em class="st done">certified</em></div></li>
+      </div>
+      <div class="cred cgrp" data-build>
+        <h3>education</h3>
+        <ul class="clist">
+          <li><div><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div><small>2019</small></li>
+          <li><div><b>computer science coursework</b><span>python and java</span></div></li>
+        </ul>
+      </div>
+      <div class="cred cgrp" data-build>
+        <h3>clinical</h3>
+        <ul class="clist">
+          <li><div><b>acls · bls</b><span>advanced and basic life support</span></div></li>
         </ul>
       </div>
     </div>
   </section>
-  <section data-sec="proof">
+  <section data-sec="proof" id="cr-numbers">
     <div class="kick" data-build style="margin-bottom:22px">the numbers</div>
     <div class="wall">
       <div class="big" data-build><b data-live="hours" data-count="1600" data-suffix="+">1,600+</b><span>hours building with ai</span></div>
@@ -956,35 +973,31 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <div data-build><b data-live="years" data-count="7" data-suffix="+">7+</b><span>years in healthcare sales</span></div>
     </div>
     <div class="kick" data-build data-aiuupd style="margin:44px 0 22px">prompts by platform · updated dec 2026</div>
-    <div class="wall aiu" id="aiu">
-      <div data-build><b>23,304</b><span>chatgpt · since apr 2023</span></div>
-      <div data-build><b>5,202</b><span>claude · since feb 2026</span></div>
-      <div data-build><b>3,323</b><span>gemini · since jun 2025</span></div>
-      <div data-build><b>2,820</b><span>polar · since oct 2026</span></div>
-      <div data-build><b>714</b><span>codex · since oct 2026</span></div>
-      <div data-build><b>598</b><span>perplexity · since oct 2025</span></div>
-      <div data-build><b>456</b><span>google ai mode · since jun 2025</span></div>
-      <div data-build><b>334</b><span>grok · since nov 2026</span></div>
-      <div data-build><b>267</b><span>claude code · since sep 2026</span></div>
-      <div data-build><b>103</b><span>deepseek · since mar 2025</span></div>
+    <div class="aiu" id="aiu" data-build>
+      <div><b>23,304</b><span><i>chatgpt</i> · since apr 2023</span></div>
+      <div><b>5,202</b><span><i>claude</i> · since feb 2026</span></div>
+      <div><b>3,323</b><span><i>gemini</i> · since jun 2025</span></div>
+      <div><b>2,820</b><span><i>polar</i> · since oct 2026</span></div>
+      <div><b>714</b><span><i>codex</i> · since oct 2026</span></div>
+      <div><b>598</b><span><i>perplexity</i> · since oct 2025</span></div>
+      <div><b>456</b><span><i>google ai mode</i> · since jun 2025</span></div>
+      <div><b>334</b><span><i>grok</i> · since nov 2026</span></div>
+      <div><b>267</b><span><i>claude code</i> · since sep 2026</span></div>
+      <div><b>103</b><span><i>deepseek</i> · since mar 2025</span></div>
     </div>
     <p class="small" data-build style="margin:12px 0 0;color:var(--soft)">how it's counted: only prompts i typed myself, taken from each tool's own export or account. ai replies and automations don't count, and hours are an estimate.</p>
   </section>
-  <section data-sec="what i bring">
+  <section data-sec="what i bring" id="cr-skills">
     <div class="kick" data-build style="margin-bottom:22px">what i bring</div>
-    <div class="stack">
-      <div class="row" data-build>agent design<small>multi-agent systems that run daily and know where they break</small></div>
-      <div class="row" data-build>voice agents<small>real calls, real practices, real follow-ups</small></div>
-      <div class="row" data-build>dashboards<small>dense information made easy to see and use</small></div>
-      <div class="row" data-build>web design<small>sites tuned for design, seo and ai search</small></div>
-      <div class="row" data-build>python<small>plus java, html and css</small></div>
-    </div>
+    <ul class="skills">
+      <li class="row" data-build><b>agent design</b><span>multi-agent systems that run daily and know where they break</span></li>
+      <li class="row" data-build><b>voice agents</b><span>real calls, real practices, real follow-ups</span></li>
+      <li class="row" data-build><b>dashboards</b><span>dense information made easy to see and use</span></li>
+      <li class="row" data-build><b>web design</b><span>sites tuned for design, seo and ai search</span></li>
+      <li class="row" data-build><b>python</b><span>plus java, html and css</span></li>
+    </ul>
   </section>
-  <section data-sec="my stack">
-    <div class="kick" data-build data-stackupd>my current stack · updated dec 2026</div>
-    <div class="stk" id="stk"></div>
-  </section>
-  <section data-sec="about me">
+  <section data-sec="about me" id="cr-about">
     <div class="kick" data-build style="margin-bottom:26px">about me</div>
     <div class="loop">
       <div class="me">
@@ -1105,7 +1118,7 @@ var SITE='https://simibharaj.me/';
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
  {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
- {t:'robotics lab',meta:'2026 · solo build',d:'a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.',st:[],tags:['react','typescript','three.js','arduino'],url:'robotics-lab/',screens:['work/robotics-lab.webp','work/robotics-lab-2.webp'],win:'simibharaj.me/robotics-lab'},
+ {t:'robotics lab',meta:'2026 · solo build',d:'a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.',st:[],tags:['react','typescript','three.js','arduino'],url:'robotics-lab/#/pick/explore',screens:['work/robotics-lab.webp','work/robotics-lab-2.webp'],win:'simibharaj.me/robotics-lab'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
 ];
@@ -1244,17 +1257,14 @@ var CERTS={
   addEventListener('hashchange',close);
 })();
 (function(){var g=document.getElementById('wgrid');if(!g)return;var n=g.querySelectorAll('.wt').length;document.querySelectorAll('[data-mqn]').forEach(function(e){e.textContent=e.textContent.replace(/\d+ site/,n+' site');});g.setAttribute('aria-label',n+' site previews');})();
-/* my current stack. the live list is data/site.json "stack"; this is the fallback until it loads */
-var STACK={updated:'2026-12',groups:[{g:'build',items:['claude code','codex','python','github']},{g:'agents and automation',items:['polar','claude']},{g:'voice',items:['elevenlabs']},
- {g:'design and media',items:['canva','google flow']},{g:'research',items:['perplexity','gemini','grok']},{g:'measure and publish',items:['posthog','buffer','substack']}]};
-function stackSet(st){var el=$('stk');if(!el||!st||!st.groups)return;var built=el.querySelectorAll('.sg.built').length;
-  el.innerHTML=st.groups.map(function(x){return '<div class="sg" data-build><small>'+esc(x.g)+'</small><div>'+x.items.map(function(i){return '<span>'+esc(i)+'</span>';}).join('')+'</div></div>';}).join('');
-  if(built)el.querySelectorAll('.sg').forEach(function(b){b.classList.add('built');});
-  var M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],u=/^(\d{4})-(\d{2})/.exec(st.updated||'');
-  if(u)document.querySelectorAll('[data-stackupd]').forEach(function(k){k.textContent='my current stack · updated '+M[+u[2]-1]+' '+u[1];});}
-stackSet(STACK);
 /* prompts by platform. the live list is data/site.json "ai_usage" (from the AI Usage Metrics page); the markup above is the fallback */
-function aiuSet(a){var el=$('aiu');if(!el||!a||!Array.isArray(a.platforms))return;var M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],ym=function(d){var m=/^(\d{4})-(\d{2})/.exec(d||'');return m&&+m[2]>=1&&+m[2]<=12?M[+m[2]-1]+' '+m[1]:'';};var P=a.platforms.filter(function(p){return p&&typeof p.name==='string'&&p.name&&typeof p.prompts==='number'&&isFinite(p.prompts)&&p.prompts>0;});if(!P.length)return;var built=el.querySelectorAll('.built').length;el.innerHTML=P.map(function(p){var s=ym(p.since);return '<div data-build><b>'+Math.floor(p.prompts).toLocaleString()+'</b><span>'+esc(p.name.toLowerCase())+(s?' · since '+s:'')+'</span></div>';}).join('');if(built)el.querySelectorAll('[data-build]').forEach(function(b){b.classList.add('built');});var u=ym(a.updated);if(u)document.querySelectorAll('[data-aiuupd]').forEach(function(k){k.textContent='prompts by platform · updated '+u;});}
+function aiuSet(a){var el=$('aiu');if(!el||!a||!Array.isArray(a.platforms))return;var M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],ym=function(d){var m=/^(\d{4})-(\d{2})/.exec(d||'');return m&&+m[2]>=1&&+m[2]<=12?M[+m[2]-1]+' '+m[1]:'';};var P=a.platforms.filter(function(p){return p&&typeof p.name==='string'&&p.name&&typeof p.prompts==='number'&&isFinite(p.prompts)&&p.prompts>0;});if(!P.length)return;el.innerHTML=P.map(function(p){var s=ym(p.since);return '<div><b>'+Math.floor(p.prompts).toLocaleString()+'</b><span><i>'+esc(p.name.toLowerCase())+'</i>'+(s?' · since '+s:'')+'</span></div>';}).join('');var u=ym(a.updated);if(u)document.querySelectorAll('[data-aiuupd]').forEach(function(k){k.textContent='prompts by platform · updated '+u;});}
+/* credentials: the "on this page" buttons scroll to their section's label, just under the menu.
+   a jump is someone asking to read that part now, so whatever lands on screen is shown at once instead of waiting for the agents */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-jump]');if(!a)return;var t=$(a.getAttribute('data-jump'));if(!t)return;e.preventDefault();
+  var k=t.querySelector('.kick')||t,n=document.querySelector('nav.top'),off=(n?n.getBoundingClientRect().bottom:0)+24,y=Math.max(0,k.getBoundingClientRect().top+scrollY-off);
+  [].forEach.call(document.querySelectorAll('[data-page="credentials"] [data-build]:not(.built)'),function(b){if(b.getBoundingClientRect().top+scrollY<y+innerHeight)build(b);});
+  scrollTo({top:y,behavior:still?'auto':'smooth'});});
 $('tools').innerHTML=TOOLS.map(function(t){return '<a class="card" data-build href="'+abs(t[0])+'"'+ext(abs(t[0]))+'><small>try it</small><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></a>';}).join('');
 $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build href="'+(r[3]||'https://github.com/simibharaj/'+r[0])+'" target="_blank" rel="noopener"><small>'+r[2]+'</small><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></a>';}).join('');
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
@@ -1405,7 +1415,7 @@ function tagFor(el){var c=el.querySelector('[data-count]'),h=el.querySelector('h
   if(el.matches('.card'))return '<Repo />';
   if(el.matches('.cred'))return '<Credential />';
   if(el.matches('.row'))return '<Skill />';
-  if(el.matches('.btns,.ways,.reach'))return '<Actions />';
+  if(el.matches('.btns,.ways,.reach,.jump'))return '<Actions />';
   if(el.matches('.term,.eps'))return '<Endpoints />';
   if(el.matches('.dock'))return '<AuditRequest draggable />';
   if(el.matches('.brief,.fill'))return '<Brief />';
@@ -1727,7 +1737,7 @@ function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;v
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
 /* glass numerals already made for upcoming editions */
 var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1};
-Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];if(S&&S.stack)stackSet(S.stack);if(S&&S.ai_usage)aiuSet(S.ai_usage);
+Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];if(S&&S.ai_usage)aiuSet(S.ai_usage);
   var known={};ESSAYS.forEach(function(e){known[e[2]]=1;});var haveEd={};EDITIONS.forEach(function(e){haveEd[e.n]=1;});
   var live={};((L&&L.editions_live)||[]).forEach(function(n){live[n]=1;});
   var ek=function(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'');},edT={};
