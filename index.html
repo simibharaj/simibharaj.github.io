@@ -765,6 +765,14 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
   .au-diy,.au-adds,.au-end{box-shadow:6px 6px 0 var(--pink)}
   .au-eb{gap:18px}.au-warn{width:64px;height:56px}.au-warn::after{font-size:30px;bottom:5px}.au-eb .au-p3{width:100%}}
 @media (prefers-reduced-motion:reduce){.au-cp{transition:none}.au-cp:hover,.au-cp:active{transform:none}}
+/* reviews.exe: the rating as little stickers. 3 of 5 filled pink, ink outlines, a small tilt */
+.au-stars{display:flex;gap:2px;margin-top:8px;transform:rotate(-3deg);transform-origin:left center}
+.au-stars svg{width:27px;height:27px;fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;overflow:visible}
+.au-stars svg.on{fill:var(--pink)}
+@media (prefers-reduced-motion:no-preference){.au-pops.built .au-stars svg.on{animation:auStar .35s cubic-bezier(.2,.9,.3,1.4) both}
+  .au-pops.built .au-stars svg.on:nth-child(1){animation-delay:.7s}.au-pops.built .au-stars svg.on:nth-child(2){animation-delay:.82s}.au-pops.built .au-stars svg.on:nth-child(3){animation-delay:.94s}}
+@keyframes auStar{from{transform:scale(0)}to{transform:scale(1)}}
+@media (max-width:639px){.au-stars svg{width:23px;height:23px}}
 /* audit round 5 (dec 15): shorter. the lede sits in the button's block; the prompt is one row; add-ons fold into one bar */
 .au-cta{margin-top:20px}.au-cta>.lede{margin:0 0 28px}
 .au-diy{margin-top:48px;background:var(--tint)}
@@ -995,7 +1003,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <div><div class="kick" data-build>/audit · free for businesses</div>
       <h2 class="disp au-h" data-build data-type style="margin-top:18px">can customers<br><em>find you?</em></h2>
       <div class="au-cta" data-build><p class="lede">i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.</p><div class="au-p3"><a class="btn solid nlbig au-go" href="#audit" data-au="mail">get my free audit</a><a class="au-alt" href="#audit" data-au="text">or text me</a><p class="au-note">one site. in your inbox in 3 business days.</p><p class="au-help" role="status"></p></div></div></div>
-      <div class="au-pops" data-build><div class="au-pop au-w p1"><div class="au-wbar"><span>listings.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>5</b><span>phone numbers customers could find for one business</span></div></div><div class="au-pop au-w p2"><div class="au-wbar"><span>reviews.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>3</b><span>stars on bing, for a business rated 4.9 on google</span></div></div><div class="au-pop au-w p3"><div class="au-wbar"><span>name.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>4</b><span>versions of one business’s name on google, bing, yelp and apple maps</span></div></div><p class="au-pcap">real finds from my december audits. names kept private.</p></div>
+      <div class="au-pops" data-build><div class="au-pop au-w p1"><div class="au-wbar"><span>listings.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>5</b><span>phone numbers customers could find for one business</span></div></div><div class="au-pop au-w p2"><div class="au-wbar"><span>reviews.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>3</b><span>stars on bing, for a business rated 4.9 on google<i class="au-stars" aria-hidden="true"><svg class="on" viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.9 6.5.85-4.75 4.5 1.2 6.45L12 17.2l-5.8 3.1 1.2-6.45-4.75-4.5 6.5-.85z"/></svg></i></span></div></div><div class="au-pop au-w p3"><div class="au-wbar"><span>name.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>4</b><span>versions of one business’s name on google, bing, yelp and apple maps</span></div></div><p class="au-pcap">real finds from my december audits. names kept private.</p></div>
     </div>
     <div class="au-diy au-w" data-build>
       <div class="au-wbar"><span>free_audit_prompt.txt</span><b>free</b></div>
