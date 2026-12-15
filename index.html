@@ -1338,7 +1338,7 @@ function screen(s,alt){
   return '';}
 /* the newsletter card always shows the newest edition first, straight from the editions list */
 /* the newsletter card shows the same discs as the edition archive (glass cover only for an edition that has no disc yet) */
-function edShots(){return EDITIONS.slice().sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;}).map(function(e){return /^0[1-8]$/.test(e.n)?'work/minidiscs/'+e.n+'.webp':e.img;}).filter(function(x){return x&&/\.(webp|jpe?g|png)$/.test(x);});}
+function edShots(){return EDITIONS.slice().sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;}).map(function(e){return /^0[1-9]$/.test(e.n)?'work/minidiscs/'+e.n+'.webp':e.img;}).filter(function(x){return x&&/\.(webp|jpe?g|png)$/.test(x);});}
 FEATURED.forEach(function(f){if(f.screens==='editions'){f.ed=true;f.screens=edShots();}});
 $('featured').innerHTML=FEATURED.map(function(f,i){var n=('0'+(i+1)).slice(-2);
   return '<article class="wk" style="--i:'+i+'"'+(f.ed?' data-ed':'')+' data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b'+(s[2]?' data-livetext="'+s[2]+'"'+(/\+$/.test(s[0])?' data-suffix="+"':''):'')+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
@@ -1403,7 +1403,7 @@ $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build hr
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
 /* The same two archive mounts share the edition feed and the portfolio's build engine. */
 function discImage(edition) {
-  if (/^0[1-8]$/.test(edition.n)) return 'work/minidiscs/' + edition.n + '.webp';
+  if (/^0[1-9]$/.test(edition.n)) return 'work/minidiscs/' + edition.n + '.webp';
   return edition.img || '';
 }
 function discAction(edition) {
@@ -1411,7 +1411,7 @@ function discAction(edition) {
 }
 function discPicture(edition, small) {
   var source = discImage(edition);
-  if (small && /^work\/minidiscs\/0[1-8]\.webp$/.test(source)) source = source.replace('minidiscs/', 'minidiscs/sm/');
+  if (small && /^work\/minidiscs\/0[1-9]\.webp$/.test(source)) source = source.replace('minidiscs/', 'minidiscs/sm/');
   return source ? '<img src="' + esc(source) + '" alt="" width="400" height="400" loading="lazy" decoding="async">' : '<b>' + esc(edition.n) + '</b>';
 }
 function showDisc(stage, edition) {
