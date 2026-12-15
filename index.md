@@ -9,7 +9,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 - 60+ ai agents and workflows built and run
 - 1,600+ hours building with ai
 - 37,000+ prompts written and tested (chatgpt 23,304, claude 5,202, gemini 3,323, polar 2,820, codex 714, perplexity 598, google ai mode 456, grok 334, claude code 267, deepseek 103)
-- 220+ newsletter subscribers
+- 250 newsletter subscribers
 - 7+ years in healthcare sales
 
 ## audit: for businesses
@@ -44,6 +44,7 @@ can customers find you? i check how you show up on google, bing, yelp, apple map
 
 ## writing: ai, in my opinion
 https://aiimo.substack.com
+- edition 09: build a lil desk buddy. wire him in 3d, then keep him on your phone as a real focus timer. https://simibharaj.me/aiimo/09/
 - edition 08: it passed. did it do the job? seven ai agents say the job is done. one question each: does that count? answer fast and build a combo. https://simibharaj.github.io/aiimo/08/
 - edition 07: one in three shoppers was a bot. a department store at midnight, with a shopping bot of your own. https://simibharaj.github.io/aiimo/07/
 - edition 06: the perfect thanksgiving. generated. six ai stories for the table. the gravy is smiling at you. https://simibharaj.github.io/aiimo/06/

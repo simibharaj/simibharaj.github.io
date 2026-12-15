@@ -3,6 +3,12 @@
   "url": "https://aiimo.substack.com",
   "editions": [
     {
+      "number": "09",
+      "title": "build a lil desk buddy",
+      "what": "wire him in 3d, then keep him on your phone as a real focus timer.",
+      "url": "https://simibharaj.me/aiimo/09/"
+    },
+    {
       "number": "08",
       "title": "it passed. did it do the job?",
       "what": "seven ai agents say the job is done. one question each: does that count? answer fast and build a combo.",
