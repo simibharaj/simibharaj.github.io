@@ -765,6 +765,30 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
   .au-diy,.au-adds,.au-end{box-shadow:6px 6px 0 var(--pink)}
   .au-eb{gap:18px}.au-warn{width:64px;height:56px}.au-warn::after{font-size:30px;bottom:5px}.au-eb .au-p3{width:100%}}
 @media (prefers-reduced-motion:reduce){.au-cp{transition:none}.au-cp:hover,.au-cp:active{transform:none}}
+/* audit round 5 (dec 15): shorter. the lede sits in the button's block; the prompt is one row; add-ons fold into one bar */
+.au-cta{margin-top:20px}.au-cta>.lede{margin:0 0 28px}
+.au-diy{margin-top:48px;background:var(--tint)}
+.au-row5{background:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:end;gap:16px 24px;padding:clamp(20px,2.4vw,30px) clamp(20px,2.4vw,30px) 18px}
+.au-r5t h3{margin:0;font:400 clamp(34px,3.3vw,50px)/.9 var(--f-disp);text-transform:uppercase}.au-r5t h3 em{font-style:normal;color:var(--pink)}
+.au-r5t p{margin:10px 0 0;font-size:17px;line-height:1.4}
+.au-row5 .au-site input{width:100%}
+.au-row5{padding-bottom:36px}.au-row5 .au-cpw{position:relative;display:block}
+.au-row5 .au-cs{position:absolute;right:0;top:calc(100% + 8px);font-size:14px;white-space:nowrap}
+.au-see{border-top:1.5px solid var(--ink);background:var(--tint)}
+.au-see>summary{list-style:none;cursor:pointer;padding:12px clamp(20px,2.4vw,30px);font:600 15px/1.3 var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.au-see>summary::-webkit-details-marker{display:none}
+.au-see>summary:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.au-see .au-pt{padding-top:4px}
+.au-addw{margin-top:40px}
+.au-adds{margin-top:0;box-shadow:6px 6px 0 var(--pink)}
+.au-adds>summary{list-style:none;cursor:pointer;padding:13px 16px}.au-adds>summary::-webkit-details-marker{display:none}
+.au-adds>summary:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.au-tog{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1.5px solid var(--pink);border-radius:6px}
+.au-tog .c,.au-adds[open] .au-tog .o{display:none}.au-adds[open] .au-tog .c{display:inline}
+@media (hover:hover){.au-adds>summary:hover .au-tog{background:var(--pink);color:var(--ink)}}
+@media (max-width:900px){.au-row5{grid-template-columns:minmax(0,1fr) auto}.au-r5t{grid-column:1/-1}}
+@media (max-width:639px){.au-row5{grid-template-columns:1fr;gap:14px}.au-row5{padding-bottom:20px}.au-row5 .au-cpw{display:grid;gap:8px}.au-row5 .au-cs{position:static}
+  .au-r5t p{font-size:15px}.au-adds>summary{padding:12px 14px}.au-adds>summary>span{white-space:normal}}
 .mq{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:0;height:calc(var(--gs,55px)*10);padding:0;overflow:hidden;}
 .mq-row{overflow:visible;min-height:0;padding:9px 0;box-sizing:border-box}
 .mq-track{height:100%;display:flex;gap:14px;width:max-content;animation:mq 150s linear infinite}.mq-row:nth-child(2) .mq-track{animation-duration:175s}.mq-row:nth-child(3) .mq-track{animation-duration:200s}.mq-row:nth-child(4) .mq-track{animation-duration:225s}
@@ -954,23 +978,19 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
 <div data-page="audit" hidden>
   <section data-sec="audit" style="padding-top:140px;padding-bottom:0">
     <div class="bhead au-top">
-      <div><div class="kick" data-build>/audit · for businesses</div>
+      <div><div class="kick" data-build>/audit · free for businesses</div>
       <h2 class="disp au-h" data-build data-type style="margin-top:18px">can customers<br><em>find you?</em></h2>
-      <p class="lede" data-build style="margin-top:20px">i check how you show up on google, bing, yelp, apple maps and ai search, then send you the top 5 fixes. free.</p>
-      <div class="au-cta" data-build><div class="au-p3"><a class="btn solid nlbig au-go" href="#audit" data-au="mail">get my free audit</a><a class="au-alt" href="#audit" data-au="text">or text me</a><p class="au-note">one site. in your inbox in 3 business days.</p><p class="au-help" role="status"></p></div></div></div>
+      <div class="au-cta" data-build><p class="lede">i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.</p><div class="au-p3"><a class="btn solid nlbig au-go" href="#audit" data-au="mail">get my free audit</a><a class="au-alt" href="#audit" data-au="text">or text me</a><p class="au-note">one site. in your inbox in 3 business days.</p><p class="au-help" role="status"></p></div></div></div>
       <div class="au-pops" data-build><div class="au-pop au-w p1"><div class="au-wbar"><span>listings.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>5</b><span>phone numbers customers could find for one business</span></div></div><div class="au-pop au-w p2"><div class="au-wbar"><span>reviews.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>3</b><span>stars on bing, for a business rated 4.9 on google</span></div></div><div class="au-pop au-w p3"><div class="au-wbar"><span>name.exe</span><i class="au-x" aria-hidden="true"></i></div><div class="au-pm"><b>4</b><span>versions of one business’s name on google, bing, yelp and apple maps</span></div></div><p class="au-pcap">real finds from my december audits. names kept private.</p></div>
     </div>
     <div class="au-diy au-w" data-build>
       <div class="au-wbar"><span>free_audit_prompt.txt</span><b>free</b></div>
-      <div class="au-db">
-        <div class="au-dl">
-          <h3>or check it<br><em>yourself.</em></h3>
-          <p>a quick version of my audit, as one prompt. paste it into chatgpt and see what your customers see.</p>
-          <label class="au-site"><span>your website</span><input id="auSite" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" spellcheck="false"></label>
-          <div class="au-cpw"><button type="button" class="au-cp">copy the prompt</button><span class="au-cs" role="status"></span></div>
-        </div>
-        <div class="au-dr"><pre class="au-pt" data-tpl="Audit how customers find my business online: [business name], {site}, in [your city]. Check whether my name, phone, address and hours match on Google, Bing, Yelp and Apple Maps. Check whether my homepage says what I do and where, and makes calling or booking easy. Search for the best [what you do] in [your city] and tell me if I’m named. Then give me my top 5 fixes, biggest impact first, each with how to do it in one line. Cite sources, and say so if you couldn’t check something.">Audit how customers find my business online: [business name], [your website], in [your city]. Check whether my name, phone, address and hours match on Google, Bing, Yelp and Apple Maps. Check whether my homepage says what I do and where, and makes calling or booking easy. Search for the best [what you do] in [your city] and tell me if I’m named. Then give me my top 5 fixes, biggest impact first, each with how to do it in one line. Cite sources, and say so if you couldn’t check something.</pre><p class="au-dn">best in chatgpt, gemini or perplexity with web search on. fill in the [brackets] before you send it.</p></div>
+      <div class="au-row5">
+        <div class="au-r5t"><h3>or check it <em>yourself.</em></h3><p>my audit as one prompt. paste it into chatgpt.</p></div>
+        <label class="au-site"><span>your website</span><input id="auSite" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" spellcheck="false"></label>
+        <div class="au-cpw"><button type="button" class="au-cp">copy the prompt</button><span class="au-cs" role="status"></span></div>
       </div>
+      <details class="au-see"><summary>read the prompt first</summary><pre class="au-pt" data-tpl="Audit how customers find my business online: [business name], {site}, in [your city]. Check whether my name, phone, address and hours match on Google, Bing, Yelp and Apple Maps. Check whether my homepage says what I do and where, and makes calling or booking easy. Search for the best [what you do] in [your city] and tell me if I’m named. Then give me my top 5 fixes, biggest impact first, each with how to do it in one line. Cite sources, and say so if you couldn’t check something.">Audit how customers find my business online: [business name], [your website], in [your city]. Check whether my name, phone, address and hours match on Google, Bing, Yelp and Apple Maps. Check whether my homepage says what I do and where, and makes calling or booking easy. Search for the best [what you do] in [your city] and tell me if I’m named. Then give me my top 5 fixes, biggest impact first, each with how to do it in one line. Cite sources, and say so if you couldn’t check something.</pre><p class="au-dn">best in chatgpt, gemini or perplexity with web search on. fill in the [brackets] before you send it.</p></details>
     </div>
     <div class="kick" data-build style="margin:72px 0 18px">how it works</div>
     <ol class="au-how" data-build>
@@ -978,18 +998,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <li><i>02</i><b>the fixes</b><span>i make every fix for you, paid once. your price is in your audit.</span><em class="au-tag">from $500</em></li>
       <li><i>03</i><b>add-ons</b><span>extras, whenever you want them.</span><em class="au-tag">from $150</em></li>
     </ol>
-    <div class="au-adds au-w" data-build>
-      <div class="au-wbar"><span>add-ons</span><b>9 items</b></div>
+    <div class="au-addw" data-build><details class="au-adds au-w">
+      <summary class="au-wbar"><span>add-ons · 9 extras · from $150</span><b class="au-tog"><span class="o">see all 9</span><span class="c">close</span></b></summary>
       <ul class="au-menu"><li><b>speed check + fix plan</b><span>what slows your site down, in fix order</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed check + fix plan" aria-label="request speed check + fix plan">request</a></li><li><b>speed fixes</b><span>done for you, tested before and after</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="speed fixes" aria-label="request speed fixes">request</a></li><li><b>ai search report</b><span>what chatgpt, gemini and google’s ai say about you</span><em>$150</em><a class="au-rq" href="#audit" data-au="mail" data-ad="ai search report" aria-label="request ai search report">request</a></li><li><b>competitor deep-dive</b><span>you next to your top 3 rivals</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="competitor deep-dive" aria-label="request competitor deep-dive">request</a></li><li><b>listings cleanup</b><span>every wrong listing fixed, 30+ directories</span><em>$250</em><a class="au-rq" href="#audit" data-au="mail" data-ad="listings cleanup" aria-label="request listings cleanup">request</a></li><li><b>review requests</b><span>a text that asks happy customers for reviews</span><em>$200</em><a class="au-rq" href="#audit" data-au="mail" data-ad="review requests" aria-label="request review requests">request</a></li><li><b>call + booking tracking</b><span>see which searches turn into calls</span><em>$300</em><a class="au-rq" href="#audit" data-au="mail" data-ad="call + booking tracking" aria-label="request call + booking tracking">request</a></li><li><b>monthly monitoring</b><span>checked every month, plus 2 small fixes</span><em>$250<small>/mo</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="monthly monitoring" aria-label="request monthly monitoring">request</a></li><li><b>anything else</b><span>quoted in writing first</span><em>$75<small>/hr</small></em><a class="au-rq" href="#audit" data-au="mail" data-ad="anything else" aria-label="request anything else">request</a></li></ul>
       <p class="au-fine">small-business prices. bigger sites cost more, and your audit shows yours.</p>
-    </div>
+    </details></div>
     <div class="kick" data-build style="margin:72px 0 18px">sites i’ve built. all live</div>
     <div class="au-lvs" data-build><a class="au-lv" href="https://alienvsprinter.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>alienvsprinter.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/alienvsprinter.webp" alt="alien vs printer, live 3d print shop site: black and neon green home page, 'your idea. made real.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>alien vs printer</b><span>3d print shop</span></span></a><a class="au-lv" href="https://gethealthcarebdr.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>gethealthcarebdr.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/bella.webp" alt="bella, live site for a healthcare business development agent: 'watch bella work one practice, start to finish.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>bella</b><span>healthcare business development agent</span></span></a><a class="au-lv" href="https://tapcardstampa.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>tapcardstampa.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/tapcards.webp" alt="tap cards tampa, live site for google review cards: 'reviews, on tap.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>tap cards tampa</b><span>google review cards</span></span></a><a class="au-lv" href="https://mavlucypapers.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>mavlucypapers.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/mavlucypapers.webp" alt="maverick &amp; lucy papers, live comic site: a dog reading a book, 'small dog. big theories.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>maverick &amp; lucy papers</b><span>comic site</span></span></a></div>
-    <p class="au-more" data-build>more of what i build is on the <a href="#build">projects page</a>.</p>
-    <div class="au-end au-w" data-build>
-      <div class="au-wbar"><span>audit.exe</span><i class="au-x" aria-hidden="true"></i></div>
-      <div class="au-eb"><span class="au-warn" aria-hidden="true"></span><p>want yours<br><em>checked?</em></p><div class="au-p3"><a class="btn solid nlbig au-go" href="#audit" data-au="mail">get my free audit</a><a class="au-alt" href="#audit" data-au="text">or text me</a><p class="au-help" role="status"></p></div></div>
-    </div>
   </section>
 </div>
 
@@ -1946,7 +1961,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.au-cp');if(!c)return;
   var box=c.closest('.au-diy'),pre=box.querySelector('.au-pt'),st=box.querySelector('.au-cs'),
       ok=function(){st.textContent='now paste it into chatgpt.';c.textContent='copied';clearTimeout(c._t);c._t=setTimeout(function(){c.textContent='copy the prompt';},2600);},
-      sel=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);
+      sel=function(){var d=pre.closest('details');if(d)d.open=true;var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);
         try{if(!document.execCommand('copy'))throw 0;s.removeAllRanges();ok();}catch(_){st.textContent='it’s selected. copy it with ctrl+c or ⌘c.';}};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(pre.textContent).then(ok,sel);else sel();});
 window.__au={href:auHref,help:auHelp,fill:auFill};
