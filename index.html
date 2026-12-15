@@ -789,6 +789,20 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 @media (max-width:900px){.au-row5{grid-template-columns:minmax(0,1fr) auto}.au-r5t{grid-column:1/-1}}
 @media (max-width:639px){.au-row5{grid-template-columns:1fr;gap:14px}.au-row5{padding-bottom:20px}.au-row5 .au-cpw{display:grid;gap:8px}.au-row5 .au-cs{position:static}
   .au-r5t p{font-size:15px}.au-adds>summary{padding:12px 14px}.au-adds>summary>span{white-space:normal}}
+/* audit round 6 (dec 15): pink is free, lime is paid (round 2's look from the other chat). lime only as a fill behind ink or a
+   shadow, never as text and never on the ink bars. tilts stay inside their block's padding; nothing moves up or left */
+[data-page="audit"] .kick{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.7em;text-underline-offset:-.42em;text-decoration-skip-ink:none}
+.au-how i{justify-self:start;padding:.1em .16em .02em;border:1.5px solid var(--ink);border-radius:10px;background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg)}
+.au-how li:nth-child(n+2) i{background:var(--lime)}
+[data-page="audit"] .au-top .kick{text-decoration-color:var(--pink)}
+.au-tag{transform:rotate(3deg)}
+.au-how li:nth-child(n+2) .au-tag{background:var(--lime)}
+.au-adds{box-shadow:6px 6px 0 var(--lime)}
+.au-adds .au-wbar b{color:#fff}.au-tog{border-color:#fff}
+@media (hover:hover){.au-adds>summary:hover .au-tog{background:#fff;color:var(--ink)}}
+.au-menu em{justify-self:end;min-width:0;padding:.14em .3em .04em;background:var(--lime);border:1.5px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink)}
+.au-menu em small{color:var(--ink)}
+@media (max-width:639px){.au-how li{grid-template-columns:54px minmax(0,1fr) auto}.au-how i{font-size:32px}.au-adds{box-shadow:6px 6px 0 var(--lime)}}
 .mq{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:0;height:calc(var(--gs,55px)*10);padding:0;overflow:hidden;}
 .mq-row{overflow:visible;min-height:0;padding:9px 0;box-sizing:border-box}
 .mq-track{height:100%;display:flex;gap:14px;width:max-content;animation:mq 150s linear infinite}.mq-row:nth-child(2) .mq-track{animation-duration:175s}.mq-row:nth-child(3) .mq-track{animation-duration:200s}.mq-row:nth-child(4) .mq-track{animation-duration:225s}
@@ -1823,6 +1837,7 @@ function agentText(){var L=[];
   L.push('# simi bharaj','forward deployed engineer | founder, bella | making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
    '## numbers','- '+nv('builds')+' builds shipped','- '+nv('sites')+' custom websites for tampa businesses','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested'+aiuLine(),'- '+nv('subs')+' newsletter subscribers','- '+nv('contrib')+' github contributions since sept 2026','- '+nv('years')+' years in healthcare sales','',
+   '## audit: for businesses','can customers find you? i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.','- the audit: your top 5 fixes, checked by hand. yours to keep. free. one site. in your inbox in 3 business days.','- the fixes: i make every fix for you, paid once. your price is in your audit. from $500.','- add-ons: extras, whenever you want them. from $150.','- get my free audit: '+SITE+'#audit','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' '+(r[3]||'https://github.com/simibharaj/'+r[0]));});

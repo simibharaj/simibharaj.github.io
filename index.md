@@ -12,6 +12,13 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 - 220+ newsletter subscribers
 - 7+ years in healthcare sales
 
+## audit: for businesses
+can customers find you? i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.
+- the audit: your top 5 fixes, checked by hand. yours to keep. free. one site. in your inbox in 3 business days.
+- the fixes: i make every fix for you, paid once. your price is in your audit. from $500.
+- add-ons: extras, whenever you want them. from $150.
+- get my free audit: https://simibharaj.me/#audit
+
 ## builds
 1. bella: a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo. https://gethealthcarebdr.com/ case study: https://simibharaj.me/bella/
 2. robotics lab: a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code. https://simibharaj.me/robotics-lab/
