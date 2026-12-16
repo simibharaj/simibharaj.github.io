@@ -1,10 +1,10 @@
 {
  "github": {
-  "contributions": 502,
+  "contributions": 531,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
-    "pushed": "2026-12-13T20:43:55Z",
+    "pushed": "2026-12-15T10:01:10Z",
     "lang": "Python"
    },
    "ai-accountability-gate": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-15T02:09:18Z",
+    "pushed": "2026-12-15T13:48:10Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -40,11 +40,11 @@
     "lang": "JavaScript"
    },
    "lead-pipeline-orchestrator": {
-    "pushed": "2026-12-13T20:43:51Z",
+    "pushed": "2026-12-15T10:01:06Z",
     "lang": "TypeScript"
    },
    "monte-carlo-portfolio-simulator": {
-    "pushed": "2026-12-13T20:43:53Z",
+    "pushed": "2026-12-15T10:01:08Z",
     "lang": "Python"
    },
    "openai-academy": {
@@ -56,7 +56,7 @@
     "lang": "Python"
    },
    "repo-pulse": {
-    "pushed": "2026-12-10T17:57:24Z",
+    "pushed": "2026-12-15T10:01:04Z",
     "lang": "Python"
    },
    "retirement-income-calculator": {
@@ -64,15 +64,15 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-14T02:13:15Z",
+    "pushed": "2026-12-15T10:02:15Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-14T20:24:37Z",
+    "pushed": "2026-12-16T01:16:56Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
-    "pushed": "2026-10-10T06:30:52Z",
+    "pushed": "2026-12-15T10:01:13Z",
     "lang": "JavaScript"
    },
    "web-nfc-token-router": {
@@ -93,7 +93,7 @@
   "08",
   "09"
  ],
- "updated": "2026-12-15T07:39:09Z",
+ "updated": "2026-12-16T04:44:44Z",
  "problems": [],
  "posts": [
   {
@@ -258,8 +258,8 @@
   {
    "n": "09",
    "url": "https://simibharaj.github.io/aiimo/09/",
-   "title": "Wire your first circuit",
-   "sub": "Six short bites: a robot soldier on show, a 199,784-line AI proof, and an LED you wire and code yourself."
+   "title": "Build a lil desk buddy",
+   "sub": "Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI."
   }
  ]
 }
