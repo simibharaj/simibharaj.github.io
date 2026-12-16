@@ -885,6 +885,422 @@ a.nlrow:hover{background:#fff1f7;transform:translateY(-1px)}
 .lbx-p{left:10px}.lbx-f{right:10px}
 .lbx-x{display:block;margin:0 0 12px auto;font:600 14px/1 var(--f-body);padding:10px 14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
 .lbx-cap{display:flex;gap:10px;align-items:center;margin-top:18px}.lbx-cap b{font:400 28px/1 var(--f-disp)}.lbx-cap span{color:var(--soft);font-size:14px}.lbx-cap a{margin-left:auto;color:var(--pink);font-weight:600;text-decoration:none}
+/* credentials, locally scoped */
+body:has(.cr:not([hidden])):not(.agent){--paper:#faf9f5;background-color:var(--paper)}
+body:has(.cr:not([hidden])):not(.agent) nav.top{background:var(--paper)}
+.cr{--edge:2px solid var(--ink);--g:clamp(20px,3vw,44px);--mini:500 .85rem/1.4 var(--f-mono);font-size:1.08rem;line-height:1.45}
+.cr :is(h2,h3,h4,p,dl,dd,ul){margin:0}
+.cr :is(h2,h3,h4){line-height:1.06;text-wrap:balance}
+.cr :is(h2,h3,h4) span{color:var(--pink)}
+.cr a,.cr button{color:var(--ink);font:inherit;font-weight:650;cursor:pointer;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.cr button{padding:0;border:0;background:none}
+.cr :focus-visible{outline:3px solid #0049c0;outline-offset:4px}
+.cr a:hover,.cr-links button:hover,.cr-title>button:hover{text-decoration-color:var(--pink)}
+.cr-label,.cr small,.cr-status,.cr em{font:var(--mini);letter-spacing:.025em}
+.cr-label,.cr em{text-transform:uppercase}
+.cr-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:22px 3%;padding:10px 0 22px}
+.cr-bio{align-self:end}
+.cr-bio h2{font:400 min(8.85vw,128px)/1 var(--f-disp);text-transform:uppercase;letter-spacing:-.015em;margin:16px 0 17px}
+.cr-bio p{font:500 clamp(22px,2.03vw,31px)/1.14 var(--f-body);letter-spacing:-.025em;max-width:32ch;text-wrap:pretty}
+.cr-art{grid-column:2;grid-row:1/span 2;width:100%}
+.cr-pass{display:block;width:100%;height:auto}
+.cr-quick{display:flex;align-self:start;gap:clamp(20px,3vw,58px)}
+.cr-quick b{display:block;font:400 clamp(36px,3.5vw,53px)/1.15 var(--f-disp)}
+.cr-quick span{display:block;font-weight:550;font-size:1rem;line-height:1.18;margin-top:4px}
+.cr-index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:var(--edge);background:var(--paper);box-shadow:5px 5px var(--ink);border-radius:10px;overflow:hidden}
+.cr-index button{min-height:56px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:clamp(16px,1.4vw,21px)}
+.cr-index button+button{border-left:var(--edge)}
+.cr-index button:nth-child(2){background:var(--lime)}
+.cr-index button:hover,.cr-index button:focus-visible{background:var(--pink);outline-offset:-5px}
+.cr-index small{font-size:.84rem;background:var(--ink);color:var(--paper);padding:1px 5px;border-radius:3px}
+.cr-glyph{width:1.35em;height:1.35em;flex:none}
+.cr-sheet{padding-bottom:6px}
+.cr-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.cr-title h3{font:400 clamp(40px,5.1vw,74px)/1.08 var(--f-disp);letter-spacing:-.007em;text-transform:uppercase}
+.cr-title>a,.cr-title>button,.cr-links button,.cr-links a{font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.cr-tickets,.cr-learn,.cr-about,.cr-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.cr-tickets{gap:clamp(18px,2.1vw,32px)}
+.cr-tickets article{display:grid;grid-template-columns:minmax(0,1fr) 24%;border:var(--edge);border-radius:14px;background:#fffefb;overflow:hidden}
+.cr-tickets article>div{display:flex;align-items:flex-start;flex-direction:column;padding:clamp(18px,2vw,30px)}
+.cr-tickets h4{margin:12px 0 10px;font:400 clamp(25px,2.32vw,34px)/1.11 var(--f-disp);text-transform:uppercase;text-wrap:pretty}
+.cr-status{margin-bottom:20px}
+.cr-links{display:flex;gap:9px 20px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.cr-links button{background:var(--ink);color:var(--paper);padding:9px 15px;border-radius:6px;text-decoration:none}
+.cr-links button:hover{color:var(--lime)}
+.cr-tickets aside{display:flex;position:relative;border-left:2px dashed var(--ink);align-items:center;flex-direction:column;justify-content:center;gap:5px;background:var(--pink)}
+.cr-tickets article+article aside{background:var(--lime)}
+.cr-tickets aside:before,.cr-tickets aside:after{content:"";position:absolute;left:-13px;top:-14px;width:21px;height:21px;border:var(--edge);border-radius:50%;background:var(--paper)}
+.cr-tickets aside:after{top:auto;bottom:-14px}
+.cr-tickets aside :is(img,svg){height:auto;width:min(62%,78px);margin-bottom:10px}
+.cr-tickets strong{font:400 clamp(42px,4.1vw,68px)/1.05 var(--f-disp)}
+.cr-tickets article+article strong{font-size:clamp(28px,2.8vw,44px)}
+.cr-learn{margin-top:26px}
+.cr-learn>div{border-top:var(--edge);padding-top:18px}
+.cr :is(.cr-learn,.cr-content,.cr-chart,.cr-about>div+div) h4,.cr-learn summary{font:700 clamp(22px,2vw,30px)/1.15 var(--f-body);letter-spacing:-.025em}
+.cr-learn p,.cr-learn ul{margin-top:10px}
+.cr-learn ul{padding-left:22px}
+.cr-learn small,.cr-more small{display:inline-block;color:var(--soft);margin-left:8px}
+.cr-learn em{display:inline-block;background:var(--lime);padding:1px 5px;font-size:.79rem}
+.cr summary{cursor:pointer;list-style:none;position:relative;padding-right:36px}
+.cr summary::-webkit-details-marker{display:none}
+.cr summary:after{content:"+";position:absolute;right:1px;top:50%;transform:translateY(-50%);font:500 23px/1 var(--f-mono)}
+.cr details[open]>summary:after{content:"−"}
+.cr-explorer{border:var(--edge);border-radius:12px;overflow:hidden;box-shadow:6px 6px var(--ink);background:#fffefb}
+.cr-find{display:flex;align-items:center;gap:16px;background:var(--lime);padding:15px 20px;border-bottom:var(--edge)}
+.cr-find label,.cr-folders button{display:flex;align-items:center;gap:10px;font-weight:650}
+.cr-find input,.cr-pick select{min-width:0;flex:1;font:500 1rem/1.3 var(--f-mono);border:var(--edge);background:#fffefb;color:var(--ink);border-radius:6px;padding:11px 14px}
+.cr-find input::placeholder{color:#5d5a55}
+.cr-find button{text-decoration:underline;font-size:1rem}
+.cr-browser{display:grid;grid-template-columns:minmax(270px,26%) minmax(0,1fr)}
+.cr-folders{border-right:var(--edge);padding:12px;background:#f3f1ec}
+.cr-folders button{width:100%;font-size:1rem;padding:10px 12px;border-radius:6px;text-align:left;min-height:44px}
+.cr-folders small{margin-left:auto}
+.cr-folders button:hover{background:#fff}
+.cr-folders button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.cr-folders button[aria-pressed=true] svg{color:var(--lime)}
+.cr-pick{display:none}
+.cr-content{padding:clamp(18px,2.15vw,32px);min-width:0}
+#cr-results{font:var(--mini);color:var(--soft);margin-bottom:16px}
+#cr-items h4{margin-bottom:10px}
+#cr-items h4+div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px}
+#cr-items>div+div{margin-top:24px}
+.cr-tool{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px;border:1px solid #ccc8c2;border-radius:6px;overflow-wrap:anywhere;font-size:1rem;line-height:1.17}
+.cr-tool.cr-own{background:#fff0f6;border-color:#e2aac2}
+.cr a.cr-tool{text-decoration:none;font-size:1rem}
+.cr a.cr-tool:hover{text-decoration:underline;border-color:var(--ink);background:var(--lime)}
+.cr-tool svg,.cr-tool code{display:block;width:32px;height:32px;flex:none;fill:currentColor}
+.cr-tool code{display:grid;place-items:center;border:1.5px solid;font:500 .84rem/1 var(--f-mono);text-transform:uppercase}
+.cr-own code{background:var(--ink);color:#fff;border:none}
+.cr-affiliate{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;border-top:var(--edge);padding:15px 22px;font-size:1rem}
+.cr-affiliate span{color:var(--soft);font-size:.95rem}
+.cr-switch{display:flex;border:var(--edge);border-radius:6px;overflow:hidden}
+.cr-switch button{padding:7px 14px;font-size:.93rem}
+.cr-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cr-switch button:focus-visible{outline-offset:-3px}
+#aiu>div{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,2.2fr) 5rem;align-items:center;gap:12px;padding:5px 0;line-height:1.13}
+#aiu span{display:block;font-size:.875rem;color:var(--soft)}
+#aiu i{font:650 1.05rem/1.12 var(--f-body);color:var(--ink);display:block}
+#aiu small{font:inherit}
+#aiu b{font:500 1rem/1.3 var(--f-mono);text-align:right}
+.cr-track{height:17px;background:repeating-linear-gradient(90deg,#e2e0d9 0 1px,transparent 1px 10%),#efeee8}
+.cr-track div{height:100%;width:var(--pct);background:var(--ink)}
+#aiu>div:first-child .cr-track div{background:var(--pink)}
+.cr-more,.cr-skills details{border-top:var(--edge)}
+.cr-more{margin-top:26px;border-bottom:var(--edge)}
+.cr-more summary,.cr-skills summary{font-weight:700;font-size:1.34rem;letter-spacing:-.02em;padding-block:15px}
+.cr-skills details p{padding-bottom:20px}
+.cr-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px var(--g);padding:4px 0 24px}
+.cr-totals div{display:flex;gap:16px;align-items:center}
+.cr-totals b{font:400 2rem/1.15 var(--f-disp);min-width:4ch}
+.cr-story{background:var(--lime);border:var(--edge);padding:var(--g);border-radius:12px;align-self:start}
+.cr-story h4,.cr-about>div:first-child h4{font:400 clamp(40px,4vw,60px)/1.05 var(--f-disp);margin-block:16px;text-transform:uppercase}
+.cr-story p,.cr-about>div:first-child p{font-size:clamp(18px,1.5vw,23px);line-height:1.33;margin-bottom:20px;max-width:39ch}
+.cr-about>div+div h4{margin-bottom:15px}
+.cr-about dl div{display:grid;grid-template-columns:1fr 2.1fr;gap:15px;padding:12px 0;border-top:1px solid #bab8b1;line-height:1.3;font-size:1rem}
+.cr-about dt{font-weight:700}
+.cr a.cr-hire{display:inline-block;padding:14px 30px;border:var(--edge);background:var(--pink);box-shadow:4px 4px var(--ink);border-radius:7px;font-size:1.25rem;text-decoration:none}
+.cr a.cr-hire:active{box-shadow:none;transform:translate(4px,4px)}
+@media(max-width:970px){
+ .cr-intro{grid-template-columns:1.2fr 1fr}
+ .cr-quick{grid-column:1/-1;justify-content:space-between}
+ .cr-art{grid-row:1}
+ .cr-quick div{display:flex;align-items:center;gap:12px;max-width:32%}
+ .cr-index button{gap:6px}
+ .cr-index small{display:none}
+ .cr-report{grid-template-columns:1fr}
+ .cr-total{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .cr-total p{grid-column:1/-1}
+ .cr-total div+div,.cr-total p{margin-top:0}
+ .cr-tickets article{grid-template-columns:1fr 27%}
+ .cr-tickets article>div{padding:16px}
+ .cr-tickets article+article strong{font-size:24px}
+ .cr-learn small{display:block;margin:6px 0 0}
+}
+@media(max-width:760px){
+ .cr{font-size:1.03rem}
+ .cr-intro{grid-template-columns:1fr;gap:10px;padding:4px 0 15px}
+ .cr-art{grid-area:auto;max-width:360px;width:94%;justify-self:center}
+ .cr-label{font-size:.79rem}
+ .cr-bio h2{font-size:15vw;margin:9px 0}
+ .cr-bio p{font-size:1.25rem;max-width:40ch}
+ .cr-quick{gap:10px;display:grid;grid-template-columns:1fr 1.2fr 1.2fr}
+ .cr-quick div{display:block;max-width:none}
+ .cr-quick b{font-size:2.08rem}
+ .cr-quick span{font-size:.92rem}
+ .cr-index{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .cr-index button{grid-column:span 2;font-size:.94rem;min-height:47px;gap:5px}
+ .cr-index button:nth-child(n+4){grid-column:span 2;border-top:var(--edge)}
+ .cr-index button:nth-child(4){border-left:0}
+ .cr-index svg{width:18px;height:18px}
+ .cr-title{margin-bottom:17px}
+ .cr-title h3{font-size:clamp(32px,9.2vw,54px)}
+ .cr-tickets,.cr-learn,.cr-skills,.cr-about,.cr-totals,.cr-browser{grid-template-columns:minmax(0,1fr)}
+ .cr-tickets article+article strong{font-size:clamp(24px,6.8vw,35px)}
+ .cr-tickets h4{font-size:clamp(22px,5vw,30px)}
+ .cr-links a,.cr-links button{font-size:.94rem}
+ .cr-status{margin-bottom:14px}
+ .cr-find{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 15px}
+ .cr-find input{grid-row:2;grid-column:1/-1;width:100%}
+ .cr-folders{display:none}
+ .cr-pick{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+ .cr-pick select{appearance:none;background:#fffefb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='m2 3 6 6 6-6' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;padding:11px 30px 11px 9px;font-family:var(--f-body)}
+ .cr-content{padding:14px}
+ #cr-items h4+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cr-tool,.cr a.cr-tool{padding:10px 8px;flex-direction:column;align-items:start;font-size:.96rem;gap:8px}
+ .cr-tool svg,.cr-tool code{width:26px;height:26px}
+ .cr-tool code{font-size:.73rem}
+ .cr-affiliate{padding:14px}
+ .cr-total{font-size:1rem;line-height:1.22;padding:16px}
+ .cr-total strong{font-size:clamp(36px,10.8vw,62px);margin-bottom:5px}
+ #aiu>div{grid-template-columns:7.6rem 1fr 4rem;gap:6px}
+ #aiu b{font-size:.92rem}
+ .cr-more small{margin:2px 0 0;display:block}
+ .cr-about{gap:38px}
+ .cr-skills summary,.cr-more summary{font-size:1.2rem}
+}
+@media(max-width:370px){.cr-index svg,.cr-pick label{display:none}.cr-label{font-size:.75rem}.cr-tickets article>div{padding:13px}.cr-index button{font-size:.875rem}}
+.cr-content .cr-note{margin-top:12px;font-size:1rem;color:var(--soft)}
+.cr-sheet .cr-title>button{text-decoration-line:underline}
+.cr-index button,.cr-switch button,.cr-search input,.cr summary{touch-action:manipulation}
+.cr .cr-quick,.cr .cr-bio{min-width:0}
+.cr-bio h2{white-space:nowrap}
+#cr-top .cr-navwrap{padding:0 6px 6px 0}
+@media(min-width:761px) and (max-width:900px){.cr-index .cr-glyph{display:none}}
+@media(max-width:760px){.cr-bio h2{font-size:min(15vw,103px)}}
+.cr-index{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cr .cr-index button:nth-child(n+4){grid-column:auto}
+.cr-explorer{overflow:clip}
+.cr-folders{position:sticky;top:85px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;border-bottom:var(--edge)}
+.cr-browser{align-items:start}
+.cr-profiles{padding:14px 22px;display:flex;gap:10px 21px;align-items:center;flex-wrap:wrap;border-top:var(--edge);font-size:1rem}
+.cr .cr-tool code{background:#e2e5ff;color:#182159;border-radius:5px}
+.cr .cr-own code{background:var(--pink);color:var(--ink);border:1px solid}
+.cr a.cr-tool:after{content:"↗";margin-left:auto;font-size:.91rem;font-weight:500}
+.cr [hidden]{display:none!important}
+.cr-report{display:block}
+.viz-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:var(--edge);margin-bottom:25px;padding:16px 0}
+.viz-strip>span{padding:0 2vw;font-weight:600}
+.viz-strip>span+span{border-left:1px solid #b6b6b0}
+.viz-strip>span:first-child{padding-left:0}
+.viz-strip strong,.viz-wheel strong,#viz-made strong{display:block;font:400 clamp(36px,3.8vw,56px)/1.16 var(--f-disp)}
+.viz-panel,.bx-demo{border:var(--edge);border-radius:12px;background:#fffefb;box-shadow:5px 5px var(--ink);overflow:hidden}
+.viz-toolbar,.viz-tools,.bx-caption{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:var(--mini);text-transform:uppercase}
+.viz-toolbar,.bx-caption{background:var(--lime);border-bottom:var(--edge)}
+.viz-toolbar>span{padding-right:18px}
+#viz-controls{display:flex;align-self:stretch}
+#viz-controls button{font:650 1.07rem/1.25 var(--f-body);padding:14px clamp(16px,2vw,36px);border-right:var(--edge)}
+#viz-controls button[aria-pressed=true],#bx-pick button[aria-pressed=true]{background:var(--ink);color:white}
+#viz-controls button:focus-visible{outline-offset:-4px}
+#viz-controls button:hover,#bx-pick button:hover{color:var(--ink);background:var(--pink)}
+#viz-years,#viz-mix{display:grid;grid-template-columns:2fr 3fr;align-items:stretch}
+.viz-list,.bx-pad{padding:clamp(24px,3vw,42px);min-width:0}
+#viz-mix{grid-template-columns:1fr 1.2fr}
+.viz-wheel{display:grid;place-items:center;position:relative;border-right:var(--edge);background:radial-gradient(#d0d0c9 1px, transparent 1.5px) 0 0/17px 17px}
+.viz-wheel>*{grid-area:1/1}
+#viz-ring{width:86%;max-width:420px;align-self:center}
+#viz-ring circle{cursor:pointer;pointer-events:visibleStroke}
+#viz-ring circle:hover{stroke:#f53d92}
+#viz-choice{position:relative;text-align:center;pointer-events:none;background:#fffefb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;width:min(53%,260px);aspect-ratio:1;font-weight:650;line-height:1.5}
+#viz-choice strong{margin-block:6px}
+#aiu{margin-top:15px}
+#aiu>div{display:block;padding:0;border-bottom:1px solid #d5d5cc}
+#aiu button{display:flex;align-items:center;text-align:left;justify-content:space-between;padding:9px 10px;width:100%;gap:10px}
+#aiu button[aria-pressed=true]{background:var(--pink)}
+#aiu button:hover{background:var(--lime)}
+#viz-made{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#viz-made>div{padding:24px var(--g);border-bottom:1px solid}
+#viz-made>div:nth-child(odd){border-right:1px solid}
+#viz-made strong{display:inline-block;margin-right:6px}
+#viz-made p{font-size:1rem;margin-top:6px}
+#viz-made>p{margin:0;padding:16px var(--g);grid-column:1/-1;font:var(--mini)}
+.viz-dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:310px;margin:14px 0}
+.viz-dots i{aspect-ratio:1;background:var(--pink);border:1px solid}
+#viz-made>div:nth-child(2) i,#viz-made>div:nth-child(3) i{background:var(--lime)}
+.cr .viz-method,.bx-explain details{border-top:var(--edge)}
+.cr .viz-method{margin-top:34px}
+.cr .cr-more{margin-top:0}
+.viz-method summary,.bx-explain summary{font-weight:700;font-size:1.27rem;padding-block:14px}
+.cr .viz-method p,.cr .bx-explain p,.cr .bx-explain a{max-width:72ch;margin-bottom:16px;display:block}
+.bx-body,.bx-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);align-items:start}
+.bx-bio h4,.cx-book summary strong{font:400 clamp(36px,4vw,62px)/1.08 var(--f-disp);text-transform:uppercase}
+.cr .bx-bio h4{margin:16px 0 22px}
+.cr .bx-bio p,.cr-about p{margin-bottom:16px;font-size:clamp(18px,1.44vw,22px);line-height:1.37}
+.bx-caption{padding:13px 18px;background:var(--pink)}
+.bx-demo h5{margin:0;font:700 clamp(21px,2vw,30px)/1.13 var(--f-body);letter-spacing:-.02em}
+#bx-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+#bx-pick button{border:1.5px solid var(--ink);border-radius:6px;padding:9px 12px;font-size:1rem}
+#bx-change{border-top:var(--edge);padding-top:20px}
+#bx-change h5{display:inline;background:var(--lime)}
+#bx-change p{margin-top:15px;line-height:1.36}
+#bx-change b{display:block;font:var(--mini);text-transform:uppercase;margin-bottom:4px}
+.bx-explain{margin-top:30px}
+.bx-rest{margin-top:var(--g)}
+.cx-book{border-bottom:var(--edge)}
+.cx-book details{border-top:var(--edge)}
+.cx-book summary{display:grid;grid-template-columns:13% 37% 1fr;gap:14px;align-items:center;padding:24px 54px 24px 12px;line-height:1.3}
+.cx-book summary strong{display:block;font-size:clamp(26px,2.65vw,39px)}
+.cx-book summary em{display:block;margin-top:8px;font-style:normal}
+.cx-book summary:after{right:9px;border:1.5px solid;display:grid;place-items:center;width:30px;height:30px;background:var(--paper);border-radius:50%}
+.cx-book summary:hover:after,.cx-book details[open] summary:after{background:var(--pink)}
+.cx-book details[open] summary{background:var(--lime)}
+.cx-book details>div{padding:22px 5% 24px 14%;max-width:1000px}
+.cx-book p+p{margin-top:13px}
+@media(max-width:1020px){
+ .cr-index button{gap:4px;font-size:.94rem}
+ .viz-toolbar>span{display:none}
+ #viz-controls{width:100%}
+ #viz-controls button{flex:1}
+ #viz-controls button:last-child{border:0}
+ .viz-list,.bx-pad{padding:20px}
+ .viz-switch button,.cr-switch button{padding:8px 10px}
+ .viz-meter strong{font-size:14px}
+ .cx-book summary{grid-template-columns:13% 35% 1fr}
+ .cx-book summary em{font-size:.75rem}
+}
+@media(max-width:760px){
+ .cr .cr-index button:nth-child(n+4){grid-column:span 2}
+ .cr-explorer .cr-pick{position:sticky;top:62px;background:#fffefb;padding:8px 0;z-index:2}
+ .cr a.cr-tool{position:relative}
+ .cr a.cr-tool:after{position:absolute;right:8px;top:6px}
+ .cr-profiles{padding:14px;gap:10px 16px}
+ .viz-strip{grid-template-columns:1fr 1fr;row-gap:15px;font-size:.98rem}
+ .viz-strip>span{padding:0 0 0 15px}
+ .viz-strip>span:nth-child(odd){border-left:0;padding:0}
+ .viz-strip strong{font-size:clamp(32px,9vw,48px)}
+ #viz-controls button{padding:12px 4px;font-size:clamp(13px,3.65vw,17px);white-space:nowrap}
+ #viz-controls button:first-child{flex:.75}
+ #viz-years,#viz-mix,.bx-body,.bx-explain{grid-template-columns:minmax(0,1fr)}
+ .viz-narrative,.viz-wheel{border-right:0;border-bottom:var(--edge)}
+ .viz-narrative{display:block;padding:17px}
+ .cr #viz-quantity{display:inline-block;font-size:clamp(46px,13vw,64px);margin:9px 8px 0 0}
+ #viz-unit{font-size:1rem}
+ .cr #viz-story{margin:12px 0 16px;max-width:none;font-size:1.17rem}
+ #viz-compare small{margin-top:9px}
+ .viz-plot,.viz-list{padding:16px 12px}
+ .viz-plot{--chart-h:192px}
+ .viz-tools,.cr-switch button{font-size:.76rem}
+ .cr-switch button{padding:9px 7px}
+ #viz-columns{padding-top:31px}
+ .viz-key{padding:2px 4px}
+ .viz-meter strong{font-size:clamp(11px,3.1vw,15px)}
+ .viz-meter>span{background-size:20% 100%,100% calc(var(--chart-h) / var(--steps)),auto}
+ #viz-scale{font-size:.75rem}
+ #viz-ring{width:min(88%,280px);margin:14px auto}
+ #viz-choice{width:min(54%,172px);font-size:.95rem}
+ #viz-choice small{font-size:.72rem}
+ #viz-choice strong{font-size:clamp(26px,8vw,38px)}
+ #aiu button{padding:11px 6px}
+ #viz-made>div{padding:16px 10px}
+ #viz-made strong{display:block}
+ #viz-made p{font-size:.9rem}
+ .viz-dots{grid-template-columns:repeat(10,1fr);gap:2px}
+ .bx-caption{font-size:.75rem;padding:11px}
+ .bx-pad{padding:16px}
+ #bx-pick button{font-size:.92rem;padding:9px}
+ .bx-explain{gap:0}
+ .cx-book summary{grid-template-columns:1fr;gap:9px;padding:16px 40px 16px 2px}
+ .cx-book summary:after{top:32px;right:2px}
+ .cx-book details[open] summary{padding-left:9px}
+ .cx-book details>div{padding:16px 6px}
+ .cx-book summary strong{font-size:30px}
+ .cr-about{gap:5px}
+}
+@media(max-width:420px){.cr-index svg{display:none}.cr-index button{font-size:.86rem}.viz-tools>span{font-size:.69rem}}
+
+
+.cr-index button:nth-child(4){white-space:nowrap}
+@media (max-width:375px){.cr-index button:nth-child(4){white-space:normal}}
+.cr .cr-tool svg{max-width:32px}
+#viz-ring{display:block;height:auto}
+.cr-sheet #viz-made>div{min-width:0}
+.cr .bx-bio h4 span{color:var(--ink);background:linear-gradient(transparent 62%,var(--pink) 62% 95%,transparent 95%)}
+.cr .cr-about h4 span{color:var(--ink);background:linear-gradient(transparent 62%,var(--pink) 62% 95%,transparent 95%)}
+
+.cr-explorer{scroll-margin-top:86px}
+
+.cr .viz-strip{margin-bottom:0}
+.cr .viz-coverage{font-size:1.02rem;margin:13px 0 22px}
+.cr .bx-bio h4{font-size:clamp(33px,3.6vw,54px)}
+.cr .bx-bio p{max-width:53ch}
+.cr .bx-demo{align-self:center}
+.cr .viz-strip:has(#viz-days[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-top,.pc-fact,.pc-bar,.pc-scan,.pc-piece{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.pc-top{margin:0 6px 26px 0;container-type:inline-size}
+.cr .pc-top h3{font:400 clamp(38px,6.3vw,88px)/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:-.016em}
+.cr .pc-top h3 span{color:var(--ink);white-space:nowrap;background:linear-gradient(transparent 61%,var(--pink) 61% 93%,transparent 93%)}
+.pc-fact{gap:12px;border-left:2px solid;padding:4px 0 4px clamp(12px,2vw,32px);font-weight:600;line-height:1.2;font-size:clamp(15px,1.4vw,21px);flex:none}
+.pc-fact b{font:400 clamp(46px,5vw,74px)/1 var(--f-disp)}
+.pc-board{background:#fffefb;border:var(--edge);border-radius:13px;box-shadow:6px 6px var(--ink);overflow:hidden;margin-right:6px}
+.pc-bar{border-bottom:var(--edge);background:var(--lime);padding:10px 24px}
+.pc-bar .cr-label{font-weight:700}
+.pc-bar .cr-switch{background:#fffefb}
+.pc-field{padding:8px 20px 0}
+#pc-graph{display:block;width:100%;height:auto;user-select:none;cursor:crosshair}
+#pc-graph [data-point]:hover rect{fill:var(--lime)}
+.pc-scan{padding:12px 6px 17px;gap:32px}
+#pc-read{font:500 14px/1.25 var(--f-mono);white-space:nowrap}
+#pc-read b{font-weight:700;text-transform:uppercase}
+#pc-range{accent-color:var(--ink);width:100%;min-width:0;height:25px;cursor:ew-resize;margin:0;appearance:none;background:transparent}
+#pc-range::-webkit-slider-runnable-track{height:8px;border:1px solid;background:repeating-linear-gradient(90deg,#e0ddd4 0 4px,#fffefb 4px 6px)}
+#pc-range::-webkit-slider-thumb{appearance:none;background:var(--pink);border:2px solid #141414;width:18px;height:22px;margin-top:-8px;box-shadow:2px 2px #141414;border-radius:2px}
+#pc-range::-moz-range-track{height:8px;background:#eee;border:1px solid}
+#pc-range::-moz-range-thumb{width:15px;height:21px;background:var(--pink);border:2px solid #141414}
+#pc-picks{border-block:var(--edge);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#pc-picks button{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 4px;font-size:clamp(15px,1.33vw,21px);line-height:1.2}
+#pc-picks button+button{border-left:var(--edge)}
+#pc-picks button b{font:var(--mini)}
+#pc-picks button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+#pc-picks button:hover{background:var(--pink);color:var(--ink)}
+#pc-picks button:focus-visible{outline-offset:-4px}
+.pc-piece{padding:22px 26px;gap:clamp(22px,4vw,64px);background:#ffe3ef;min-height:141px}
+.pc-piece>div{width:29%;flex:none}
+.cr .pc-piece h4{font:400 clamp(26px,2.65vw,42px)/1.09 var(--f-disp);text-transform:uppercase;margin-top:6px}
+.cr .pc-piece p{line-height:1.32;font-size:clamp(18px,1.48vw,22px);flex:1;max-width:46ch}
+.cr .pc-piece a{font-size:1rem;text-decoration:none;padding:12px 16px;background:#fffefb;border:var(--edge);box-shadow:3px 3px var(--ink);border-radius:6px;flex:none}
+.cr .pc-piece a:hover{background:var(--lime)}
+.cr .pc-note{font-size:clamp(18px,1.6vw,23px);margin:28px 0 24px;line-height:1.35}
+.pc-method,.pc-history{border-top:var(--edge)}
+.pc-method>summary,.pc-history>summary{padding-block:16px;font-size:1.23rem;font-weight:650}
+.pc-method p{max-width:76ch;padding-bottom:16px}
+#pc-sources{display:flex;flex-wrap:wrap;gap:8px 20px;padding-bottom:20px;font:var(--mini)}
+.pc-history .cr-title{margin:16px 0}
+.pc-history .cr-title h3{font-size:36px}
+.cr .pc-history .cr-more{border-bottom:0}
+.pc-history #viz-controls button{flex:1}
+@media(min-width:761px) and (max-width:970px){.cr .pc-top h3{font-size:5.7vw}.pc-piece{gap:18px;padding:18px}.pc-piece>div{width:26%}}
+@media(max-width:760px){
+ .pc-top{display:block;margin-bottom:18px}
+ .cr .pc-top h3{font-size:clamp(39px,10.9vw,67px)}
+ .cr .pc-top h3 span{display:block;width:max-content}
+ .pc-fact{border:0;display:block;padding:0;margin-top:13px;font-size:1.02rem}
+ .pc-fact b{font:inherit;font-weight:750;margin-right:4px}
+ .pc-fact br{display:none}
+ .pc-fact span:after{content:""}
+ .pc-fact span{line-height:1.45}
+ .pc-bar{padding:8px 10px;gap:6px;flex-wrap:wrap}
+ .pc-bar .cr-label{font-size:.69rem}
+ .pc-field{padding:12px 4px 0}
+ .pc-scan{flex-direction:column;gap:4px;padding:8px 8px 12px}
+ #pc-read{font-size:clamp(10px,3.05vw,14px)}
+ #pc-picks button{display:flex;flex-direction:column;gap:4px;font-size:clamp(11px,3.25vw,15px);padding:11px 0}
+ #pc-picks button b{font-size:.73rem}
+ .pc-piece{display:block;padding:17px}
+ .pc-piece>div{width:auto}
+ .cr .pc-piece h4{font-size:30px}
+ .cr .pc-piece p{margin:10px 0 15px;font-size:17px}
+ .cr .pc-piece a{display:inline-block;padding:9px 13px}
+ .pc-method>summary,.pc-history>summary{font-size:1.1rem}
+ .pc-board{box-shadow:4px 4px var(--ink);margin-right:4px}
+}
+@media(max-width:410px){.pc-bar .cr-label{font-size:10px}.pc-bar .cr-switch button{font-size:11px;padding:8px 6px}.pc-bar{padding-inline:6px}}
+
+
+@media(min-width:761px){
+ .cr .pc-top h3{font-size:min(6.75cqw,88px)}
+ .pc-fact{font-size:clamp(14px,1.51cqw,21px);padding-left:1.65cqw;gap:1cqw}
+ .pc-fact b{font-size:min(5.4cqw,74px)}
+}
+.cr .pc-piece p{text-wrap:pretty}
 </style>
 <!-- PostHog: web analytics, session replay, heatmaps, surveys, web scripts -->
 <script>
@@ -978,7 +1394,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     </div>
     <div class="wall">
       <div class="pk" data-build><b data-count="60" data-suffix="+" data-live="agents">60+</b><span>ai agents and workflows i've built and run</span></div>
-      <div data-build><b data-live="sites" data-count="72">72</b><span>custom websites for tampa businesses</span></div>
+      <div data-build><b data-count="17">17</b><span>voice agents built with elevenlabs</span></div>
       <div data-build><b data-count="502" data-live="contrib">502</b><span>github contributions since sept 2026</span></div>
       <div data-build><b data-count="15" data-live="posts">15</b><span>interactive editions and essays published</span></div>
     </div>
@@ -1027,7 +1443,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <p class="au-fine">small-business prices. bigger sites cost more, and your audit shows yours.</p>
     </details></div>
     <div class="kick" data-build style="margin:72px 0 18px">sites i’ve built. all live</div>
-    <div class="au-lvs" data-build><a class="au-lv" href="https://alienvsprinter.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>alienvsprinter.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/alienvsprinter.webp" alt="alien vs printer, live 3d print shop site: black and neon green home page, 'your idea. made real.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>alien vs printer</b><span>3d print shop</span></span></a><a class="au-lv" href="https://gethealthcarebdr.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>gethealthcarebdr.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/bella.webp" alt="bella, live site for a healthcare business development agent: 'watch bella work one practice, start to finish.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>bella</b><span>healthcare business development agent</span></span></a><a class="au-lv" href="https://tapcardstampa.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>tapcardstampa.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/tapcards.webp" alt="tap cards tampa, live site for google review cards: 'reviews, on tap.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>tap cards tampa</b><span>google review cards</span></span></a><a class="au-lv" href="https://mavlucypapers.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>mavlucypapers.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/mavlucypapers.webp" alt="maverick &amp; lucy papers, live comic site: a dog reading a book, 'small dog. big theories.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>maverick &amp; lucy papers</b><span>comic site</span></span></a></div>
+    <div class="au-lvs" data-build><a class="au-lv" href="https://alienvsprinter.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>alienvsprinter.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/alienvsprinter.webp" alt="alien vs printer, live 3d print shop site: black and neon green home page, 'your idea. made real.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>alien vs printer</b><span>3d print shop</span></span></a><a class="au-lv" href="https://gethealthcarebdr.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>gethealthcarebdr.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/bella.webp" alt="bella, live site for a healthcare business development agent: 'watch bella work one practice, start to finish.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>bella</b><span>self-driving healthcare bdr</span></span></a><a class="au-lv" href="https://tapcardstampa.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>tapcardstampa.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/tapcards.webp" alt="tap cards tampa, live site for google review cards: 'reviews, on tap.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>tap cards tampa</b><span>google review cards</span></span></a><a class="au-lv" href="https://mavlucypapers.com/" target="_blank" rel="noopener"><span class="au-w"><span class="au-wbar"><span>mavlucypapers.com</span><b>live ↗</b></span><span class="au-im"><img src="work/sites/mavlucypapers.webp" alt="maverick &amp; lucy papers, live comic site: a dog reading a book, 'small dog. big theories.'" width="540" height="360" loading="lazy" decoding="async"></span></span><span class="au-cap"><b>maverick &amp; lucy papers</b><span>comic site</span></span></a></div>
   </section>
 </div>
 
@@ -1048,112 +1464,199 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
 </div>
 
 <!-- ================= CREDENTIALS ================= -->
-<div data-page="credentials" hidden>
-  <section data-sec="credentials" style="padding-top:140px">
-    <div class="kick" data-build>/credentials</div>
-    <h2 class="disp" data-build data-type style="margin-top:18px">credentials.</h2>
-    <nav class="jump" aria-label="on this page" data-build><a href="#credentials" data-jump="cr-numbers">the numbers</a><a href="#credentials" data-jump="cr-skills">what i bring</a><a href="#credentials" data-jump="cr-about">about me</a><a class="verify" href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener">verify every certificate on linkedin ↗</a></nav>
-    <div class="feat" data-build>
-      <div class="fm"><a class="badge" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener" aria-label="open my claude certified developer badge on credly"><img src="work/ccdv-f-badge.webp" alt="claude certified developer foundations badge" width="128" height="128" loading="lazy" decoding="async"></a><div><span class="fk">anthropic · ccdv-f</span><b>claude certified developer: foundations</b><a class="credly" href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly ↗</a><br><button type="button" class="cert-go" data-cert="ccdv-f">see the certificate ↻</button></div></div>
-      <div class="cs"><em class="st ok">passed · scored 926</em><small>dec 2026</small></div>
+<div data-page="credentials" class="cr" hidden>
+<section id="cr-top" data-sec="credentials">
+  <div class="cr-intro" data-build>
+    <div class="cr-bio">
+      <div class="cr-label">forward deployed engineer &nbsp;/&nbsp; founder, bella</div>
+      <h2>credentials<span>.</span></h2>
+      <p>i’m the founder of bella, a self-driving healthcare bdr. i’m building 7+ years of selling hospital generics, branded medicines and medical devices into her.</p>
     </div>
-    <div class="cr-list">
-      <div class="cred cgrp" data-build>
-        <h3>exams passed</h3>
-        <ul class="clist">
-          <li><div><b>azure ai apps and agents developer associate</b><span>microsoft · exam ai-103</span></div><small>dec 2026</small></li>
-        </ul>
-      </div>
-      <div class="cred cgrp" data-build>
-        <h3>courses</h3>
-        <ul class="clist">
-          <li><div><b>anthropic academy · 5 courses</b><span>building with the claude api, introduction to model context protocol, introduction to agent skills, claude code in action, ai fluency for small businesses</span></div><small>oct 2026</small></li>
-          <li><div><b>openai certifications</b><span>openai</span></div></li>
-        </ul>
-      </div>
-      <div class="cred cgrp" data-build>
-        <h3>in progress</h3>
-        <ul class="clist">
-          <li><div><b>project management professional (pmp)</b><span>pmi</span></div></li>
-        </ul>
-      </div>
-      <div class="cred cgrp" data-build>
-        <h3>education</h3>
-        <ul class="clist">
-          <li><div><b>b.sc. anatomy &amp; cell biology</b><span>mcgill university · published hiv research</span></div><small>2019</small></li>
-          <li><div><b>computer science coursework</b><span>python and java</span></div></li>
-        </ul>
-      </div>
-      <div class="cred cgrp" data-build>
-        <h3>clinical</h3>
-        <ul class="clist">
-          <li><div><b>acls · bls</b><span>advanced and basic life support</span></div></li>
-        </ul>
-      </div>
+    <div class="cr-art"><svg class="cr-pass" viewBox="0 0 630 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simi Bharaj, founder of Bella, Tampa, Florida">
+ <defs><pattern id="cr-check" patternUnits="userSpaceOnUse" width="20" height="20"><path fill="#171717" d="M0 0h10v10H0zM10 10h10v10H10z"/></pattern><clipPath id="cr-face"><rect x="38" y="85" width="182" height="182" rx="3"/></clipPath></defs>
+ <g stroke="#141414" transform="translate(512 119) rotate(23)" stroke-width="1.9" fill="none">
+ <circle r="83" fill="#c6f432" stroke-width="3"/><ellipse rx="27" ry="83"/><ellipse rx="51" ry="83"/><ellipse rx="70" ry="83"/><ellipse rx="81" ry="83"/><path d="M-16.19 -81.41 q16.19 4.88 32.38 0"/><path d="M-31.76 -76.68 q31.76 9.57 63.53 0"/><path d="M-46.11 -69.01 q46.11 13.89 92.22 0"/><path d="M-58.69 -58.69 q58.69 17.68 117.38 0"/><path d="M-69.01 -46.11 q69.01 20.79 138.02 0"/><path d="M-76.68 -31.76 q76.68 23.10 153.36 0"/><path d="M-81.41 -16.19 q81.41 24.52 162.81 0"/><path d="M-83.00 0.00 q83.00 25.00 166.00 0"/><path d="M-81.41 16.19 q81.41 24.52 162.81 0"/><path d="M-76.68 31.76 q76.68 23.10 153.36 0"/><path d="M-69.01 46.11 q69.01 20.79 138.02 0"/><path d="M-58.69 58.69 q58.69 17.68 117.38 0"/><path d="M-46.11 69.01 q46.11 13.89 92.22 0"/><path d="M-31.76 76.68 q31.76 9.57 63.53 0"/><path d="M-16.19 81.41 q16.19 4.88 32.38 0"/><path d="M0 -83V83"/>
+ <ellipse rx="112" ry="22" transform="rotate(-49)" stroke-width="3"/><circle cx="65" cy="-85" r="8" fill="#ff4f9a" stroke-width="3"/></g>
+ <g transform="translate(34 52) rotate(-5 237 145)" fill="#141414">
+ <rect x="8" y="9" width="475" height="288" rx="19"/>
+ <rect width="475" height="288" rx="19" fill="#ff4f9a" stroke="#141414" stroke-width="4"/>
+ <path d="M0 60H475" stroke="#141414" stroke-width="3"/>
+ <rect x="22" y="20" width="120" height="20" fill="url(#cr-check)"/>
+ <rect x="195" y="21" width="85" height="16" rx="8" fill="#faf9f4" stroke="#141414" stroke-width="3"/>
+ <g font-family="JetBrains Mono,Menlo,monospace" font-size="17" font-weight="bold"><text x="450" y="36" text-anchor="end">profile.exe</text>
+ <rect x="29" y="76" width="200" height="200" rx="6" fill="#fffdf6" stroke="#141414" stroke-width="3"/>
+ <image href="work/simi-hero-600.webp" x="38" y="85" width="182" height="182" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr-face)"/>
+ <text x="249" y="118" font-family="Anton,Impact,Arial Narrow,sans-serif" font-weight="400" font-size="45" textLength="199" lengthAdjust="spacingAndGlyphs">SIMI BHARAJ</text>
+ <text x="251" y="154">founder, bella</text><text x="251" y="178">tampa, fl</text>
+ <path stroke="#141414" stroke-width="2" stroke-dasharray="5 4" d="M250 207H446"/><rect x="250" y="232" width="4" height="32"/><rect x="255" y="232" width="1" height="32"/><rect x="260" y="232" width="1" height="32"/><rect x="265" y="232" width="2" height="32"/><rect x="270" y="232" width="3" height="32"/><rect x="275" y="232" width="3" height="32"/><rect x="280" y="232" width="4" height="32"/><rect x="285" y="232" width="1" height="32"/><rect x="290" y="232" width="1" height="32"/><rect x="295" y="232" width="2" height="32"/><rect x="300" y="232" width="2" height="32"/><rect x="305" y="232" width="3" height="32"/><rect x="310" y="232" width="4" height="32"/><rect x="315" y="232" width="4" height="32"/><rect x="320" y="232" width="1" height="32"/><rect x="325" y="232" width="1" height="32"/><rect x="330" y="232" width="2" height="32"/><rect x="335" y="232" width="3" height="32"/><rect x="340" y="232" width="3" height="32"/><rect x="345" y="232" width="4" height="32"/><rect x="350" y="232" width="1" height="32"/><rect x="355" y="232" width="1" height="32"/><rect x="360" y="232" width="2" height="32"/><rect x="365" y="232" width="2" height="32"/><rect x="370" y="232" width="3" height="32"/><rect x="375" y="232" width="4" height="32"/><rect x="380" y="232" width="4" height="32"/><rect x="385" y="232" width="1" height="32"/><rect x="390" y="232" width="1" height="32"/><rect x="395" y="232" width="2" height="32"/><rect x="400" y="232" width="3" height="32"/><rect x="405" y="232" width="3" height="32"/><rect x="410" y="232" width="4" height="32"/><rect x="415" y="232" width="1" height="32"/><rect x="420" y="232" width="1" height="32"/><rect x="425" y="232" width="2" height="32"/><rect x="430" y="232" width="2" height="32"/><rect x="435" y="232" width="3" height="32"/><rect x="440" y="232" width="4" height="32"/>
+ </g></g>
+ <g transform="translate(461 226) rotate(8) scale(6.3)" aria-hidden="true">
+ <path fill="#141414" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v2h1v2h1v2H9v1H7v-2H6v-2H5v-2H4v-1H3v1H2v1H1v1H0Z"/>
+ <path fill="#fffef8" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v2h1v2h1v2h1v1H9v1H8v-1H7v-2H6v-2H5v-2H3v1H2v1H1Z"/>
+ </g>
+ </svg></div>
+    <div class="cr-quick">
+      <div><b data-live="builds" data-count="130" data-suffix="+">130+</b><span>builds shipped</span></div>
+      <div><b data-count="60" data-suffix="+" data-live="agents">60+</b><span>ai agents &amp; workflows</span></div>
+      <div><b data-live="years" data-count="7" data-suffix="+">7+</b><span>years in healthcare sales</span></div>
     </div>
-  </section>
-  <section data-sec="proof" id="cr-numbers">
-    <div class="kick" data-build style="margin-bottom:22px">the numbers</div>
-    <div class="wall">
-      <div class="big" data-build><b data-live="hours" data-count="1600" data-suffix="+">1,600+</b><span>hours building with ai</span></div>
-      <div class="big" data-build><b data-live="prompts" data-count="37000" data-suffix="+">37,000+</b><span>prompts written and tested</span></div>
-      <div data-build><b data-live="builds" data-count="130" data-suffix="+">130+</b><span>builds shipped</span></div>
-      <div data-build><b data-live="sites" data-count="72">72</b><span>custom websites for tampa businesses</span></div>
-      <div data-build><b data-count="60" data-suffix="+" data-live="agents">60+</b><span>ai agents and workflows built and run</span></div>
-      <div data-build><b data-count="250" data-suffix="+" data-live="subs">250+</b><span>newsletter subscribers</span></div>
-      <div data-build><b data-live="businesses" data-count="9">9</b><span>businesses started from scratch</span></div>
-      <div data-build><b data-live="brands" data-count="15">15</b><span>brands i grew engagement for</span></div>
-      <div data-build><b data-live="platforms" data-count="10">10</b><span>platforms i've grown them on</span></div>
-      <div data-build><b data-live="years" data-count="7" data-suffix="+">7+</b><span>years in healthcare sales</span></div>
-    </div>
-    <div class="kick" data-build data-aiuupd style="margin:44px 0 22px">prompts by platform · updated dec 2026</div>
-    <div class="aiu" id="aiu" data-build>
-      <div><b>23,304</b><span><i>chatgpt</i> · since apr 2023</span></div>
-      <div><b>5,202</b><span><i>claude</i> · since feb 2026</span></div>
-      <div><b>3,323</b><span><i>gemini</i> · since jun 2025</span></div>
-      <div><b>2,820</b><span><i>polar</i> · since oct 2026</span></div>
-      <div><b>714</b><span><i>codex</i> · since oct 2026</span></div>
-      <div><b>598</b><span><i>perplexity</i> · since oct 2025</span></div>
-      <div><b>456</b><span><i>google ai mode</i> · since jun 2025</span></div>
-      <div><b>334</b><span><i>grok</i> · since nov 2026</span></div>
-      <div><b>267</b><span><i>claude code</i> · since sep 2026</span></div>
-      <div><b>103</b><span><i>deepseek</i> · since mar 2025</span></div>
-    </div>
-    <p class="small" data-build style="margin:12px 0 0;color:var(--soft)">how it's counted: only prompts i typed myself, taken from each tool's own export or account. ai replies and automations don't count, and hours are an estimate.</p>
-  </section>
-  <section data-sec="what i bring" id="cr-skills">
-    <div class="kick" data-build style="margin-bottom:22px">what i bring</div>
-    <ul class="skills">
-      <li class="row" data-build><b>agent design</b><span>multi-agent systems that run daily and know where they break</span></li>
-      <li class="row" data-build><b>voice agents</b><span>real calls, real practices, real follow-ups</span></li>
-      <li class="row" data-build><b>dashboards</b><span>dense information made easy to see and use</span></li>
-      <li class="row" data-build><b>web design</b><span>sites tuned for design, seo and ai search</span></li>
-      <li class="row" data-build><b>python</b><span>plus java, html and css</span></li>
-    </ul>
-  </section>
-  <section data-sec="about me" id="cr-about">
-    <div class="kick" data-build style="margin-bottom:26px">about me</div>
-    <div class="loop">
-      <div class="me">
-        <p class="belief" data-build>hi, my name is simi.<br>busy isn't a personality.<br><em>i can fix that.</em></p>
-        <div class="purpose" data-build>
-          <p>i simplify complex systems and build agents for the repetitive work. i'm passionate about learning, and i'm fascinated by what humans can achieve when they have the freedom to follow their own curiosity.</p>
+  </div>
+  <div class="cr-navwrap" data-build>
+    <nav class="cr-index" aria-label="explore my credentials">
+      <button data-jump="cr-exams"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 12 4 22 9 12 14Z M5 11V17Q12 22 19 17V11M22 9V17"/></svg>training</button>
+      <button data-jump="cr-tools"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V4H10L13 7H22V20H2ZM2 10H22"/></svg>my stack <small id="cr-tool-count">56</small></button>
+      <button data-jump="cr-numbers"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V13H7V20ZM10 20V8H14V20ZM17 20V3H21V20Z"/></svg>ai usage</button>
+      <button data-jump="cr-skills"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12 8 18M16 6 22 12 16 18M14 3 10 21"/></svg>bella &amp; skills</button>
+      <button data-jump="cr-career"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 6H22V21H2ZM8 6V3H16V6M2 11L12 14L22 11M12 12V16"/></svg>experience</button>
+      <button data-jump="cr-about"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 7A5 5 0 1 1 7 7 5 5 0 0 1 17 7ZM3 22V19Q3 15 12 15T21 19V22Z"/></svg>about me</button>
+    </nav>
+  </div>
+</section>
+<section id="cr-exams" data-sec="training">
+  <div data-build class="cr-sheet">
+    <div class="cr-title"><h3>training &amp; education<span>.</span></h3><a href="https://www.linkedin.com/in/simibharaj/details/certifications/" target="_blank" rel="noopener">credentials on linkedin</a></div>
+    <div class="cr-tickets">
+      <article>
+        <div><div class="cr-label">anthropic · ccdv-f</div>
+        <h4>claude certified developer<br>foundations</h4>
+        <div class="cr-status">passed · dec 2026</div>
+        <div class="cr-links"><button type="button" data-cert="ccdv-f">view badge</button><a href="https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10" target="_blank" rel="noopener">verify on credly</a></div></div>
+        <aside><img width="68" height="68" src="work/ccdv-f-badge.webp" alt="claude certified developer badge"><strong>926</strong><small>score</small></aside>
+      </article>
+      <article>
+        <div><div class="cr-label">microsoft · azure</div>
+        <h4>azure ai apps and agents developer associate</h4>
+        <div class="cr-status">passed · dec 2026</div>
         </div>
-      </div>
-      <div>
-        <div class="kick" data-build style="margin-bottom:6px">where i've worked</div>
-        <ul class="jobs" data-build>
-          <li><b>magentiq eye</b><span>marketing engineer</span></li>
-          <li><b>pfizer</b><span>hospital and branded sales</span></li>
-          <li><b>klara</b><span>practice management software</span></li>
-          <li><b>hospital pharmacy</b><span>sterile iv compounding</span></li>
-          <li><b>stem cell lab</b><span>wharton's jelly extraction</span></li>
-          <li><b>global ficcs</b><span>ultrasound programs in kenyan hospitals</span></li>
-        </ul>
-      </div>
+        <aside><svg viewBox="0 0 72 72" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="m36 3 30 16v34L36 69 6 53V19Z M7 19l29 17 29-17M36 36v32M21 11l30 17v18L36 54 21 46V28l30-17"/></svg><strong>AI-103</strong><small>exam</small></aside>
+      </article>
     </div>
-    <div class="btns" data-build style="margin-top:44px"><a class="btn solid" href="#hire">hire me →</a></div>
-  </section>
+    <div class="cr-learn">
+      <div><h4>mcgill university <small>2019</small></h4><p>b.sc. anatomy &amp; cell biology · minor in general science</p><p>i ran assays and contributed data to published hiv research at the mcgill aids centre.</p><p>computer science coursework in python and java</p></div>
+      <div><details><summary>anthropic academy <small>5 courses · oct 2026</small></summary><ul>
+      <li>building with the claude api</li><li>introduction to model context protocol</li><li>introduction to agent skills</li><li>claude code in action</li><li>ai fluency for small businesses</li></ul></details>
+      <p><b>openai certifications</b> · scope ai solutions</p>
+      <p><b>pmi</b> · project management professional (pmp) <em>in progress</em></p>
+      <p><b>clinical training</b> · advanced and basic life support (acls &amp; bls)</p><p><b>stem cell lab</b> · wharton’s jelly extraction</p></div>
+    </div>
+  </div>
+</section>
+<section id="cr-tools" data-sec="my stack">
+ <div data-build class="cr-sheet">
+   <div class="cr-title"><h3>my stack<span>.</span></h3><span class="cr-label" id="cr-size">56 entries · 10 groups</span></div>
+   <div class="cr-explorer">
+     <div class="cr-find"><label for="cr-query"><svg class="cr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 10A7 7 0 1 1 3 10 7 7 0 1 1 17 10ZM15 15 22 22"/></svg>find a tool or skill</label><input type="search" id="cr-query" placeholder="try python, mcp or figma" autocomplete="off" spellcheck="false"><button id="cr-reset" type="button">reset</button></div>
+     <div class="cr-browser">
+      <div class="cr-folders" role="group" aria-label="browse by category" id="cr-folders"></div>
+      <div class="cr-content">
+        <div class="cr-pick"><label for="cr-select">category</label><select id="cr-select"></select></div>
+        <div id="cr-results" aria-live="polite" aria-atomic="true"></div>
+        <div id="cr-items"></div>
+      </div>
+     </div>
+     <div class="cr-profiles"><b>my profiles</b><a href="https://github.com/simibharaj" target="_blank" rel="noopener">github</a><a href="https://aiimo.substack.com/" target="_blank" rel="noopener">substack</a><a href="https://www.linkedin.com/in/simibharaj/" target="_blank" rel="noopener">linkedin</a></div>
+     <div class="cr-affiliate"><b>elevenlabs partner links</b><a href="https://try.elevenlabs.io/simi-voice" target="_blank" rel="sponsored noopener">voice</a><a href="https://try.elevenlabs.io/simi-agents" target="_blank" rel="sponsored noopener">agents</a><span>i may earn a commission if you sign up through either link.</span></div>
+   </div>
+ </div>
+</section>
+<section data-sec="proof" id="cr-numbers">
+ <div data-build class="cr-sheet">
+  <div class="pc-top"><h3>10,754 prompts <span>in 80 days.</span></h3>
+   <div class="pc-fact"><b>14</b><span>pieces published, <br>including 8 interactive editions</span></div>
+  </div>
+  <div class="pc-board">
+   <div class="pc-bar"><span class="cr-label">sep 22 – dec 10, 2026</span><div class="cr-switch" role="group" aria-label="chart measure"><button id="pc-total" aria-pressed="true">running total</button><button id="pc-daily" aria-pressed="false">daily</button></div></div>
+   <div class="pc-field">
+    <svg role="img" id="pc-graph" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="pc-scan"><output id="pc-read" for="pc-range"></output><input id="pc-range" type="range" min="0" max="79" step="1" value="44" aria-label="explore prompts by date"></div>
+   </div>
+   <div class="pc-roll">
+    <div id="pc-picks" role="group" aria-label="five highlights from my newsletter"></div>
+    <div class="pc-piece" aria-live="polite"><div><span id="pc-date" class="cr-label"></span><h4 id="pc-project"></h4></div><p id="pc-copy"></p><a id="pc-link" target="_blank" rel="noopener">read the story ↗</a></div>
+   </div>
+  </div>
+  <p class="pc-note">i logged prompts on <b>79 of those 80 days.</b> my busiest week was october 25–31, with <b>1,718 prompts.</b></p>
+  <details class="pc-method"><summary>what’s included in these 80 days?</summary><p>i counted my messages in seven tools with dated records from september 22 through december 10, 2026, eastern time. i used chatgpt, claude, polar, codex, grok, gemini and claude code. i excluded ai replies and automated runs, and removed repeated records where i could identify them. polar includes manual dashboard activity only, dated by the start of each run. some exports have partial days.</p><p>the markers show publication dates for five of my 14 pieces. the prompt counts cover all my work across these tools. the eight interactive editions are included in the 14.</p><div id="pc-sources"><span>claude <b>4,475</b></span><span>chatgpt <b>3,154</b></span><span>polar <b>1,583</b></span><span>codex <b>714</b></span><span>grok <b>287</b></span><span>gemini <b>277</b></span><span>claude code <b>264</b></span></div></details>
+  <details class="pc-history"><summary>all-time ai usage &amp; outputs</summary>
+
+  <div class="cr-title"><h3>all-time totals<span>.</span></h3><span class="cr-label" id="cr-date">updated dec 13, 2026</span></div>
+  <div hidden><b data-live="hours" data-count="1600" data-suffix="+">1,600+</b><b data-live="prompts" data-count="37000" data-suffix="+">37,000+</b></div><div class="cr-report">
+   <div class="viz-strip">
+    <span><strong id="cr-prompts">37,121</strong> prompts</span>
+    <span><strong id="cr-hours">1,611</strong> estimated hours</span>
+    <span id="viz-days"><strong>713</strong> active days</span>
+    <span><strong id="viz-pace">52</strong> prompts per active day</span>
+   </div>
+   <p class="viz-coverage">i counted prompts from <b><span id="viz-tools">10</span> ai tools with prompt records</b> in my stack.</p>
+   <div class="viz-panel">
+    <div class="viz-toolbar"><div role="group" aria-label="explore my activity" id="viz-controls">
+     <button data-viz="mix" aria-pressed="true">by ai tool</button><button data-viz="made" aria-pressed="false">what i built</button>
+    </div><span id="viz-through">through dec 13, 2026</span></div>
+    <div id="viz-mix" hidden>
+     <div class="viz-wheel"><svg id="viz-ring" viewBox="0 0 320 320" aria-hidden="true"></svg><div id="viz-choice" aria-live="polite"></div></div>
+     <div class="viz-list"><div class="viz-tools"><span>select an ai tool</span><div class="cr-switch" role="group" aria-label="display values as"><button aria-pressed="true" id="cr-count">count</button><button aria-pressed="false" id="cr-share">share</button></div></div>
+      <div id="aiu" role="list" aria-describedby="cr-method"><div role="listitem"><span><i>chatgpt</i><small>since apr 2023</small></span><div class="cr-track"><div style="--pct:100.0000%"></div></div><b>23,304</b></div><div role="listitem"><span><i>claude</i><small>since feb 2026</small></span><div class="cr-track"><div style="--pct:22.3223%"></div></div><b>5,202</b></div><div role="listitem"><span><i>gemini</i><small>since jun 2025</small></span><div class="cr-track"><div style="--pct:14.2594%"></div></div><b>3,323</b></div><div role="listitem"><span><i>polar</i><small>since oct 2026</small></span><div class="cr-track"><div style="--pct:12.1009%"></div></div><b>2,820</b></div><div role="listitem"><span><i>codex</i><small>since oct 2026</small></span><div class="cr-track"><div style="--pct:3.0639%"></div></div><b>714</b></div><div role="listitem"><span><i>perplexity</i><small>since oct 2025</small></span><div class="cr-track"><div style="--pct:2.5661%"></div></div><b>598</b></div><div role="listitem"><span><i>google ai mode</i><small>since jun 2025</small></span><div class="cr-track"><div style="--pct:1.9567%"></div></div><b>456</b></div><div role="listitem"><span><i>grok</i><small>since nov 2026</small></span><div class="cr-track"><div style="--pct:1.4332%"></div></div><b>334</b></div><div role="listitem"><span><i>claude code</i><small>since sep 2026</small></span><div class="cr-track"><div style="--pct:1.1457%"></div></div><b>267</b></div><div role="listitem"><span><i>deepseek</i><small>since mar 2025</small></span><div class="cr-track"><div style="--pct:0.4420%"></div></div><b>103</b></div></div>
+     </div>
+    </div>
+    <div id="viz-made" hidden></div>
+   </div>
+   <details class="viz-method"><summary>how i counted</summary><p id="cr-method">i counted prompts i typed across my accounts and removed duplicates. ai replies and automated runs are excluded. an active day has at least one prompt.</p><p>i combined the prompt records into one timeline. gaps of 30 minutes or more start a new session. i counted the time from the first prompt to the last and added five minutes per session. each tool reflects its latest available export.</p><p id="viz-window"></p></details>
+   </div></details>
+  <details class="cr-more"><summary>business &amp; publishing</summary><div class="cr-totals"><div><b data-live="businesses" data-count="9">9</b><span>businesses started from scratch</span></div><div><b data-live="brands" data-count="15">15</b><span>brands i grew engagement for</span></div><div><b data-live="platforms" data-count="10">10</b><span>platforms i’ve grown them on</span></div><div><b data-count="250" data-suffix="+" data-live="subs">250+</b><span>newsletter subscribers</span></div></div></details>
+ </div>
+</section>
+<section data-sec="what i bring" id="cr-skills">
+ <div data-build class="cr-sheet">
+  <div class="cr-title"><h3>what i bring<span>.</span></h3><a href="#build">all projects</a></div>
+  <div class="bx-body">
+   <div class="bx-bio">
+    <div class="cr-label">founder · bella / healthcare business development</div>
+    <h4>what i know about selling<br><span>lives on in bella.</span></h4>
+    <p>i sold generics to hospital pharmacies remotely. in tampa, i walked into doctors’ offices to sell eliquis, nurtec odt, paxlovid and comirnaty. then i sold ai-assisted colonoscopy equipment to gastroenterology teams.</p>
+    <p>when a doctor says yes, i’m already thinking about who runs the schedule, who sets up the room and what could still get in the way. it took me years to know which question to ask next.</p>
+    <p>that’s the part of me i want to live on in bella. i’m putting my best sales instincts in one place, teaching her to take an account from research to handoff and testing her judgment end to end.</p>
+    <a href="https://gethealthcarebdr.com/" target="_blank" rel="noopener">meet bella</a>
+   </div>
+   <div class="bx-demo">
+    <div class="bx-caption">bella.exe <span>fictional examples</span></div>
+    <div class="bx-pad"><h5>what would you do next?</h5>
+    <div id="bx-pick" role="group" aria-label="choose a fictional sales situation">
+     <button aria-pressed="true" data-case="4">the doctor said yes</button><button aria-pressed="false" data-case="0">hospital shortage</button><button aria-pressed="false" data-case="1">prescription delayed</button><button aria-pressed="false" data-case="2">new device trial</button><button aria-pressed="false" data-case="3">busy front desk</button>
+    </div>
+    <div aria-live="polite" id="bx-change"></div></div>
+   </div>
+  </div>
+  <div class="bx-explain">
+   <details><summary>how i teach sales judgment</summary><p>i’ve sold to hospital pharmacy directors, physicians and practice teams. i also worked inside a hospital pharmacy. when i teach bella a sales situation, i start with what each person is responsible for and what a useful next step looks like to them.</p></details>
+   <details><summary>how i test bella end to end</summary><p>i write scenarios that follow an account from the first conversation to a handoff. then i change a detail. what if the physician is interested but the team can’t schedule an evaluation? i want bella’s next move to change, too.</p><a href="https://github.com/simibharaj/bella-reliability" target="_blank" rel="noopener">see my public tests</a></details>
+  </div>
+ </div>
+ <div data-build class="cr-sheet cr-skills bx-rest">
+  <div class="cr-story"><div class="cr-label">pfizer · field operations</div><h4>i built the dashboard i needed as a rep.</h4><p>every time i synced my ipad with veeva, i could see which physicians i’d reached. pfizer rolled the dashboard out across the u.s. branded sales force.</p><a href="https://simibharaj.me/rep-dashboard/">see the rep dashboard</a></div>
+  <div><details><summary>voice agents &amp; evaluation</summary><p>i built 17 voice agents in elevenlabs. i test how agents handle interruptions, phone menus and changes of plan.</p></details><details><summary>web design &amp; search</summary><p>i build sites for tampa businesses and check what customers actually find in search. <a href="#audit">see my audit</a></p></details>
+    <details><summary>python &amp; applied research</summary><p>i ran a diagnostic benchmark on gpt-5 and built a 3d case review. <a href="https://simibharaj.me/one-patient/">explore one patient</a></p></details>
+    <details><summary>interactive products</summary><p>in my <a href="robotics-lab/#/pick/explore">robotics lab</a> you can inspect a board and wire an arduino in the browser. i built it with react and three.js.</p></details></div>
+ </div>
+</section>
+<section id="cr-career" data-sec="experience">
+ <div data-build class="cr-sheet">
+  <div class="cr-title"><h3>where i've worked<span>.</span></h3><button id="cx-expand" aria-expanded="false">expand all</button></div>
+  <div class="cx-book" id="cx-book"><details><summary><small>2025–26</small><span><strong>magentiq eye</strong><em>medical device sales &amp; marketing engineering · contract</em></span><span>i revived a stalled sales pipeline for ai-assisted colonoscopy equipment and secured clinical evaluations.</span></summary><div><p>i owned the crm systems and mapped out who could move a trial forward. the physician made the clinical decision, the scheduler found the time, and the endoscopy team had to be ready for the install.</p><p>i trained an appointment setter on the steps for a 15-minute installation and a 14-day evaluation. that’s the kind of sales judgment i’m building into bella.</p></div></details>
+<details><summary><small>2019–25</small><span><strong>pfizer / hospira</strong><em>remote hospital sales · in-person branded sales</em></span><span>i covered 200+ hospital accounts, then about 400 providers in tampa. i averaged 111.2% of goal across six sales cycles.</span></summary><div><p><b>2022–25 · health &amp; sciences professional, tampa.</b> i grew eliquis sales and helped launch nurtec odt and pfizer’s covid portfolio, including paxlovid and comirnaty. i used prescribing patterns to plan visits, worked through specialty pharmacy and insurance barriers, and trained office staff on patient access programs.</p><p>i led software rollout and training for my team. the dashboard i built to track physician engagement reached the u.s. branded sales force. i received the star award in 2024.</p><p><b>2019–22 · associate hospital sales representative.</b> i sold a portfolio of about 400 generic sterile injectables remotely. during covid, i coordinated with wholesalers and distributors to find critical medications for hospital pharmacies facing shortages. i supervised a team stocking a navy hospital ship and received the red plate award in 2021.</p></div></details>
+<details><summary><small>2019</small><span><strong>klara</strong><em>business development representative · healthcare software</em></span><span>i booked 90 physician demos in july 2019.</span></summary><div><p>i prospected more than 100 practices a day for patient communication software and improved the way we tracked outreach in salesforce.</p></div></details>
+<details><summary><small>2019–21</small><span><strong>advocate health care</strong><em>inpatient pharmacy technician · part time</em></span><span>as an epic super user, i trained staff across the hospital.</span></summary><div><p>i compounded sterile iv medications and worked with pyxis dispensing cabinets. i started a restocking program and took on epic training beyond my weekend shifts.</p></div></details>
+<details><summary><small>2016</small><span><strong>lady davis institute</strong><em>mcgill aids centre · research intern</em></span><span>my lab work contributed to published research on hiv drug resistance.</span></summary><div><p>i ran assays and contributed data to a study of resistance to hiv integrase inhibitors published in <i>antimicrobial agents and chemotherapy</i>.</p></div></details>
+<details><summary><small>2008–19</small><span><strong>global ficcs</strong><em>program consultant &amp; technology liaison · seasonal volunteer</em></span><span>i helped get ultrasound equipment into hospitals in kenya.</span></summary><div><p>i worked on the logistics from packing and routing the equipment to coordinating with installation teams in nairobi.</p></div></details>
+</div>
+ </div>
+</section>
+<section id="cr-about" data-sec="about me">
+ <div data-build class="cr-sheet">
+  <div class="cr-title"><h3>about me<span>.</span></h3><button data-jump="cr-top">back to top</button></div>
+  <div class="cr-about"><div><div class="cr-label">hi, my name is simi.</div><h4>busy isn’t a personality.<br><span>i can fix that.</span></h4></div>
+  <div><p>i went from an hiv research lab to inpatient pharmacy, healthcare software, pharma and medical device sales. now i build agents to take on repetitive work so people have more time to follow their curiosity. bella is how i’m keeping the best of what i’ve learned alive.</p><a class="cr-hire" href="#hire">hire me</a></div></div>
+ </div>
+</section>
 </div>
 
 <!-- ================= HIRE ================= -->
@@ -1251,7 +1754,7 @@ var SITE='https://simibharaj.me/';
 /* each featured build: meta line, stats, tags, and the screens its window cycles through.
    a screen is either an image path or one of the built-in live mocks (call, mail, booked, steps, quote, res:NUM:label, audit, grid). */
 var FEATURED=[
- {t:'bella',meta:'2026 · solo build',d:'a healthcare outreach agent built from doing the job and training people to do it. she calls, follows up and books the demo.',st:[],tags:['voice agent','email sequences','healthcare'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
+ {t:'bella',meta:'2026 · founder',d:'i’m teaching bella, my self-driving healthcare bdr, what i learned in 7+ years of healthcare sales. from hospital generics to branded medicines and medical devices, i’m putting my best sales instincts into one product and testing it end to end.',st:[],tags:['healthcare sales','account planning','agent evaluation'],url:'https://gethealthcarebdr.com/',demo:'https://gethealthcarebdr.com/demo',screens:['work/bella-demo.webp','work/bella.webp','work/bella-demo-2.webp','work/bella-2.webp','work/bella-3.webp'],win:'gethealthcarebdr.com'},
  {t:'robotics lab',meta:'2026 · solo build',d:'a 3d electronics lab in your browser. explore, solder and wire a real arduino, all generated in code.',st:[],tags:['react','typescript','three.js','arduino'],url:'robotics-lab/#/pick/explore',screens:['work/robotics-lab.webp','work/robotics-lab-2.webp'],win:'simibharaj.me/robotics-lab'},
  {t:'one patient',meta:'2026 · solo build',d:'microsoft says its ai out-diagnoses doctors, so i ran their benchmark myself on gpt-5 and built a 3d body map of one case. tap an organ to see what the ai ordered and what it missed.',st:[],tags:['python','sdbench','three.js','healthcare ai'],url:'one-patient/',screens:['work/one-patient.webp'],win:'one patient · tap an organ'},
  {t:'ai delivery bootcamp',meta:'2026 · solo build',d:'a private exam-prep bootcamp for my certifications, grounded only in the official course material. it drills me on practice questions and timed exams and reads every lesson aloud in my own cloned voice. built for my claude exam, now running my azure and pmp prep.',st:[],tags:['exam prep','voice clone','claude · azure · pmp'],screens:['work/bootcamp.webp'],win:'ai delivery bootcamp · private'},
@@ -1293,12 +1796,12 @@ var ESSAYS=[
 var ROUTES=[
  {who:'hiring',files:['llms.txt','builds.json'],line:'see where i fit on your team.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i\'m hiring for an ai role. what has simi built, where would she fit on my team, and draft a short note i can send her.',
-  ans:'<p><b>what she\'s built.</b> bella, a healthcare voice agent that calls practices and books the demo, plus 130+ other builds including 72 sites for tampa businesses.</p><p><b>where she fits.</b> tidying and optimizing workflows, and putting ai in front of real people.</p><q>hi simi, we\'re hiring for [role] and your work on bella stood out. open to a call this week?</q>'},
+  ans:'<p><b>what she\'s built.</b> she founded bella, a self-driving healthcare bdr. pfizer adopted her veeva dashboard across its u.s. branded sales force.</p><p><b>where she fits.</b> tidying and optimizing workflows, and putting ai in front of real people.</p><q>hi simi, we\'re hiring for [role] and your work on bella stood out. open to a call this week?</q>'},
  {who:'founder',files:['llms.txt','builds.json'],line:'get your build scoped.',
   need:'an agent that books my demos',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built: {need}. what has simi shipped that\'s closest to my project, and draft a short message i can send her about it.',
   empty:'read simibharaj.me/llms.txt and simibharaj.me/builds.json. i need something built. ask me what it is first, then tell me what simi has shipped that\'s closest to it and draft a short message i can send her about it.',
-  ans:'<p><b>closest work.</b> bella for outreach and follow-up. imaging scout for sourcing, with a human yes before anything gets bought.</p><p><b>how she builds.</b> she learns the job first, then builds the agent around it.</p><q>hi simi, i\'m building [your product] and want a first version by [date]. could we talk?</q>'},
+  ans:'<p><b>closest work.</b> bella, a self-driving healthcare bdr built from her experience in hospital, pharmaceutical and medical device sales. imaging scout for sourcing, with a human yes before anything gets bought.</p><p><b>how she builds.</b> she learns the job first, then builds the agent around it.</p><q>hi simi, i\'m building [your product] and want a first version by [date]. could we talk?</q>'},
  {who:'learning ai',files:['llms.txt','writing.json'],line:'find where to start.',
   prompt:'read simibharaj.me/llms.txt and simibharaj.me/writing.json. i\'m trying to get better with ai. which of simi\'s essays and editions should i start with, and why?',
   ans:'<p><b>start here.</b> "my first shipped ai product." then play edition {newest}.</p><p><b>after that.</b> subscribe. one essay a week, written by someone building it.</p><q>read the newsletter → aiimo.substack.com</q>'},
@@ -1391,14 +1894,284 @@ var CERTS={
   addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   addEventListener('hashchange',close);
 })();
-/* prompts by platform. the live list is data/site.json "ai_usage" (from the AI Usage Metrics page); the markup above is the fallback */
-function aiuSet(a){var el=$('aiu');if(!el||!a||!Array.isArray(a.platforms))return;var M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],ym=function(d){var m=/^(\d{4})-(\d{2})/.exec(d||'');return m&&+m[2]>=1&&+m[2]<=12?M[+m[2]-1]+' '+m[1]:'';};var P=a.platforms.filter(function(p){return p&&typeof p.name==='string'&&p.name&&typeof p.prompts==='number'&&isFinite(p.prompts)&&p.prompts>0;});if(!P.length)return;el.innerHTML=P.map(function(p){var s=ym(p.since);return '<div><b>'+Math.floor(p.prompts).toLocaleString()+'</b><span><i>'+esc(p.name.toLowerCase())+'</i>'+(s?' · since '+s:'')+'</span></div>';}).join('');var u=ym(a.updated);if(u)document.querySelectorAll('[data-aiuupd]').forEach(function(k){k.textContent='prompts by platform · updated '+u;});}
+/*
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+/* Portfolio tools. Registry is embedded so an index-only patch is possible.
+   A structured site.json stack.groups overrides it. The legacy string lists do not. */
+var crStock={"groups":[{"group":"languages","items":[{"name":"python","url":"https://www.python.org/","logo":"logos/python.svg","monogram":null,"built_by_simi":false},{"name":"typescript","url":"https://www.typescriptlang.org/","logo":"logos/typescript.svg","monogram":null,"built_by_simi":false},{"name":"javascript","url":"https://developer.mozilla.org/en-US/docs/Web/JavaScript","logo":"logos/javascript.svg","monogram":null,"built_by_simi":false},{"name":"sql","url":null,"logo":null,"monogram":"sql","built_by_simi":false},{"name":"java","url":"https://dev.java/","logo":"logos/java.svg","monogram":null,"built_by_simi":false},{"name":"html","url":"https://developer.mozilla.org/en-US/docs/Web/HTML","logo":"logos/html5.svg","monogram":null,"built_by_simi":false},{"name":"css","url":"https://developer.mozilla.org/en-US/docs/Web/CSS","logo":"logos/css3.svg","monogram":null,"built_by_simi":false}]},{"group":"ai platforms","items":[{"name":"claude","url":"https://claude.ai/","logo":"logos/claude.svg","monogram":null,"built_by_simi":false},{"name":"chatgpt","url":"https://chatgpt.com/","logo":"logos/openai.svg","monogram":null,"built_by_simi":false},{"name":"gemini","url":"https://gemini.google.com/","logo":"logos/gemini-color.svg","monogram":null,"built_by_simi":false},{"name":"grok","url":"https://grok.com/","logo":"logos/grok.svg","monogram":null,"built_by_simi":false},{"name":"perplexity","url":"https://www.perplexity.ai/","logo":"logos/perplexity-color.svg","monogram":null,"built_by_simi":false},{"name":"deepseek","url":"https://www.deepseek.com/","logo":"logos/deepseek-color.svg","monogram":null,"built_by_simi":false},{"name":"google ai mode","url":"https://www.google.com/aimode","logo":"logos/google.svg","monogram":null,"built_by_simi":false},{"name":"polar","url":null,"logo":null,"monogram":"pl","built_by_simi":false},{"name":"azure ai","url":"https://azure.microsoft.com/en-us/products/ai-foundry","logo":"logos/azure.svg","monogram":null,"built_by_simi":false}]},{"group":"build","items":[{"name":"claude code","url":"https://claude.com/product/claude-code","logo":"logos/claudecode.svg","monogram":null,"built_by_simi":false},{"name":"codex","url":"https://openai.com/codex/","logo":"logos/codex-color.svg","monogram":null,"built_by_simi":false},{"name":"claude api","url":"https://claude.com/platform/api","logo":"logos/anthropic.svg","monogram":null,"built_by_simi":false},{"name":"github","url":"https://github.com/","logo":"logos/github.svg","monogram":null,"built_by_simi":false},{"name":"github actions","url":"https://github.com/features/actions","logo":"logos/githubactions.svg","monogram":null,"built_by_simi":false},{"name":"react","url":"https://react.dev/","logo":"logos/react.svg","monogram":null,"built_by_simi":false},{"name":"three.js","url":"https://threejs.org/","logo":"logos/threedotjs.svg","monogram":null,"built_by_simi":false},{"name":"arduino","url":"https://www.arduino.cc/","logo":"logos/arduino.svg","monogram":null,"built_by_simi":false},{"name":"playwright","url":"https://playwright.dev/","logo":"logos/playwright.svg","monogram":null,"built_by_simi":false}]},{"group":"agent architecture","items":[{"name":"mcp","url":"https://modelcontextprotocol.io/","logo":"logos/modelcontextprotocol.svg","monogram":null,"built_by_simi":false},{"name":"rag","url":null,"logo":null,"monogram":"rag","built_by_simi":false},{"name":"multi-agent systems","url":null,"logo":null,"monogram":"mas","built_by_simi":false},{"name":"agent harnesses","url":null,"logo":null,"monogram":"ah","built_by_simi":false},{"name":"context engineering","url":null,"logo":null,"monogram":"ce","built_by_simi":false},{"name":"tool calling","url":null,"logo":null,"monogram":"tc","built_by_simi":false},{"name":"structured outputs","url":null,"logo":null,"monogram":"so","built_by_simi":false},{"name":"human-in-the-loop approvals","url":null,"logo":null,"monogram":"hil","built_by_simi":false}]},{"group":"claude plugins i built","items":[{"name":"simi-operating-system","url":null,"logo":null,"monogram":"os","built_by_simi":true},{"name":"aiimo-weekly-edition","url":null,"logo":null,"monogram":"aw","built_by_simi":true},{"name":"aiimo-essay-covers","url":null,"logo":null,"monogram":"ac","built_by_simi":true},{"name":"simi-weekly-shorts","url":null,"logo":null,"monogram":"ws","built_by_simi":true},{"name":"selling-bella","url":null,"logo":null,"monogram":"sb","built_by_simi":true},{"name":"sales-council","url":null,"logo":null,"monogram":"sc","built_by_simi":true},{"name":"simi-visual-standard","url":null,"logo":null,"monogram":"vs","built_by_simi":true}]},{"group":"voice and calls","items":[{"name":"elevenlabs","url":"https://elevenlabs.io/","logo":"logos/elevenlabs.svg","monogram":null,"built_by_simi":false},{"name":"twilio","url":"https://www.twilio.com/","logo":"logos/twilio.svg","monogram":null,"built_by_simi":false}]},{"group":"data and analytics","items":[{"name":"databricks","url":"https://www.databricks.com/","logo":"logos/databricks.svg","monogram":null,"built_by_simi":false},{"name":"posthog","url":"https://posthog.com/","logo":"logos/posthog.svg","monogram":null,"built_by_simi":false},{"name":"sdbench","url":null,"logo":null,"monogram":"sdb","built_by_simi":false}]},{"group":"design and media","items":[{"name":"canva","url":"https://www.canva.com/","logo":"logos/canva.svg","monogram":null,"built_by_simi":false},{"name":"figma","url":"https://www.figma.com/","logo":"logos/figma.svg","monogram":null,"built_by_simi":false},{"name":"google flow","url":"https://flow.google.com/","logo":"logos/google.svg","monogram":null,"built_by_simi":false},{"name":"higgsfield","url":"https://higgsfield.ai/","logo":null,"monogram":"hf","built_by_simi":false},{"name":"envato","url":"https://elements.envato.com/","logo":"logos/envato.svg","monogram":null,"built_by_simi":false}]},{"group":"publish and grow","items":[{"name":"substack","url":"https://substack.com/","logo":"logos/substack.svg","monogram":null,"built_by_simi":false},{"name":"buffer","url":"https://buffer.com/","logo":"logos/buffer.svg","monogram":null,"built_by_simi":false},{"name":"linkedin","url":"https://www.linkedin.com/","logo":"logos/linkedin.svg","monogram":null,"built_by_simi":false},{"name":"github pages","url":"https://pages.github.com/","logo":"logos/github.svg","monogram":null,"built_by_simi":false}]},{"group":"workspace","items":[{"name":"notion","url":"https://www.notion.com/","logo":"logos/notion.svg","monogram":null,"built_by_simi":false},{"name":"google workspace","url":"https://workspace.google.com/","logo":"logos/google.svg","monogram":null,"built_by_simi":false}]}]}, crLogos={"logos/claudecode.svg":"<svg style=\"color:#D97757\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z\"/></svg>","logos/figma.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#0acf83\" d=\"M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0\"/><path fill=\"#a259ff\" d=\"M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0\"/><path fill=\"#f24e1e\" d=\"M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0\"/><path fill=\"#ff7262\" d=\"M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0\"/><path fill=\"#1abcfe\" d=\"M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0\"/></svg>","logos/claude.svg":"<svg style=\"color:#D97757\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/></svg>","logos/elevenlabs.svg":"<svg style=\"color:#000000\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z\"/></svg>","logos/threedotjs.svg":"<svg style=\"color:#141414\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z\"/></svg>","logos/javascript.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#F0DB4F\" d=\"M1.408 1.408h125.184v125.185H1.408z\"/><path fill=\"#323330\" d=\"M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z\"/></svg>","logos/github.svg":"<svg style=\"color:#181717\" style=\"color:#181717\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>","logos/githubactions.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#2088ff\" d=\"M26.666 0C11.97 0 0 11.97 0 26.666c0 12.87 9.181 23.651 21.334 26.13v37.87c0 11.77 9.68 21.334 21.332 21.334h.195c1.302 9.023 9.1 16 18.473 16C71.612 128 80 119.612 80 109.334s-8.388-18.668-18.666-18.668c-9.372 0-17.17 6.977-18.473 16h-.195c-8.737 0-16-7.152-16-16V63.779a18.514 18.514 0 0 0 13.24 5.555h2.955c1.303 9.023 9.1 16 18.473 16 9.372 0 17.169-6.977 18.47-16h11.057c1.303 9.023 9.1 16 18.473 16 10.278 0 18.666-8.39 18.666-18.668C128 56.388 119.612 48 109.334 48c-9.373 0-17.171 6.977-18.473 16H79.805c-1.301-9.023-9.098-16-18.471-16s-17.171 6.977-18.473 16h-2.955c-6.433 0-11.793-4.589-12.988-10.672 14.58-.136 26.416-12.05 26.416-26.662C53.334 11.97 41.362 0 26.666 0zm0 5.334A21.292 21.292 0 0 1 48 26.666 21.294 21.294 0 0 1 26.666 48 21.292 21.292 0 0 1 5.334 26.666 21.29 21.29 0 0 1 26.666 5.334zm-5.215 7.541C18.67 12.889 16 15.123 16 18.166v17.043c0 4.043 4.709 6.663 8.145 4.533l13.634-8.455c3.257-2.02 3.274-7.002.032-9.045l-13.635-8.59a5.024 5.024 0 0 0-2.725-.777zm-.117 5.291 13.635 8.588-13.635 8.455V18.166zm40 35.168a13.29 13.29 0 0 1 13.332 13.332A13.293 13.293 0 0 1 61.334 80 13.294 13.294 0 0 1 48 66.666a13.293 13.293 0 0 1 13.334-13.332zm48 0a13.29 13.29 0 0 1 13.332 13.332A13.293 13.293 0 0 1 109.334 80 13.294 13.294 0 0 1 96 66.666a13.293 13.293 0 0 1 13.334-13.332zm-42.568 6.951a2.667 2.667 0 0 0-1.887.78l-6.3 6.294-2.093-2.084a2.667 2.667 0 0 0-3.771.006 2.667 2.667 0 0 0 .008 3.772l3.974 3.96a2.667 2.667 0 0 0 3.766-.001l8.185-8.174a2.667 2.667 0 0 0 .002-3.772 2.667 2.667 0 0 0-1.884-.78zm48 0a2.667 2.667 0 0 0-1.887.78l-6.3 6.294-2.093-2.084a2.667 2.667 0 0 0-3.771.006 2.667 2.667 0 0 0 .008 3.772l3.974 3.96a2.667 2.667 0 0 0 3.766-.001l8.185-8.174a2.667 2.667 0 0 0 .002-3.772 2.667 2.667 0 0 0-1.884-.78zM61.334 96a13.293 13.293 0 0 1 13.332 13.334 13.29 13.29 0 0 1-13.332 13.332A13.293 13.293 0 0 1 48 109.334 13.294 13.294 0 0 1 61.334 96zM56 105.334c-2.193 0-4 1.807-4 4 0 2.195 1.808 4 4 4s4-1.805 4-4c0-2.193-1.807-4-4-4zm10.666 0c-2.193 0-4 1.807-4 4 0 2.195 1.808 4 4 4s4-1.805 4-4c0-2.193-1.807-4-4-4zM56 108c.75 0 1.334.585 1.334 1.334 0 .753-.583 1.332-1.334 1.332-.75 0-1.334-.58-1.334-1.332 0-.75.585-1.334 1.334-1.334zm10.666 0c.75 0 1.334.585 1.334 1.334 0 .753-.583 1.332-1.334 1.332-.75 0-1.332-.58-1.332-1.332 0-.75.583-1.334 1.332-1.334z\"/><path fill=\"#79b8ff\" d=\"M109.334 90.666c-9.383 0-17.188 6.993-18.477 16.031a2.667 2.667 0 0 0-.265-.011l-2.7.09a2.667 2.667 0 0 0-2.578 2.751 2.667 2.667 0 0 0 2.752 2.578l2.7-.087a2.667 2.667 0 0 0 .097-.006C92.17 121.029 99.965 128 109.334 128c10.278 0 18.666-8.388 18.666-18.666s-8.388-18.668-18.666-18.668zm0 5.334a13.293 13.293 0 0 1 13.332 13.334 13.29 13.29 0 0 1-13.332 13.332A13.293 13.293 0 0 1 96 109.334 13.294 13.294 0 0 1 109.334 96z\"/></svg>","logos/python.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><linearGradient id=\"brand-python-python-original-a\" gradientUnits=\"userSpaceOnUse\" x1=\"70.252\" y1=\"1237.476\" x2=\"170.659\" y2=\"1151.089\" gradientTransform=\"matrix(.563 0 0 -.568 -29.215 707.817)\"><stop offset=\"0\" stop-color=\"#5A9FD4\"/><stop offset=\"1\" stop-color=\"#306998\"/></linearGradient><linearGradient id=\"brand-python-python-original-b\" gradientUnits=\"userSpaceOnUse\" x1=\"209.474\" y1=\"1098.811\" x2=\"173.62\" y2=\"1149.537\" gradientTransform=\"matrix(.563 0 0 -.568 -29.215 707.817)\"><stop offset=\"0\" stop-color=\"#FFD43B\"/><stop offset=\"1\" stop-color=\"#FFE873\"/></linearGradient><path fill=\"url(#brand-python-python-original-a)\" d=\"M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z\" transform=\"translate(0 10.26)\"/><path fill=\"url(#brand-python-python-original-b)\" d=\"M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z\" transform=\"translate(0 10.26)\"/><radialGradient id=\"brand-python-python-original-c\" cx=\"1825.678\" cy=\"444.45\" r=\"26.743\" gradientTransform=\"matrix(0 -.24 -1.055 0 532.979 557.576)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#B8B8B8\" stop-opacity=\".498\"/><stop offset=\"1\" stop-color=\"#7F7F7F\" stop-opacity=\"0\"/></radialGradient><path opacity=\".444\" fill=\"url(#brand-python-python-original-c)\" d=\"M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z\"/></svg>","logos/databricks.svg":"<svg style=\"color:#FF3621\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z\"/></svg>","logos/envato.svg":"<svg style=\"color:#87E64B\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.156 0a2.7 2.7 0 0 0-1.886.8L4 11.253c-.382.42-.558.978-.453 1.57.176.945 1.116 1.571 2.06 1.399l5.54-1.13c.12-.025.183.136.082.204L5.088 17.23c-.769.487-1.119 1.36-.875 2.234.244 1.151 1.398 1.814 2.516 1.537l9.183-2.26a.11.11 0 0 1 .113.176l-1.433 1.77c-.383.487.244 1.15.77.767l4.716-3.877c.84-.697.281-2.062-.803-1.957l-.011-.004-6.047.65a.111.111 0 0 1-.08-.199l5.918-4.609c.382-.315.628-.801.523-1.326-.105-.803-.767-1.328-1.607-1.223l-6.43.942c-.112.015-.174-.128-.084-.2l6.375-4.867c1.256-.978 1.36-2.898.209-4.015A2.6 2.6 0 0 0 16.156 0M13.1 21.855a1.07 1.07 0 0 0-1.073 1.073A1.07 1.07 0 0 0 13.1 24a1.07 1.07 0 0 0 1.072-1.072 1.07 1.07 0 0 0-1.072-1.073\"/></svg>","logos/notion.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path d=\"m76.25.25 13.059.086c.246.191.445.316.656.41 2.367 1.07 4.933 1.836 7.066 3.258 6.184 4.11 12.223 8.441 18.258 12.77 2.805 2.007 5.57 4.097 8.156 6.37 1.922 1.688 2.785 4.083 2.79 6.637l-.005 80.371c-.003 1.121-.195 2.274-.507 3.352-1.418 4.914-4.563 8.277-9.512 9.59-2.61.691-5.367.906-8.074 1.129-4.223.351-8.461.523-12.692.777l-8.004.5-12.816.754-7.879.492-12.941.75-6.688.274c-.215.011-.414.312-.617.48-5.09 0-10.176 0-15.309-.082-.246-.195-.433-.352-.652-.414-3.102-.899-5.703-2.613-7.703-5.102-2.77-3.441-5.402-6.988-8.066-10.511-3.274-4.329-6.633-8.594-9.727-13.047a15.47 15.47 0 0 1-2.79-8.875 72122.4 72122.4 0 0 1 .009-71.211c0-.684.12-1.375.238-2.055C3.742 9.645 9.152 5.746 15.586 5.023c3.34-.375 6.703-.543 10.059-.765l8.87-.512 3.813-.25 11.5-.992 6.375-.5 10.559-.75 8.87-.524c.216-.015.415-.312.618-.48M25.945 114.184c.532.691 1.125 1.347 1.59 2.082 2.254 3.527 5.485 4.808 9.59 4.535l27.809-1.656 31.296-1.891 15.582-1.004c4.618-.371 6.848-2.867 6.938-7.5v-1l.035-75.863c.004-2.285-.785-3.883-2.613-5.16l-22.024-15.52c-3.543-2.578-7.304-3.781-11.66-3.437L57.824 9.594l-25.789 1.902-16.187 1.262c-3.27.3-5.297 2.3-5.883 5.508a13.868 13.868 0 0 0-.207 2.48l-.067 66.242c-.023 4.34 1.305 7.95 3.903 11.27l12.351 15.926zm0 0\" fill=\"#fff\"/><path d=\"m25.887 114.117-12.293-15.86c-2.598-3.32-3.926-6.929-3.903-11.269l.067-66.242c0-.828.062-1.668.207-2.48.586-3.207 2.613-5.207 5.883-5.508l16.187-1.262 25.79-1.902L82.488 7.77c4.356-.344 8.117.859 11.66 3.437 7.262 5.285 14.66 10.383 22.024 15.52 1.828 1.277 2.617 2.875 2.613 5.16l-.035 75.867v1c-.09 4.629-2.32 7.125-6.938 7.496-5.187.418-10.386.688-15.582 1.004l-31.296 1.89-27.809 1.657c-4.105.273-7.336-1.008-9.59-4.535-.465-.735-1.058-1.391-1.648-2.149m6.406-45.992v33.488l.008 6.246c.054 2.801 1.426 4.196 4.226 4.356.703.039 1.414.015 2.121-.028l23.442-1.382 44.765-2.559c2.79-.156 4.079-1.379 4.34-4.144.051-.497.035-1 .035-1.5l.004-64.477c0-.375.012-.75-.011-1.125-.168-2.566-1.27-3.613-3.82-3.477l-23.071 1.329a43791.29 43791.29 0 0 0-32.418 1.898l-16.207.973c-2.066.132-3 1.023-3.312 3.043a10.64 10.64 0 0 0-.098 1.617l-.004 25.742m57.172-52.727c-1.957-1.062-4.082-1.414-6.27-1.293-3.363.184-6.726.461-10.09.704l-47.949 3.484c-1.449.105-2.906.21-4.336.469-.48.086-1.086.57-1.234 1.008-.11.308.375.93.73 1.27.657.628 1.414 1.155 2.13 1.722 1.699 1.34 3.507 2.562 5.066 4.043 2.957 2.808 6.398 3.457 10.34 3.172l31.035-1.946 33.41-2.004c.305-.015.61-.109 1.281-.234-.613-.637-.969-1.125-1.433-1.469a233.798 233.798 0 0 0-4.957-3.562 697.555 697.555 0 0 0-7.723-5.364zm0 0\"/><path d=\"m32.293 68 .004-25.617c0-.54.016-1.086.098-1.617.312-2.02 1.246-2.91 3.312-3.043l16.207-.973 32.418-1.898 23.07-1.329c2.551-.136 3.653.914 3.82 3.477.024.375.012.75.012 1.125l-.004 64.477-.035 1.5c-.261 2.765-1.55 3.988-4.34 4.144l-44.765 2.559-23.442 1.382-2.12.028c-2.801-.16-4.173-1.555-4.227-4.352l-.008-6.25V68m45.766.066L65.191 48.461c-.449-.684-.89-.91-1.718-.82l-5.485.37-10.09.739c-2.48.227-3.98 2.559-3.293 4.977l5.344.457v43.293l-3.64 1.027c-1.614.476-2.305 1.836-1.762 3.574l12.308-.707 4.848-.398c2.09-.344 3.215-1.625 3.496-3.715l-6.73-1.535V63.16l.5.7 15.468 24.152a361.224 361.224 0 0 0 7.004 10.46c1.707 2.45 4.223 3.2 7.051 2.59 1.77-.378 3.469-1.097 5.203-1.656.903-.293 1.211-.832 1.207-1.844l-.03-44.5c0-2.601 0-2.601 2.573-3.12 2.602-.524 3.254-1.563 2.66-4.344l-15.55.945c-1.692.121-2.973 1.535-3.23 3.18-.126.793.038 1.23.987 1.285l4.708.52v30.179a7434.52 7434.52 0 0 0-8.961-13.637zM89.55 15.441a1122.8 1122.8 0 0 1 7.636 5.32 233.798 233.798 0 0 1 4.958 3.563c.464.344.82.832 1.433 1.469l-1.281.234-33.41 2.004-31.035 1.946c-3.942.285-7.383-.364-10.34-3.172-1.559-1.48-3.367-2.703-5.067-4.043-.715-.567-1.472-1.094-2.129-1.723-.355-.34-.84-.96-.73-1.27.148-.437.758-.921 1.234-1.007 1.43-.258 2.887-.364 4.336-.469l47.95-3.484 10.09-.704c2.187-.12 4.312.23 6.355 1.336zm0 0\" fill=\"#fff\"/><path d=\"m78.113 68.14 8.907 13.567v-30.18l-4.707-.52c-.95-.054-1.114-.491-.989-1.284.258-1.645 1.54-3.059 3.23-3.18l15.551-.945c.594 2.78-.058 3.82-2.66 4.343-2.574.516-2.574.516-2.574 3.121l.031 44.5c.004 1.012-.304 1.551-1.207 1.844l-5.203 1.656c-2.828.606-5.344-.14-7.05-2.59a366.671 366.671 0 0 1-7.004-10.46l-15.47-24.153c-.109-.172-.234-.332-.5-.699v32.563l6.731 1.535c-.281 2.09-1.406 3.37-3.496 3.715-1.594.261-3.23.3-4.848.398l-12.308.707c-.543-1.738.148-3.098 1.762-3.574l3.64-1.027V54.184l-5.344-.457c-.687-2.418.813-4.75 3.293-4.977 3.356-.313 6.727-.504 10.09-.738 1.828-.125 3.664-.172 5.485-.371.828-.09 1.27.136 1.718.82l12.922 19.68zm0 0\"/></svg>","logos/html5.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#E44D26\" d=\"M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z\"/><path fill=\"#F16529\" d=\"M64 116.8l36.378-10.086 8.559-95.878H64z\"/><path fill=\"#EBEBEB\" d=\"M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z\"/><path fill=\"#fff\" d=\"M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z\"/></svg>","logos/substack.svg":"<svg style=\"color:#FF6719\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z\"/></svg>","logos/modelcontextprotocol.svg":"<svg style=\"color:#000000\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245\"/></svg>","logos/google.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#fff\" d=\"M44.59 4.21a63.28 63.28 0 004.33 120.9 67.6 67.6 0 0032.36.35 57.13 57.13 0 0025.9-13.46 57.44 57.44 0 0016-26.26 74.33 74.33 0 001.61-33.58H65.27v24.69h34.47a29.72 29.72 0 01-12.66 19.52 36.16 36.16 0 01-13.93 5.5 41.29 41.29 0 01-15.1 0A37.16 37.16 0 0144 95.74a39.3 39.3 0 01-14.5-19.42 38.31 38.31 0 010-24.63 39.25 39.25 0 019.18-14.91A37.17 37.17 0 0176.13 27a34.28 34.28 0 0113.64 8q5.83-5.8 11.64-11.63c2-2.09 4.18-4.08 6.15-6.22A61.22 61.22 0 0087.2 4.59a64 64 0 00-42.61-.38z\"/><path fill=\"#e33629\" d=\"M44.59 4.21a64 64 0 0142.61.37 61.22 61.22 0 0120.35 12.62c-2 2.14-4.11 4.14-6.15 6.22Q95.58 29.23 89.77 35a34.28 34.28 0 00-13.64-8 37.17 37.17 0 00-37.46 9.74 39.25 39.25 0 00-9.18 14.91L8.76 35.6A63.53 63.53 0 0144.59 4.21z\"/><path fill=\"#f8bd00\" d=\"M3.26 51.5a62.93 62.93 0 015.5-15.9l20.73 16.09a38.31 38.31 0 000 24.63q-10.36 8-20.73 16.08a63.33 63.33 0 01-5.5-40.9z\"/><path fill=\"#587dbd\" d=\"M65.27 52.15h59.52a74.33 74.33 0 01-1.61 33.58 57.44 57.44 0 01-16 26.26c-6.69-5.22-13.41-10.4-20.1-15.62a29.72 29.72 0 0012.66-19.54H65.27c-.01-8.22 0-16.45 0-24.68z\"/><path fill=\"#319f43\" d=\"M8.75 92.4q10.37-8 20.73-16.08A39.3 39.3 0 0044 95.74a37.16 37.16 0 0014.08 6.08 41.29 41.29 0 0015.1 0 36.16 36.16 0 0013.93-5.5c6.69 5.22 13.41 10.4 20.1 15.62a57.13 57.13 0 01-25.9 13.47 67.6 67.6 0 01-32.36-.35 63 63 0 01-23-11.59A63.73 63.73 0 018.75 92.4z\"/></svg>","logos/typescript.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#fff\" d=\"M22.67 47h99.67v73.67H22.67z\"/><path data-name=\"original\" fill=\"#007acc\" d=\"M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z\"/></svg>","logos/anthropic.svg":"<svg style=\"color:#191919\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z\"/></svg>","logos/posthog.svg":"<svg style=\"color:#000000\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.854 14.5 5 9.647.854 5.5A.5.5 0 0 0 0 5.854V8.44a.5.5 0 0 0 .146.353L5 13.647l.147.146L9.854 18.5l.146.147v-.049c.065.03.134.049.207.049h2.586a.5.5 0 0 0 .353-.854L9.854 14.5zm0-5-4-4a.487.487 0 0 0-.409-.144.515.515 0 0 0-.356.21.493.493 0 0 0-.089.288V8.44a.5.5 0 0 0 .147.353l9 9a.5.5 0 0 0 .853-.354v-2.585a.5.5 0 0 0-.146-.354l-5-5zm1-4a.5.5 0 0 0-.854.354V8.44a.5.5 0 0 0 .147.353l4 4a.5.5 0 0 0 .853-.354V9.854a.5.5 0 0 0-.146-.354l-4-4zm12.647 11.515a3.863 3.863 0 0 1-2.232-1.1l-4.708-4.707a.5.5 0 0 0-.854.354v6.585a.5.5 0 0 0 .5.5H23.5a.5.5 0 0 0 .5-.5v-.6c0-.276-.225-.497-.499-.532zm-5.394.032a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zM.854 15.5a.5.5 0 0 0-.854.354v2.293a.5.5 0 0 0 .5.5h2.293c.222 0 .39-.135.462-.309a.493.493 0 0 0-.109-.545L.854 15.501zM5 14.647.854 10.5a.5.5 0 0 0-.854.353v2.586a.5.5 0 0 0 .146.353L4.854 18.5l.146.147h2.793a.5.5 0 0 0 .353-.854L5 14.647z\"/></svg>","logos/arduino.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g fill=\"#00979c\" fill-rule=\"evenodd\"><path d=\"M.3 66.5v-9.6c.2-.1.2-.3.2-.5 3-13.1 11.2-21 24.2-24.1 1.1-.3 2.3-.2 3.4-.6h6.4c.1.2.4.1.6.1 6.4.7 12.2 3 17.3 7 4.4 3.3 7.8 7.5 10.9 12 .4.6.6.6 1 0 1.8-2.6 3.7-5.1 5.9-7.4 5.3-5.7 11.7-9.7 19.5-11.1 1.1-.3 2.4-.2 3.5-.6h6.2c.1.2.3.1.5.1 1.9.2 3.7.6 5.5 1.1 13.4 3.9 22.9 16.2 22.1 30.1-.6 11.7-6.5 20.1-16.8 25.4-5.1 2.8-10.7 3.5-16.5 3.4-7.6-.1-14.2-2.7-19.9-7.7-4-3.5-7.1-7.7-10-12.1-.4-.6-.6-.5-1 .1-1.8 2.7-3.7 5.4-5.9 8-3.9 4.4-8.4 8-14 9.9-6.9 2.4-13.9 2.5-20.9.6-10.1-2.9-17-9.3-20.8-19.1-.6-1.6-.9-3.4-1.4-5zm31.8 14.7c5.7.2 10.6-1.7 14.8-5.6 4.3-4 7.4-9 10.5-13.9.1-.3.1-.5-.1-.8-2.6-4.1-5.3-8.2-8.9-11.6-6.9-6.6-15-8.8-24.1-5.9-7.5 2.5-12.3 7.8-13.4 15.8-1.1 7.5 1.8 13.5 7.8 18 4 2.9 8.5 4.1 13.4 4zm63.4 0c2.2 0 4.4-.1 6.5-.7 7.9-2.4 13.1-7.3 14.6-15.5 1.5-8.1-1.6-14.6-8.4-19.2-7.5-5.2-18.4-4.7-26 1-5.1 3.8-8.5 8.9-11.9 14.2-.2.3-.1.5 0 .8 2.7 4.3 5.4 8.6 8.9 12.3 4.4 4.7 9.7 7.4 16.3 7.1zm0 0\"/><path d=\"M32 58.5c3.2 0 6.5.1 9.7 0 .8 0 .9.2.9 1-.1.9-.1 1.8 0 2.7.1.8-.1 1-1 1H28.8c-2.2 0-4.4-.1-6.6 0-.7 0-.9-.2-.9-1 .1-.9.1-1.8 0-2.8 0-.7.2-.9.9-.9 3.2.1 6.5 0 9.8 0zm63-6.4c.8 0 1.6.1 2.3 0 .5 0 .7.2.7.7-.1 1.4 0 2.8-.1 4.2 0 .7.2.9.9.9 1.3-.1 2.7 0 4.1-.1.6 0 .8.1.8.8v4.6c0 .5-.2.7-.7.7-1.4-.1-2.8 0-4.3-.1-.6 0-.8.2-.8.8.1 1.4 0 2.8.1 4.2 0 .6-.2.9-.8.9-1.5-.1-3-.1-4.5 0-.6 0-.8-.2-.8-.8.1-1.5 0-2.9.1-4.4 0-.5-.2-.7-.7-.7-1.4.1-2.8 0-4.2.1-.8 0-.9-.3-.9-.9 0-1.4.1-2.8 0-4.2-.1-.8.3-1 1-1 1.4.1 2.7 0 4.1.1.5 0 .7-.2.7-.7-.1-1.4 0-2.9-.1-4.3 0-.6.2-.8.8-.8.8.1 1.5 0 2.3 0zm29.852-27.623c-.133.199-.18.265-.223.332-.242.363-.055 1.097-.664 1.086-.54-.012-.403-.684-.594-1.051-.05-.098-.11-.188-.277-.461 0 .504.008.789 0 1.078-.008.195.035.441-.274.457-.312.016-.293-.234-.297-.43-.007-.68-.007-1.355-.003-2.031 0-.23-.036-.496.324-.504.27-.004.504-.015.617.336.144.43.195.91.527 1.324.317-.402.371-.867.492-1.293.102-.347.317-.37.598-.37.356.003.34.253.344.488.004.68.004 1.355-.004 2.035-.004.191.023.445-.281.449-.305 0-.282-.242-.285-.442-.008-.289 0-.574 0-1.003zm-3.712-1.532c.087 0 .18-.015.262 0 .325.063.828-.187.934.2.144.543-.426.27-.668.386-.242.117-.195.332-.2.528-.011.468-.007.937-.007 1.406 0 .258-.05.473-.383.46-.305-.01-.293-.234-.293-.437a36.975 36.975 0 01-.004-1.316c.012-.375.016-.727-.523-.676-.188.016-.352-.039-.352-.277 0-.328.254-.262.442-.27.265-.012.527-.004.793-.004zm0 0\"/></g></svg>","logos/react.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g fill=\"#61DAFB\"><circle cx=\"64\" cy=\"64\" r=\"11.4\"/><path d=\"M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z\"/></g></svg>","logos/buffer.svg":"<svg style=\"color:#231F20\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M1.371 5.476L11.943 0l10.686 5.476-10.686 5.495zm3.36 4.81l7.212 3.547 7.288-3.547 3.398 1.655-10.686 5.202L1.371 11.94zm0 6.171l7.212 3.911 7.288-3.91 3.398 1.815L11.943 24 1.371 18.273z\"/></svg>","logos/java.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#0074BD\" d=\"M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z\"/><path fill=\"#EA2D2E\" d=\"M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z\"/><path fill=\"#0074BD\" d=\"M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z\"/><path fill=\"#EA2D2E\" d=\"M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z\"/><path fill=\"#0074BD\" d=\"M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z\"/></svg>","logos/css3.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#1572B6\" d=\"M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z\"/><path fill=\"#33A9DC\" d=\"M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z\"/><path fill=\"#fff\" d=\"M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z\"/><path fill=\"#EBEBEB\" d=\"M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z\"/><path fill=\"#fff\" d=\"M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z\"/><path fill=\"#EBEBEB\" d=\"M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z\"/></svg>","logos/openai.svg":"<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"></path></svg>","logos/gemini-color.svg":"<svg aria-hidden=\"true\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"#3186FF\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#brand-gemini-color-lobe-icons-gemini-0-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#brand-gemini-color-lobe-icons-gemini-1-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#brand-gemini-color-lobe-icons-gemini-2-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"brand-gemini-color-lobe-icons-gemini-0-_R_0_\" x1=\"7\" x2=\"11\" y1=\"15.5\" y2=\"12\"><stop stop-color=\"#08B962\"></stop><stop offset=\"1\" stop-color=\"#08B962\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"brand-gemini-color-lobe-icons-gemini-1-_R_0_\" x1=\"8\" x2=\"11.5\" y1=\"5.5\" y2=\"11\"><stop stop-color=\"#F94543\"></stop><stop offset=\"1\" stop-color=\"#F94543\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"brand-gemini-color-lobe-icons-gemini-2-_R_0_\" x1=\"3.5\" x2=\"17.5\" y1=\"13.5\" y2=\"12\"><stop stop-color=\"#FABC12\"></stop><stop offset=\".46\" stop-color=\"#FABC12\" stop-opacity=\"0\"></stop></linearGradient></defs></svg>","logos/grok.svg":"<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815\"></path></svg>","logos/perplexity-color.svg":"<svg aria-hidden=\"true\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z\" fill=\"#22B8CD\" fill-rule=\"nonzero\"></path></svg>","logos/deepseek-color.svg":"<svg aria-hidden=\"true\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z\" fill=\"#4D6BFE\"></path></svg>","logos/azure.svg":"<svg aria-hidden=\"true\" viewBox=\"0 0 128 128\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"brand-azure-azure-original-a\" x1=\"60.919\" y1=\"9.602\" x2=\"18.667\" y2=\"134.423\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#114A8B\"/><stop offset=\"1\" stop-color=\"#0669BC\"/></linearGradient><linearGradient id=\"brand-azure-azure-original-b\" x1=\"74.117\" y1=\"67.772\" x2=\"64.344\" y2=\"71.076\" gradientUnits=\"userSpaceOnUse\"><stop stop-opacity=\".3\"/><stop offset=\".071\" stop-opacity=\".2\"/><stop offset=\".321\" stop-opacity=\".1\"/><stop offset=\".623\" stop-opacity=\".05\"/><stop offset=\"1\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"brand-azure-azure-original-c\" x1=\"68.742\" y1=\"5.961\" x2=\"115.122\" y2=\"129.525\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#3CCBF4\"/><stop offset=\"1\" stop-color=\"#2892DF\"/></linearGradient></defs><path d=\"M46.09.002h40.685L44.541 125.137a6.485 6.485 0 01-6.146 4.413H6.733a6.482 6.482 0 01-5.262-2.699 6.474 6.474 0 01-.876-5.848L39.944 4.414A6.488 6.488 0 0146.09 0z\" fill=\"url(#brand-azure-azure-original-a)\" transform=\"translate(.587 4.468) scale(.91904)\"/><path d=\"M97.28 81.607H37.987a2.743 2.743 0 00-1.874 4.751l38.1 35.562a5.991 5.991 0 004.087 1.61h33.574z\" fill=\"#0078d4\"/><path d=\"M46.09.002A6.434 6.434 0 0039.93 4.5L.644 120.897a6.469 6.469 0 006.106 8.653h32.48a6.942 6.942 0 005.328-4.531l7.834-23.089 27.985 26.101a6.618 6.618 0 004.165 1.519h36.396l-15.963-45.616-46.533.011L86.922.002z\" fill=\"url(#brand-azure-azure-original-b)\" transform=\"translate(.587 4.468) scale(.91904)\"/><path d=\"M98.055 4.408A6.476 6.476 0 0091.917.002H46.575a6.478 6.478 0 016.137 4.406l39.35 116.594a6.476 6.476 0 01-6.137 8.55h45.344a6.48 6.48 0 006.136-8.55z\" fill=\"url(#brand-azure-azure-original-c)\" transform=\"translate(.587 4.468) scale(.91904)\"/></svg>","logos/codex-color.svg":"<svg aria-hidden=\"true\" height=\"1em\" style=\"flex:none;line-height:1\" viewBox=\"0 0 24 24\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z\" fill=\"#fff\"></path><path d=\"M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z\" fill=\"url(#brand-codex-color-lobe-icons-codex-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"brand-codex-color-lobe-icons-codex-_R_0_\" x1=\"12\" x2=\"12\" y1=\"3\" y2=\"21\"><stop stop-color=\"#B1A7FF\"></stop><stop offset=\".5\" stop-color=\"#7A9DFF\"></stop><stop offset=\"1\" stop-color=\"#3941FF\"></stop></linearGradient></defs></svg>","logos/playwright.svg":"<svg aria-hidden=\"true\" viewBox=\"0 0 128 128\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M43.662 70.898c-4.124 1.17-6.829 3.222-8.611 5.272 1.707-1.494 3.993-2.865 7.077-3.739 3.155-.894 5.846-.888 8.069-.459v-1.739c-1.897-.173-4.072-.035-6.536.664ZM34.863 56.28l-15.314 4.035s.279.394.796.92l12.984-3.421s-.184 2.371-1.782 4.492c3.022-2.287 3.316-6.025 3.316-6.025Zm12.819 35.991C26.131 98.076 14.729 73.1 11.277 60.137 9.682 54.153 8.986 49.621 8.8 46.697a4.955 4.955 0 0 1 .011-.794c-1.118.068-1.653.649-1.544 2.328.186 2.923.882 7.454 2.477 13.44 3.45 12.961 14.854 37.937 36.405 32.132 4.691-1.264 8.215-3.565 10.86-6.504-2.438 2.202-5.49 3.937-9.327 4.972Zm4.05-51.276v1.534h8.453c-.173-.543-.348-1.032-.522-1.534h-7.932Z\" fill=\"#2D4552\"/><path d=\"M62.074 53.627c3.802 1.08 5.812 3.745 6.875 6.104l4.239 1.204s-.578-8.255-8.045-10.376c-6.985-1.985-11.284 3.881-11.807 4.64 2.032-1.448 4.999-2.633 8.738-1.572Zm33.741 6.142c-6.992-1.994-11.289 3.884-11.804 4.633 2.034-1.446 4.999-2.632 8.737-1.566 3.796 1.081 5.804 3.743 6.87 6.104l4.245 1.208s-.588-8.257-8.048-10.379Zm-4.211 21.766-35.261-9.858s.382 1.935 1.846 4.441l29.688 8.3c2.444-1.414 3.726-2.883 3.726-2.883Zm-24.446 21.218c-27.92-7.485-24.544-43.059-20.027-59.916 1.86-6.947 3.772-12.11 5.358-15.572-.946-.195-1.73.304-2.504 1.878-1.684 3.415-3.837 8.976-5.921 16.76-4.516 16.857-7.892 52.429 20.027 59.914 13.159 3.525 23.411-1.833 31.053-10.247-7.254 6.57-16.515 10.253-27.986 7.182Z\" fill=\"#2D4552\"/><path d=\"M51.732 83.935v-7.179l-19.945 5.656s1.474-8.563 11.876-11.514c3.155-.894 5.846-.888 8.069-.459V40.995h9.987c-1.087-3.36-2.139-5.947-3.023-7.744-1.461-2.975-2.96-1.003-6.361 1.842-2.396 2.001-8.45 6.271-17.561 8.726-9.111 2.457-16.476 1.805-19.55 1.273-4.357-.752-6.636-1.708-6.422 1.605.186 2.923.882 7.455 2.477 13.44 3.45 12.962 14.854 37.937 36.405 32.132 5.629-1.517 9.603-4.515 12.357-8.336h-8.309v.002Zm-32.185-23.62 15.316-4.035s-.446 5.892-6.188 7.405c-5.743 1.512-9.128-3.371-9.128-3.371Z\" fill=\"#E2574C\"/><path d=\"M109.372 41.336c-3.981.698-13.532 1.567-25.336-1.596-11.807-3.162-19.64-8.692-22.744-11.292-4.4-3.685-6.335-6.246-8.24-2.372-1.684 3.417-3.837 8.977-5.921 16.762-4.516 16.857-7.892 52.429 20.027 59.914 27.912 7.479 42.772-25.017 47.289-41.875 2.084-7.783 2.998-13.676 3.25-17.476.287-4.305-2.67-3.055-8.324-2.064ZM53.28 55.282s4.4-6.843 11.862-4.722c7.467 2.121 8.045 10.376 8.045 10.376L53.28 55.282Zm18.215 30.706c-13.125-3.845-15.15-14.311-15.15-14.311l35.259 9.858c0-.002-7.117 8.25-20.109 4.453Zm12.466-21.51s4.394-6.838 11.854-4.711c7.46 2.124 8.048 10.379 8.048 10.379l-19.902-5.668Z\" fill=\"#2EAD33\"/><path d=\"M44.762 78.733 31.787 82.41s1.41-8.029 10.968-11.212l-7.347-27.573-.635.193c-9.111 2.457-16.476 1.805-19.55 1.273-4.357-.751-6.636-1.708-6.422 1.606.186 2.923.882 7.454 2.477 13.44 3.45 12.961 14.854 37.937 36.405 32.132l.635-.199-3.555-13.337ZM19.548 60.315l15.316-4.035s-.446 5.892-6.188 7.405c-5.743 1.512-9.128-3.371-9.128-3.371Z\" fill=\"#D65348\"/><path d=\"m72.086 86.132-.594-.144c-13.125-3.844-15.15-14.311-15.15-14.311l18.182 5.082L84.15 39.77l-.116-.031c-11.807-3.162-19.64-8.692-22.744-11.292-4.4-3.685-6.335-6.246-8.24-2.372-1.682 3.417-3.836 8.977-5.92 16.762-4.516 16.857-7.892 52.429 20.027 59.914l.572.129 4.357-16.748Zm-18.807-30.85s4.4-6.843 11.862-4.722c7.467 2.121 8.045 10.376 8.045 10.376l-19.907-5.654Z\" fill=\"#1D8D22\"/><path d=\"m45.423 78.544-3.48.988c.822 4.634 2.271 9.082 4.545 13.011.396-.087.788-.163 1.192-.273a25.224 25.224 0 0 0 2.98-1.023c-2.541-3.771-4.222-8.114-5.237-12.702Zm-1.359-32.64c-1.788 6.674-3.388 16.28-2.948 25.915a20.061 20.061 0 0 1 2.546-.923l.644-.144c-.785-10.292.912-20.78 2.825-27.915a139.404 139.404 0 0 1 1.455-5.05 45.171 45.171 0 0 1-2.578 1.53 132.234 132.234 0 0 0-1.944 6.587Z\" fill=\"#C04B41\"/></svg>","logos/twilio.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#f22f46\" d=\"M48 92.309c16.41 0 16.41-24.618 0-24.618S31.59 92.31 48 92.31Zm0-32c16.41 0 16.41-24.618 0-24.618S31.59 60.31 48 60.31Zm32 32c16.41 0 16.41-24.618 0-24.618S63.59 92.31 80 92.31Zm0-32c16.41 0 16.41-24.618 0-24.618S63.59 60.31 80 60.31ZM64 0c34.664 0 64 29.336 64 64s-29.336 64-64 64S0 98.664 0 64 29.336 0 64 0Zm0 17.23c-25.758 0-46.77 20.286-46.77 45.91 0 25.626 21.012 47.63 46.77 47.63 25.758 0 46.77-22.004 46.77-47.63 0-25.624-21.012-45.91-46.77-45.91Zm0 0\"/></svg>","logos/canva.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><g fill=\"#00c4cc\"><path d=\"M59.39.152c-.484.051-1.995.23-3.328.387-5.374.613-11.468 2.227-16.816 4.48C19.891 13.106 5.324 30.849 1.305 51.2.359 56.04.129 58.418.129 64c0 7.195.715 12.16 2.61 18.434 6.195 20.53 22.323 36.632 42.906 42.851 6.195 1.871 11.187 2.586 18.355 2.586 7.195 0 12.16-.715 18.434-2.61 20.53-6.195 36.632-22.323 42.851-42.906 1.871-6.195 2.586-11.187 2.586-18.355 0-3.047-.152-6.527-.332-7.809-2.074-14.796-8.168-27.238-18.328-37.402C99.07 8.703 86.68 2.586 72.19.512c-1.996-.282-11.238-.54-12.8-.36zm-20.863 40.32c1.36.41 1.996.794 2.918 1.715 1.793 1.82 2.203 2.817 2.203 5.555 0 2.051-.078 2.434-.691 3.508-1.18 1.996-3.918 3.84-5.812 3.89-1.333.028-1.278-.562.18-2.097 1.945-2.023 2.226-2.79 2.226-5.813-.024-2.917-.383-3.914-1.739-4.734-1.128-.691-2.355-.64-4.148.203-4.66 2.23-9.703 9.653-11.672 17.258-2.613 10.137 2.02 18.25 9.649 16.867 2.226-.41 6.425-2.558 8.246-4.25 1.508-1.379 1.508-1.406 1.66-3.12.336-3.587 2.867-7.169 6.25-8.833 1.558-.77 1.945-.844 4.043-.844 1.996 0 2.457.102 3.43.637 3.097 1.77 2.457 5.89-.895 5.89-1.945 0-2.945-1-1.535-1.534 1.383-.512.867-2.434-.742-2.868-1.895-.488-4.047.793-5.403 3.25-1.64 2.97-1.715 6.504-.156 8.114 1.512 1.613 3.406.336 4.867-3.329.766-1.867 1.867-2.867 3.149-2.867 1.125 0 1.332.692.843 2.793-.718 3.25-.23 4.094 1.793 3.098.664-.309 1.766-1.023 2.43-1.535l1.254-1 .848-4.43c.922-4.965 1.277-5.633 3.172-5.988 1.82-.336 2.23.562 1.562 3.402l-.36 1.59 1.333-1.36c3.148-3.226 7.015-4.812 8.347-3.48.715.715.637 1.613-.386 4.785-.485 1.512-1.153 3.895-1.457 5.25-.461 2.047-.489 2.535-.23 2.868.82.972 3.327-.028 5.554-2.204l1.305-1.277.156-2.844c.152-3.277.457-4.453 1.328-5.504.82-.972 2.305-1.687 3.098-1.484.793.207.793.973.078 3.227-1 3.097-.895 10.238.129 10.238.41 0 2.507-2.2 3.84-4.043l.996-1.36-.793-.816c-1.383-1.46-1.715-2.406-1.715-4.789 0-1.738.129-2.379.562-3.227.719-1.328 1.844-2.3 3.176-2.687 1.406-.434 3.148.281 3.863 1.562.719 1.305.54 4.223-.383 6.223l-.664 1.457h.895c1.23 0 1.715-.305 3.918-2.379 1.152-1.101 2.484-2.05 3.48-2.511 3.918-1.84 8.528-.895 9.293 1.921.64 2.254-.765 3.84-3.226 3.66-1.766-.128-2.098-.59-1.074-1.456 1.843-1.54 0-3.508-2.637-2.793-1.434.386-3.047 1.996-3.89 3.867-1.692 3.738-.794 8.14 1.636 8.14.973 0 2.691-1.921 3.355-3.789.793-2.152 2.457-3.507 3.711-3.02.692.255.743.946.309 3.122-.488 2.383-.563 4.61-.18 5.633.153.382.614 1.101 1.051 1.586.816.921.844 1.254.152 1.691-.332.23-.77.129-1.843-.46-1.485-.77-2.766-2.153-3.227-3.458l-.281-.766-1.024.766c-.59.41-1.511.871-2.047 1.023-2.125.563-4.738-.894-5.964-3.351-.489-.95-.641-3.738-.282-4.813.204-.59.204-.59-.617-.18-.433.231-1.355.485-2.07.563-1.18.13-1.36.258-2.535 1.742-1.664 2.07-4.61 4.864-5.813 5.454-2.558 1.277-3.402.918-4.07-1.72l-.461-1.765-1.102.973c-1.406 1.23-4.222 2.715-5.836 3.074-1.535.332-3.175-.156-3.84-1.18-.995-1.535-.663-4.785.922-9.164 1.176-3.25.333-3.3-2.636-.203-2.203 2.328-3.149 3.992-3.762 6.578-.64 2.688-1.41 3.66-3.148 4.07-1.051.231-1.54-.41-1.332-1.816l.152-1.129-.973.668c-1.383.946-3.125 1.817-4.328 2.149-1.203.332-2.789-.024-3.172-.692-.691-1.175-.691-1.175-1.765-.332-2.332 1.895-5.66 1.356-7.348-1.152l-.54-.793-1.687 1.562c-4.867 4.454-10.957 6.45-15.464 5.067-5.735-1.738-8.907-6.656-8.856-13.746.024-7.117 3.172-14.617 8.473-20.172 2.996-3.125 5.812-4.969 8.68-5.66 2.07-.512 3.328-.485 5.296.129zm0 0\"/><path d=\"M90.418 58.676c-.563.562-.356 2.816.36 4.25.359.742.742 1.332.87 1.332.102 0 .332-.59.512-1.309.64-2.66-.512-5.504-1.742-4.273zm0 0\"/></g></svg>","logos/linkedin.svg":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#0076b2\" d=\"M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3z\"/><path fill=\"#fff\" d=\"M21.06 48.73h18.11V107H21.06zm9.06-29a10.5 10.5 0 11-10.5 10.49 10.5 10.5 0 0110.5-10.49M50.53 48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75v32H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53z\"/></svg>"}, crFolder="<svg class=\"cr-glyph\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 6V4H10L13 7H22V20H2ZM2 10H22\"/></svg>", crGroup='all', crShare=false, crUsage;
+var crNotes={
+'claude plugins i built':'i built these plugins for my own work. the names are here, the code is private.',
+'agent architecture':'how i connect agents to tools and decide where a person needs to step in.',
+'voice and calls':'i use elevenlabs for bella’s voice.',
+'build':'my robotics lab runs in the browser with react and three.js.',
+'data and analytics':'i use posthog to see where people drop off.',
+'languages':'i studied python and java.'
+};
+function crNum(n){return n.toLocaleString('en-US');}
+function crDate(d,full){
+ var t=new Date(String(d)+'T00:00:00Z');
+ return Number.isFinite(+t)?t.toLocaleDateString('en-US',{month:'short',day:full?'numeric':undefined,year:'numeric',timeZone:'UTC'}).toLowerCase():'';
+}
+var historySet={"updated":"2026-12-13","prompts":37121,"prompts_display":37000,"hours":1611,"hours_display":1600,"hours_is_estimate":true,"ai_tools":10,"active_days":713,"since":"2023-04-18","platforms":[{"name":"ChatGPT","prompts":23304,"since":"2023-04-18"},{"name":"Claude","prompts":5202,"since":"2026-02-26"},{"name":"Gemini","prompts":3323,"since":"2025-06-28"},{"name":"Polar","prompts":2820,"since":"2026-10-23"},{"name":"Codex","prompts":714,"since":"2026-10-06"},{"name":"Perplexity","prompts":598,"since":"2025-10-27"},{"name":"Google AI Mode","prompts":456,"since":"2025-06-10"},{"name":"Grok","prompts":334,"since":"2026-11-28"},{"name":"Claude Code","prompts":267,"since":"2026-09-21"},{"name":"DeepSeek","prompts":103,"since":"2025-03-13"}],"prompts_by_year":{"2023":37,"2024":860,"2025":12226,"2026":23998},"hours_by_year":{"2023":2,"2024":29,"2025":543,"2026":1038},"built":{"elevenlabs_agents":17,"flow_videos":65,"flow_images":616,"github_repos":24,"polar_workflows":86}},statView='mix',selectedTool=0;
+function press(id,yes){$(id).setAttribute('aria-pressed',String(yes))}
+function activateViz(which){
+ statView=which;
+ document.querySelectorAll('#viz-controls button').forEach(function(b){
+  var on=b.dataset.viz===which;b.setAttribute('aria-pressed',String(on));$('viz-'+b.dataset.viz).hidden=!on;
+ });
+ $('viz-through').textContent='through '+crDate(which==='mix'?crUsage.updated:historySet.updated,true);
+ if(typeof GRID==='number')gridSoon();
+}
+var pcData={"start":"2026-09-22","end":"2026-12-10","daily":[70,101,27,41,78,29,37,7,46,46,17,53,85,151,140,99,87,200,151,124,97,63,113,76,30,68,57,111,126,229,133,166,98,218,219,150,248,319,409,155,86,169,252,219,377,29,0,203,329,156,211,179,14,66,32,175,123,66,188,208,30,55,41,128,57,78,139,119,363,84,260,17,320,323,12,33,164,145,285,345],"tools":{"ChatGPT":3154,"Claude":4475,"Grok":287,"Codex":714,"Claude Code":264,"Gemini":277,"Polar":1583},"events":[{"i":3,"tag":"audit","short":"AI AUDIT","title":"i counted my prompts.","copy":"i hit a usage limit mid-build, so i pulled my account histories and started measuring how i actually use ai.","cta":"read the audit","url":"https://aiimo.substack.com/p/apparently-im-tokenmaxxing"},{"i":29,"tag":"issue 01","short":"ISSUE 01","title":"my first interactive issue","copy":"i turned a newsletter into a menu. readers picked what to learn and tried an ai skill with each course.","cta":"try issue 01","url":"https://simibharaj.github.io/aiimo/01/"},{"i":44,"tag":"bella","short":"BELLA","title":"i introduced bella.","copy":"seven years in healthcare sales taught me when to push, when to listen and when to call back. i’m teaching bella that judgment.","cta":"read about bella","url":"https://simibharaj.github.io/aiimo/03/"},{"i":58,"tag":"game","short":"GAME THEORY","title":"game theory, playable.","copy":"i gave readers six rounds against a program from 1980 to see if they could figure out its strategy.","cta":"play six rounds","url":"https://simibharaj.github.io/aiimo/05/"},{"i":78,"tag":"evals","short":"AGENT TESTS","title":"did the agent do it?","copy":"seven agents tell you they finished the job. can you catch the ones that passed the test without doing the work?","cta":"try the test","url":"https://simibharaj.github.io/aiimo/08/"}]},pcActive=2,pcMode='total',pcCursor=44,pcSlim=false;
+var pcDays=pcData.daily,pcSum=pcDays.reduce(function(out,n){out.push(n+(out[out.length-1]||0));return out},[]);
+function pcDate(i){
+ return new Date(Date.UTC(2026,8,22+i)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).toLowerCase();
+}
+function pcDraw(){
+ var slim=matchMedia('(max-width: 640px)').matches;
+ pcSlim=slim;
+ var w=slim?340:1180,h=slim?238:356,top=slim?31:54,bottom=h-(slim?28:34),x0=slim?33:62,x1=w-(slim?16:34),daily=pcMode==='daily',cap=daily?450:11000;
+ function X(i){return +(x0+(x1-x0)*i/79).toFixed(2)}
+ function Y(v){return +(bottom-v*(bottom-top)/cap).toFixed(2)}
+ var pts=(daily?pcDays:pcSum).map(function(v,i){return [X(i),Y(v)]});
+ var ink='#141414',paper='#fffefb',hot='#ff4f9a',lime='#c6f432';
+ function line(x,y,a,b,col,width,dash){return '<path d="M'+x+' '+y+'L'+a+' '+b+'" fill="none" stroke="'+col+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="4 5"':'')+'/>'}
+ function label(s,x,y,size,anchor,color,weight){return '<text x="'+x+'" y="'+y+'" font-family="JetBrains Mono,Menlo,monospace" font-weight="'+(weight||500)+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+(color||ink)+'">'+s+'</text>'}
+ var out='<defs><pattern id="pc-print" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r=".95" fill="#141414" opacity=".23"/></pattern></defs>';
+ var ticks=slim?[0,23,47,79]:[0,9,23,40,54,70,79];
+ ticks.forEach(function(i,k){
+  out+=line(X(i),top-5,X(i),bottom,'#d6d5ce',1,true)+label(pcDate(i).toUpperCase(),X(i),bottom+(slim?19:25),slim?9.3:14,k===ticks.length-1?'end':'middle')
+ });
+ (daily?[0,100,200,300,400]:[0,2500,5000,7500,10000]).forEach(function(v){
+  out+=line(x0,Y(v),x1,Y(v),'#c9c8c0',1,true)+label(v>=1000?v/1000+'k':v,x0-(slim?5:10),Y(v)+4,slim?9.5:14,'end')
+ });
+ if(!daily){
+  var edge='M'+pts.join(' L'),area=edge+' L'+x1+' '+bottom+' H'+x0+'Z';
+  out+='<path fill="'+hot+'" d="'+area+'"/><path fill="url(#pc-print)" d="'+area+'"/>';
+  for(var j=1;j<12;j++){
+   out+='<path d="M'+pts.map(function(p){return p[0]+','+(p[1]+(bottom-p[1])*j/12).toFixed(1)}).join(' L')+'" stroke="#fff" opacity=".64" fill="none" stroke-width="'+(slim?.68:1.3)+'"/>';
+  }
+  pts.forEach(function(p,i){if(i%(slim?5:2)===0)out+=line(p[0],p[1],p[0]-(p[0]-x0)*.055,bottom,'#ffb8d7',slim?.6:1)});
+  out+='<path d="'+edge+'" fill="none" stroke="'+ink+'" stroke-width="'+(slim?2.6:4.4)+'" stroke-linejoin="round"/>';
+ }else{
+  var bw=(x1-x0)/79*.82;
+  pts.forEach(function(p,i){out+='<rect x="'+(p[0]-bw/2)+'" y="'+p[1]+'" width="'+bw+'" height="'+(bottom-p[1])+'" fill="'+(i>=33&&i<=39?lime:hot)+'" stroke="'+ink+'" stroke-width="'+(slim?.55:1)+'"/>'});
+ }
+ out+=line(x0,bottom,x1,bottom,ink,1.8);
+ if(!slim){
+  out+=label(daily?'BEST 7 DAYS  /  OCT 25–31':'CUMULATIVE PROMPTS',x0,30,14,'start',ink,700);
+  if(daily)out+=label('1,718 PROMPTS',X(36),31,15,'middle',ink,700);
+ }
+ if(!daily)pcData.events.forEach(function(m,i){
+  var p=pts[m.i],r=slim?9:10,active=i===pcActive,dx=i===4?-1:1;
+  var ty=slim?p[1]:p[1]-(i===4?34:55),xx=slim?p[0]:p[0]+dx*12;
+  var wid=m.short.length*9.1+25,xx0=xx-(dx===1?0:wid);
+  out+='<g data-point="'+i+'" style="cursor:pointer">';
+  if(!slim)out+=line(p[0],p[1],p[0],ty,ink,2)+line(p[0],ty,xx,ty,ink,2)+'<rect x="'+xx0+'" y="'+(ty-15)+'" width="'+wid+'" height="30" rx="3" stroke="'+ink+'" stroke-width="1.8" fill="'+(active?lime:paper)+'"/>'+label(m.short,xx0+wid/2,ty+5,15,'middle',ink,700);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(active?r+3:r)+'" stroke="'+ink+'" stroke-width="2" fill="'+(active?lime:paper)+'"/>'+label(i+1,p[0],p[1]+4,slim?10:12,'middle',ink,700)+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="transparent"/></g>';
+ });
+ var root=$('pc-graph');
+ root.setAttribute('viewBox','0 0 '+w+' '+h);
+ root.innerHTML=out+'<g id="pc-guide" pointer-events="none"><path stroke="#111" stroke-dasharray="3 4" stroke-width="1.4"/><circle fill="#141414" stroke="#fff" stroke-width="1.5" r="5"/></g>';
+ root.setAttribute('aria-label',daily?'daily prompts, highlighting october 25 to 31, the busiest seven days':'cumulative prompts, with five publication dates marked');
+ root.__bounds={x0:x0,x1:x1,w:w,pts:pts,b:bottom};
+ press('pc-total',!daily);press('pc-daily',daily);
+ pcRead(pcCursor)
+}
+function pcRead(i){
+ pcCursor=i;
+ var p=$('pc-graph').__bounds,xy=p.pts[i],g=$('pc-guide');
+ g.setAttribute('visibility',pcMode==='total'&&pcData.events.some(function(v){return v.i===i})?'hidden':'visible');
+ g.firstChild.setAttribute('d','M'+xy[0]+' '+xy[1]+'V'+p.b);
+ g.lastChild.setAttribute('cx',xy[0]);g.lastChild.setAttribute('cy',xy[1]);
+ $('pc-range').value=i;
+ $('pc-range').setAttribute('aria-valuetext',pcDate(i)+', '+pcDays[i]+' recorded prompts, '+crNum(pcSum[i])+' total');
+ $('pc-read').innerHTML='<b>'+pcDate(i)+'</b> · '+pcDays[i]+' that day · '+crNum(pcSum[i])+' total'
+}
+function pcSelect(i){
+ pcActive=i;var m=pcData.events[i];pcCursor=m.i;
+ $('pc-date').textContent=pcDate(m.i)+' · '+(i+1)+' / 5';
+ $('pc-project').textContent=m.title;$('pc-copy').textContent=m.copy;
+ $('pc-link').href=m.url;$('pc-link').textContent=m.cta+' ↗';
+ document.querySelectorAll('#pc-picks button').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i))});
+ pcDraw();if(typeof GRID==='number')gridSoon()
+}
+$('pc-picks').innerHTML=pcData.events.map(function(m,i){return '<button data-pick="'+i+'"><b>0'+(i+1)+'</b> '+esc(m.tag)+'</button>'}).join('');
+$('pc-picks').onclick=function(e){var b=e.target.closest('[data-pick]');if(b){pcMode='total';pcSelect(+b.dataset.pick)}};
+$('pc-total').onclick=function(){pcMode='total';pcCursor=pcData.events[pcActive].i;pcDraw()};
+$('pc-daily').onclick=function(){pcMode='daily';pcCursor=pcDays.indexOf(Math.max.apply(Math,pcDays));pcDraw()};
+$('pc-range').oninput=function(){pcRead(+this.value)};
+function pcLocate(e){
+ var root=$('pc-graph'),b=root.getBoundingClientRect(),p=root.__bounds;
+ if(!b.width)return;
+ var i=Math.round(((e.clientX-b.left)/b.width*p.w-p.x0)/(p.x1-p.x0)*79);
+ pcRead(Math.min(79,Math.max(0,i)))
+}
+$('pc-graph').onpointermove=function(e){if(e.pointerType==='mouse'&&!e.target.closest('[data-point]'))pcLocate(e)};
+$('pc-graph').onclick=function(e){var el=e.target.closest('[data-point]');if(el)pcSelect(+el.dataset.point);else pcLocate(e)};
+window.addEventListener('resize',function(){if(pcSlim!==matchMedia('(max-width: 640px)').matches)pcDraw()});
+pcSelect(2);
+
+
+function drawMix(){
+ var total=crUsage.rows.reduce(function(s,p){return s+p.prompts},0),r=crUsage.rows[selectedTool],start=0;
+ $('viz-ring').innerHTML=crUsage.rows.map(function(p,i){
+  var pct=p.prompts/total*100,seg='<circle cx="160" cy="160" r="127" fill="none" stroke="'+(i===selectedTool?'#ff4f9a':i%2?'#252525':'#96968f')+'" stroke-width="'+(i===selectedTool?53:37)+'" pathLength="100" stroke-dasharray="'+pct+' '+(100-pct)+'" transform="rotate('+(start*3.6-90)+' 160 160)" data-ring="'+i+'"/>';start+=pct;return seg;
+ }).join('');
+ $('viz-choice').innerHTML='<span>'+esc(r.name.toLowerCase())+'</span><strong>'+(r.prompts/total*100).toFixed(1)+'%</strong><small>'+crNum(r.prompts)+' prompts</small><small>since '+crDate(r.since)+'</small>';
+ press('cr-count',!crShare);press('cr-share',crShare);
+ var host=$('aiu');
+ if(host.childElementCount!==crUsage.rows.length||!host.querySelector('button'))host.innerHTML=crUsage.rows.map(function(p,i){return '<div role="listitem"><button data-tool="'+i+'"><span><i></i></span><b></b></button></div>'}).join('');
+ crUsage.rows.forEach(function(p,i){
+  var b=host.children[i].firstChild,qty=b.querySelector('b');
+  b.querySelector('i').textContent=p.name.toLowerCase();b.setAttribute('aria-pressed',String(i===selectedTool));
+  qty.dataset.raw=crNum(p.prompts);qty.textContent=crShare?(100*p.prompts/total).toFixed(1)+'%':crNum(p.prompts);
+ });
+}
+function drawMade(){
+ var z=historySet.built;
+ var entries=[['polar',z.polar_workflows,'skills & workflows','i use polar to run repeatable work.'],['elevenlabs',z.elevenlabs_agents,'voice agents','voice agents i built with elevenlabs.'],['github',z.github_repos,'repositories','<a href="https://github.com/simibharaj" target="_blank" rel="noopener">explore my public work</a>'],['google flow',z.flow_videos,'videos',z.flow_images+' images in the same archive.']];
+ $('viz-made').innerHTML=entries.map(function(a){return '<div><div class="cr-label">'+a[0]+'</div><div class="viz-dots" aria-hidden="true">'+Array(a[1]+1).join('<i></i>')+'</div><strong>'+a[1]+'</strong> <b>'+a[2]+'</b><p>'+a[3]+'</p></div>'}).join('')+'<p>each square represents one item in its category. the outputs overlap with my project counts.</p>';
+}
+function aiuSet(a){
+ if(!a||!Array.isArray(a.platforms))return;
+ var rows=a.platforms.filter(function(p){return p&&typeof p.name==='string'&&p.name&&Number.isFinite(p.prompts)&&p.prompts>0;}).sort(function(a,b){return b.prompts-a.prompts;});
+ if(!rows.length)return;
+ var total=rows.reduce(function(s,p){return s+p.prompts},0);
+ if(a.prompts_by_year&&a.hours_by_year&&a.built&&a.active_days&&Object.values(a.prompts_by_year).reduce(function(s,n){return s+n},0)===total)historySet=a;
+ crUsage={rows:rows,updated:a.updated};
+ $('cr-prompts').textContent=crNum(total);$('cr-hours').textContent=Number.isFinite(a.hours)?crNum(a.hours):'n/a';
+ $('cr-date').textContent='updated '+crDate(a.updated,true);
+ var stale=historySet.updated!==a.updated||historySet.prompts!==total;
+ $('viz-days').hidden=stale;$('viz-pace').parentNode.hidden=stale;
+ $('viz-pace').textContent=crNum(Math.round(total/historySet.active_days));
+ $('viz-days').querySelector('strong').textContent=crNum(historySet.active_days);$('viz-tools').textContent=rows.length;
+ $('viz-window').textContent='outputs through '+crDate(historySet.updated,true)+'. prompt totals through '+crDate(a.updated,true)+'.';
+ selectedTool=Math.min(rows.length-1,selectedTool);drawMix();drawMade();activateViz(statView);
+}
+$('viz-controls').onclick=function(e){var b=e.target.closest('[data-viz]');if(b)activateViz(b.dataset.viz)};
+$('cr-count').onclick=function(){crShare=false;drawMix()};
+$('cr-share').onclick=function(){crShare=true;drawMix()};
+$('aiu').onclick=function(e){var b=e.target.closest('[data-tool]');if(b){selectedTool=+b.dataset.tool;drawMix()}};
+$('viz-ring').onclick=function(e){if(e.target.hasAttribute('data-ring')){selectedTool=+e.target.dataset.ring;drawMix()}};
+aiuSet({"updated":"2026-12-13","prompts":37121,"hours":1611,"since":"2023-04-18","platforms":[{"name":"ChatGPT","prompts":23304,"since":"2023-04-18"},{"name":"Claude","prompts":5202,"since":"2026-02-26"},{"name":"Gemini","prompts":3323,"since":"2025-06-28"},{"name":"Polar","prompts":2820,"since":"2026-10-23"},{"name":"Codex","prompts":714,"since":"2026-10-06"},{"name":"Perplexity","prompts":598,"since":"2025-10-27"},{"name":"Google AI Mode","prompts":456,"since":"2025-06-10"},{"name":"Grok","prompts":334,"since":"2026-11-28"},{"name":"Claude Code","prompts":267,"since":"2026-09-21"},{"name":"DeepSeek","prompts":103,"since":"2025-03-13"}]});
+var bxCases=[
+ ['start with the deadline','a hospital pharmacist facing a shortage needs to know when stock could arrive.','ask what is needed and by when. make the next conversation useful to the person responsible for supply.'],
+ ['find the access barrier','a prescription can be written while the patient is still waiting.','ask the office which step is holding things up and who can help with it.'],
+ ['plan for the room','the physician evaluates the device. the endoscopy team has to work with it.','bring the team into the evaluation plan and find out what they need in place before the trial.'],
+ ['respect their time','the person at the desk is helping patients. a busy moment tells me very little about interest.','ask when it would be convenient to reconnect, then give them their time back.'],
+ ['find the person who can schedule it','a physician can approve a trial without owning the calendar.','ask who schedules evaluations and who prepares the room. a yes and a confirmed appointment are two different things.']
+];
+function bxSet(i){
+ var a=bxCases[i];$('bx-change').innerHTML='<h5>'+a[0]+'</h5><p><b>my judgment</b> '+a[1]+'</p><p><b>what i teach bella</b> '+a[2]+'</p>';
+ document.querySelectorAll('[data-case]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.case===i))});
+}
+$('bx-pick').onclick=function(e){var b=e.target.closest('[data-case]');if(b)bxSet(+b.dataset.case)};bxSet(4);
+var cxJobs=Array.from(document.querySelectorAll('#cx-book details'));
+function syncBook(){var full=cxJobs.every(function(x){return x.open});$('cx-expand').textContent=full?'collapse all':'expand all';pressBook(full)}
+function pressBook(full){$('cx-expand').setAttribute('aria-expanded',String(full))}
+$('cx-expand').onclick=function(){var expand=!cxJobs.every(function(x){return x.open});cxJobs.forEach(function(x){x.open=expand});syncBook()};
+cxJobs.forEach(function(x){x.addEventListener('toggle',syncBook)});
+function crMatch(g,q){
+ var search=q.trim().toLowerCase().replace(/[-_]+/g,' ').split(/\s+/);
+ return g.items.filter(function(t){
+  var all=(g.group+' '+t.name+' '+(t.monogram||'')+' '+(t.built_by_simi?'custom plugins':'')+' '+(t.name==='mcp'?'model context protocol':t.name==='rag'?'retrieval augmented generation':'')).toLowerCase().replace(/[-_]+/g,' ');
+  return search.every(function(term){return all.indexOf(term)>=0;});
+ });
+}
+var crLogoId=0;
+function crIcon(t){
+ var uid='crico'+(++crLogoId)+'-';
+ return Object.prototype.hasOwnProperty.call(crLogos,t.logo)?crLogos[t.logo].replace(/([#"])(brand-)/g,"$1"+uid+"$2"):'<code aria-hidden="true">'+esc(t.monogram||t.name.slice(0,2))+'</code>';
+}
+function crTool(t){
+ var link=typeof t.url==='string'&&/^https:\/\/[^\s"<>]+$/.test(t.url);
+ var dest;
+ if(link){try{dest=new URL(t.url);dest.searchParams.set('utm_source','simibharaj.me');dest.searchParams.set('utm_medium','referral');dest.searchParams.set('utm_campaign','simi_stack')}catch(e){link=false}}
+ return '<'+(link?'a href="'+esc(dest.href)+'" target="_blank" rel="noopener"':'span')+' class="cr-tool'+(t.built_by_simi?' cr-own':'')+'">'+crIcon(t)+'<span>'+esc(t.name)+'</span></'+(link?'a':'span')+'>';
+}
+function crList(){
+ var q=$('cr-query').value.trim(),groups=crStock.groups,visible=0;
+ var result=groups.map(function(g,i){
+  if(!q&&crGroup!=='all'&&(crGroup==='featured'?![4,3].includes(i):crGroup!==String(i)))return '';
+  var hits=crMatch(g,q);if(!hits.length)return '';visible+=hits.length;
+  return '<div><h4>'+esc(g.group)+'</h4><div>'+hits.map(crTool).join('')+'</div>'+(crNotes[g.group]?'<p class="cr-note">'+esc(crNotes[g.group])+'</p>':'')+'</div>';
+ });
+ if(!q&&crGroup==='featured')result.reverse();
+ $('cr-items').innerHTML=result.join('')||'<p>no matches. try a different name or reset the search.</p>';
+ $('cr-results').textContent=visible+(visible===1?' entry':' entries')+(q?' across all categories':'');
+ $('cr-folders').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.group===(q?'all':crGroup)));});
+ $('cr-select').value=q?'all':crGroup;
+ if(typeof gridSoon==='function'&&typeof GRID==='number')gridSoon();
+}
+function crChoose(key){crGroup=key;$('cr-query').value='';crList();var top=$('cr-query').getBoundingClientRect().top;if(top<65)$('cr-query').closest('.cr-explorer').scrollIntoView({block:'start'})}
+function crDirectory(stack){
+ if(stack&&Array.isArray(stack.groups)&&stack.groups.length>=10&&stack.groups.every(function(g){return g&&typeof g.group==='string'&&Array.isArray(g.items)&&g.items.length&&g.items.every(function(t){return t&&typeof t.name==='string';});}))crStock=stack;
+ var n=crStock.groups.reduce(function(n,g){return n+g.items.length;},0);
+ $('cr-size').textContent=n+' entries · '+crStock.groups.length+' groups';
+ $('cr-tool-count').textContent=n;
+ var sections=[['all','all entries',n],['featured','plugins & agents',crStock.groups[4].items.length+crStock.groups[3].items.length]];
+ crStock.groups.forEach(function(g,i){sections.push([String(i),g.group,g.items.length]);});
+ $('cr-folders').innerHTML=sections.map(function(row){return '<button type="button" data-group="'+row[0]+'">'+crFolder+esc(row[1])+'<small>'+row[2]+'</small></button>';}).join('');
+ $('cr-select').innerHTML=sections.map(function(row){return '<option value="'+row[0]+'">'+esc(row[1])+' ('+row[2]+')</option>';}).join('');
+ crList();
+}
+$('cr-folders').onclick=function(e){var b=e.target.closest('button');if(b)crChoose(b.dataset.group);};
+$('cr-select').onchange=function(e){crChoose(e.target.value);};
+$('cr-query').oninput=crList;
+$('cr-reset').onclick=function(){crChoose('all');$('cr-query').focus({preventScroll:true});};
+document.querySelectorAll('.cr details').forEach(function(d){d.addEventListener('toggle',function(){gridSoon();});});
+crDirectory();
 /* credentials: the "on this page" buttons scroll to their section's label, just under the menu.
    a jump is someone asking to read that part now, so whatever lands on screen is shown at once instead of waiting for the agents */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-jump]');if(!a)return;var t=$(a.getAttribute('data-jump'));if(!t)return;e.preventDefault();
   var k=t.querySelector('.kick')||t,n=document.querySelector('nav.top'),off=(n?n.getBoundingClientRect().bottom:0)+24,y=Math.max(0,k.getBoundingClientRect().top+scrollY-off);
   [].forEach.call(document.querySelectorAll('[data-page="credentials"] [data-build]:not(.built)'),function(b){if(b.getBoundingClientRect().top+scrollY<y+innerHeight)build(b);});
-  scrollTo({top:y,behavior:still?'auto':'smooth'});});
+  if(t.id==='cr-top')y=0;t.setAttribute('tabindex','-1');t.focus({preventScroll:true});scrollTo({top:y,behavior:still?'auto':'smooth'});});
 $('tools').innerHTML=TOOLS.map(function(t){return '<a class="card" data-build href="'+abs(t[0])+'"'+ext(abs(t[0]))+'><small>try it</small><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></a>';}).join('');
 $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build href="'+(r[3]||'https://github.com/simibharaj/'+r[0])+'" target="_blank" rel="noopener"><small>'+r[2]+'</small><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></a>';}).join('');
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
@@ -1841,20 +2614,23 @@ document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.t
 addEventListener('hashchange',route);route();
 
 /* ---- human / agent ---- */
-function aiuLine(){var c=document.querySelectorAll('#aiu>div');return c.length?' ('+[].map.call(c,function(d){var b=d.querySelector('b'),s=d.querySelector('span');return (s?s.textContent.split(' · ')[0]:'')+' '+(b?b.textContent:'');}).join(', ')+')':'';}
+function aiuLine(){var c=document.querySelectorAll('#aiu>div');return c.length?' ('+[].map.call(c,function(d){var b=d.querySelector('b'),s=d.querySelector('span');return (s?(s.querySelector('i')||s).textContent.split(' · ')[0]:'')+' '+(b?(b.dataset.raw||b.textContent):'');}).join(', ')+')':'';}
 function agentText(){var L=[];
   function nv(k){var b=document.querySelector('[data-live="'+k+'"]');return b?(+b.getAttribute('data-count')).toLocaleString()+(b.getAttribute('data-suffix')||''):'';}
   L.push('# simi bharaj','forward deployed engineer | founder, bella | making intelligence operational. tampa.','',
    'i simplify complex systems. i help businesses tidy and optimize their workflows.','',
-   '## numbers','- '+nv('builds')+' builds shipped','- '+nv('sites')+' custom websites for tampa businesses','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested'+aiuLine(),'- '+nv('subs')+' newsletter subscribers','- '+nv('contrib')+' github contributions since sept 2026','- '+nv('years')+' years in healthcare sales','',
+   '## numbers','- '+nv('builds')+' builds shipped','- 17 voice agents built with elevenlabs','- '+nv('agents')+' ai agents and workflows built and run','- '+nv('hours')+' hours building with ai','- '+nv('prompts')+' prompts written and tested'+aiuLine(),'- '+nv('subs')+' newsletter subscribers','- '+nv('contrib')+' github contributions since sept 2026','- '+nv('years')+' years in healthcare sales','',
    '## audit: for businesses','can customers find you? i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.','- the audit: your top 5 fixes, checked by hand. yours to keep. free. one site. in your inbox in 3 business days.','- the fixes: i make every fix for you, paid once. your price is in your audit. from $500.','- add-ons: extras, whenever you want them. from $150.','- get my free audit: '+SITE+'#audit','',
    '## builds');
   FEATURED.concat(MORE).forEach(function(b,i){L.push((i+1)+'. '+b.t+': '+b.d+(b.url&&b.url[0]!=='#'?' '+(/^https?:/.test(b.url)?b.url:SITE+b.url):''));});
   L.push('','## code');REPOS.forEach(function(r){L.push('- '+r[0]+' ('+r[2]+'): '+r[1]+' '+(r[3]||'https://github.com/simibharaj/'+r[0]));});
   L.push('','## writing: ai, in my opinion','https://aiimo.substack.com');EDITIONS.forEach(function(e){L.push('- edition '+e.n+': '+e.t+'. '+e.s+' '+EDITION_BASE+e.n+'/');});
   ESSAYS.forEach(function(e){L.push('- essay: '+e[0]+' '+e[2]);});
-  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed, scored 926. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications','- acls, bls','- microsoft certified: azure ai apps and agents developer associate (exam ai-103): passed, dec 2026','- in progress: project management professional (pmp), pmi','',
-   '## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
+  L.push('','## credentials','- claude certified developer: foundations (ccdv-f), anthropic: passed, scored 926. verify: https://www.credly.com/badges/82cf6bc5-e123-403b-88b3-b52c0bd69a10','- b.sc. anatomy & cell biology, mcgill university (published hiv research)','- computer science coursework: python and java','- anthropic academy: building with the claude api, model context protocol, agent skills, claude code in action, ai fluency for small businesses','- openai certifications: scope ai solutions','- acls, bls','- microsoft certified: azure ai apps and agents developer associate (exam ai-103): passed, dec 2026','- in progress: project management professional (pmp), pmi','',
+   '## experience');
+  document.querySelectorAll('#cx-book details').forEach(function(d){L.push('- '+d.querySelector('strong').textContent+' ('+d.querySelector('small').textContent+'), '+d.querySelector('em').textContent+'. '+d.querySelector('summary>span:last-child').textContent);});
+  L.push('','## my stack');crStock.groups.forEach(function(g){L.push('- '+g.group+': '+g.items.map(function(v){return v.name}).join(', '));});
+  L.push('','## hire me','a build for your team, fractional ai work, or a full time role.','- linkedin: https://linkedin.com/in/simibharaj','- contact card: '+SITE+'card/','- github: https://github.com/simibharaj','- instagram: https://instagram.com/_simisim');
   return L.join('\n');}
 function setMode(agent){document.body.classList.toggle('agent',agent);$('human').hidden=agent;$('agentView').hidden=!agent;if(!agent)gridFit();
   $('mHuman').setAttribute('aria-pressed',String(!agent));$('mAgent').setAttribute('aria-pressed',String(agent));
@@ -1878,7 +2654,7 @@ function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;v
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
 /* glass numerals already made for upcoming editions */
 var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1,'09':1};
-Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];if(S&&S.ai_usage)aiuSet(S.ai_usage);
+Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];if(S&&S.ai_usage)aiuSet(S.ai_usage);if(S&&S.stack&&S.stack.groups&&S.stack.groups[0]&&S.stack.groups[0].group)crDirectory(S.stack);
   var known={};ESSAYS.forEach(function(e){known[e[2]]=1;});var haveEd={};EDITIONS.forEach(function(e){haveEd[e.n]=1;});
   var live={};((L&&L.editions_live)||[]).forEach(function(n){live[n]=1;});
   var ek=function(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'');},edT={};
