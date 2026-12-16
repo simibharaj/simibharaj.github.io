@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 531,
+  "contributions": 547,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -40,7 +40,7 @@
     "lang": "JavaScript"
    },
    "lead-pipeline-orchestrator": {
-    "pushed": "2026-12-15T10:01:06Z",
+    "pushed": "2026-12-16T14:26:23Z",
     "lang": "TypeScript"
    },
    "monte-carlo-portfolio-simulator": {
@@ -56,7 +56,7 @@
     "lang": "Python"
    },
    "repo-pulse": {
-    "pushed": "2026-12-15T10:01:04Z",
+    "pushed": "2026-12-16T14:24:24Z",
     "lang": "Python"
    },
    "retirement-income-calculator": {
@@ -64,15 +64,15 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-15T10:02:15Z",
+    "pushed": "2026-12-16T14:27:59Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-16T01:16:56Z",
+    "pushed": "2026-12-16T05:05:55Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
-    "pushed": "2026-12-15T10:01:13Z",
+    "pushed": "2026-12-16T14:27:31Z",
     "lang": "JavaScript"
    },
    "web-nfc-token-router": {
@@ -93,9 +93,17 @@
   "08",
   "09"
  ],
- "updated": "2026-12-16T04:44:44Z",
+ "updated": "2026-12-16T19:55:04Z",
  "problems": [],
  "posts": [
+  {
+   "title": "Build a lil desk buddy",
+   "sub": "Wire him in 3D, then keep him on your phone as a focus timer.",
+   "url": "https://aiimo.substack.com/p/edition-09-build-a-lil-desk-buddy",
+   "date": "2026-12-15",
+   "img": "https://substack-post-media.s3.amazonaws.com/public/images/f82a5556-3f29-4086-8e0b-f67f3cb62192_1200x675.jpeg",
+   "edition": "09"
+  },
   {
    "title": "It passed. Did it do the job?",
    "sub": "The pass is about to land. Catch the AI that cheated before it does.",
@@ -209,7 +217,7 @@
    "edition": null
   }
  ],
- "post_count": 14,
+ "post_count": 15,
  "editions": [
   {
    "n": "01",
