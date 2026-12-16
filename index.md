@@ -16,7 +16,7 @@ i simplify complex systems. i help businesses tidy and optimize their workflows.
 can customers find you? i check how you show up on google, bing, yelp, apple maps and ai search, then send your top 5 fixes. free.
 - the audit: your top 5 fixes, checked by hand. yours to keep. free. one site. in your inbox in 3 business days.
 - the fixes: i make every fix for you, paid once. your price is in your audit. from $500.
-- add-ons: extras, whenever you want them. from $150.
+- add-ons: extras, whenever you want them. inquire for pricing.
 - get my free audit: https://simibharaj.me/#audit
 
 ## builds
