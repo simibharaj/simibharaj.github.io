@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 558,
+  "contributions": 561,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-15T13:48:10Z",
+    "pushed": "2026-12-25T21:03:46Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -68,7 +68,7 @@
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-24T17:15:14Z",
+    "pushed": "2026-12-25T21:06:38Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -91,9 +91,10 @@
   "06",
   "07",
   "08",
-  "09"
+  "09",
+  "10"
  ],
- "updated": "2026-12-25T17:13:43Z",
+ "updated": "2026-12-25T21:09:32Z",
  "problems": [],
  "posts": [
   {
@@ -268,6 +269,12 @@
    "url": "https://simibharaj.github.io/aiimo/09/",
    "title": "Build a lil desk buddy",
    "sub": "Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI."
+  },
+  {
+   "n": "10",
+   "url": "https://simibharaj.github.io/aiimo/10/",
+   "title": "Warm wishes",
+   "sub": "There is snow on your card. Wipe it off, then send one to your friends."
   }
  ]
 }
