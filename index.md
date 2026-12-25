@@ -26,15 +26,16 @@ can customers find you? i check how you show up on google, bing, yelp, apple map
 4. alien vs printer: the brand, the website and the sales side of a 3d print company i hold equity in. https://alienvsprinter.com/
 5. 72 local business sites: custom websites for tampa businesses, each one tuned for design, seo and ai search. https://simibharaj.me/templates/
 6. imaging scout: a parts-sourcing agent for my dad's medical imaging business. it finds the part, gets the quotes and flags what needs a human yes.
-7. ai, in my opinion: a weekly essay, plus a newsletter you can play. each edition is its own interactive build.
-8. the rep dashboard: a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force. https://simibharaj.me/rep-dashboard/
-9. tap cards tampa: tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set. https://tapcardstampa.com/
-10. training wheels: a next-sentence copilot for insurance calls, built from 35 transcripts of my own training. https://simibharaj.me/work/training-wheels.webp
-11. the revenue desk: the crm i built for my nfc business. prospects, campaigns and the daily report in one app. https://simibharaj.me/work/revenue-desk.webp
-12. the usage archive: every prompt and hour i've put into ai since june 2025, turned into a dashboard. https://simibharaj.me/ai-usage-archive/dashboard/
-13. this site, measured: posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go. https://posthog.com/
-14. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
-15. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
+7. rebuild: guided rehab and strength sessions in your browser. pick a goal and follow the animated figure while it counts your reps. 28 moves drawn in code, with the sources behind every program. https://simibharaj.me/rebuild/
+8. ai, in my opinion: a weekly essay, plus a newsletter you can play. each edition is its own interactive build.
+9. the rep dashboard: a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force. https://simibharaj.me/rep-dashboard/
+10. tap cards tampa: tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set. https://tapcardstampa.com/
+11. training wheels: a next-sentence copilot for insurance calls, built from 35 transcripts of my own training. https://simibharaj.me/work/training-wheels.webp
+12. the revenue desk: the crm i built for my nfc business. prospects, campaigns and the daily report in one app. https://simibharaj.me/work/revenue-desk.webp
+13. the usage archive: every prompt and hour i've put into ai since june 2025, turned into a dashboard. https://simibharaj.me/ai-usage-archive/dashboard/
+14. this site, measured: posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go. https://posthog.com/
+15. retirement income calculator: a calculator i coded myself that shows where retirement income actually comes from. https://simibharaj.me/retirement-income-calculator/
+16. audits & market research: website and seo audits for tampa businesses, plus market research built from county records.
 
 ## code
 - healthcare-bdr-agent (JavaScript): voice plus an email sequence engine for healthcare outreach. https://gethealthcarebdr.com/

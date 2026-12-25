@@ -88,6 +88,17 @@
     },
     {
       "rank": 8,
+      "title": "rebuild",
+      "what": "guided rehab and strength sessions in your browser. pick a goal and follow the animated figure while it counts your reps. 28 moves drawn in code, with the sources behind every program.",
+      "url": "https://simibharaj.me/rebuild/",
+      "tags": [
+        "javascript",
+        "svg animation",
+        "exercise"
+      ]
+    },
+    {
+      "rank": 9,
       "title": "ai, in my opinion",
       "what": "a weekly essay, plus a newsletter you can play. each edition is its own interactive build.",
       "url": "https://aiimo.substack.com",
@@ -98,14 +109,14 @@
       "role": "weekly · writer and builder"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "title": "the rep dashboard",
       "what": "a dashboard i designed at pfizer so reps could measure their own performance. it drove adoption of an ai targeting tool across the us branded field force.",
       "url": "https://simibharaj.me/rep-dashboard/",
       "tags": []
     },
     {
-      "rank": 10,
+      "rank": 11,
       "title": "tap cards tampa",
       "status": "historical",
       "what": "tap-to-review nfc cards. i priced it, ran the launch research, ranked the prospects and designed the print set.",
@@ -113,28 +124,28 @@
       "tags": []
     },
     {
-      "rank": 11,
+      "rank": 12,
       "title": "training wheels",
       "what": "a next-sentence copilot for insurance calls, built from 35 transcripts of my own training.",
       "url": "https://simibharaj.me/work/training-wheels.webp",
       "tags": []
     },
     {
-      "rank": 12,
+      "rank": 13,
       "title": "the revenue desk",
       "what": "the crm i built for my nfc business. prospects, campaigns and the daily report in one app.",
       "url": "https://simibharaj.me/work/revenue-desk.webp",
       "tags": []
     },
     {
-      "rank": 13,
+      "rank": 14,
       "title": "the usage archive",
       "what": "every prompt and hour i've put into ai since june 2025, turned into a dashboard.",
       "url": "https://simibharaj.me/ai-usage-archive/dashboard/",
       "tags": []
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "this site, measured",
       "what": "posthog runs behind this site. it shows me what visitors open and where the page breaks, and it reports anything my security rules block. it teaches you as you go.",
       "url": "https://posthog.com/",
@@ -144,7 +155,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 16,
       "title": "retirement income calculator",
       "status": "historical",
       "what": "a calculator i coded myself that shows where retirement income actually comes from.",
@@ -152,7 +163,7 @@
       "tags": []
     },
     {
-      "rank": 16,
+      "rank": 17,
       "title": "audits & market research",
       "what": "website and seo audits for tampa businesses, plus market research built from county records.",
       "url": null,
