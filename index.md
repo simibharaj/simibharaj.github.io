@@ -44,7 +44,7 @@ can customers find you? i check how you show up on google, bing, yelp, apple map
 
 ## writing: ai, in my opinion
 https://aiimo.substack.com
-- edition 10: warm wishes. send a merry christmas to all your friends. https://simibharaj.me/aiimo/10/
+- edition 10: warm wishes. thank you for reading ai, in my opinion this year. https://simibharaj.me/aiimo/10/
 - edition 09: build a lil desk buddy. wire him in 3d, then keep him on your phone as a real focus timer. https://simibharaj.me/aiimo/09/
 - edition 08: it passed. did it do the job? seven ai agents say the job is done. one question each: does that count? answer fast and build a combo. https://simibharaj.github.io/aiimo/08/
 - edition 07: one in three shoppers was a bot. a department store at midnight, with a shopping bot of your own. https://simibharaj.github.io/aiimo/07/
