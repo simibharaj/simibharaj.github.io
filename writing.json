@@ -3,6 +3,12 @@
   "url": "https://aiimo.substack.com",
   "editions": [
     {
+      "number": "10",
+      "title": "warm wishes",
+      "what": "send a merry christmas to all your friends.",
+      "url": "https://simibharaj.me/aiimo/10/"
+    },
+    {
       "number": "09",
       "title": "build a lil desk buddy",
       "what": "wire him in 3d, then keep him on your phone as a real focus timer.",

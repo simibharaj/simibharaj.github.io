@@ -120,7 +120,8 @@ Her healthcare background is a source of domain expertise, not a limitation on h
 Simi publishes *ai, in my opinion*, an independent newsletter examining applied intelligence through firsthand experimentation, engineering, interactive demonstrations, and technical analysis.
 
 - [Newsletter](https://aiimo.substack.com)
-- [Interactive Editions](https://simibharaj.me/aiimo/09/)
+- [Interactive Editions](https://simibharaj.me/aiimo/10/)
+- [Edition 10: Warm Wishes](https://simibharaj.me/aiimo/10/)
 - [Edition 09: Build a Lil Desk Buddy](https://simibharaj.me/aiimo/09/)
 - [The Deployment Gap](https://aiimo.substack.com/p/the-deployment-gap)
 - [My First Shipped AI Product](https://aiimo.substack.com/p/my-first-shipped-ai-product)

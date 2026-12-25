@@ -1402,7 +1402,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
       <div class="pk" data-build><b data-count="60" data-suffix="+" data-live="agents">60+</b><span>ai agents and workflows i've built and run</span></div>
       <div data-build><b data-count="17">17</b><span>voice agents built with elevenlabs</span></div>
       <div data-build><b data-count="558" data-live="contrib">558</b><span>github contributions since sept 2026</span></div>
-      <div data-build><b data-count="15" data-live="posts">15</b><span>interactive editions and essays published</span></div>
+      <div data-build><b data-count="16" data-live="posts">16</b><span>interactive editions and essays published</span></div>
     </div>
   </section>
   <section data-sec="the work" style="padding-top:20px">
@@ -1742,7 +1742,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);})();
     <div class="kick">ai, in my opinion</div>
     <h3 class="nlh">you're in.</h3>
     <p class="nlsub">one last thing: open the email from substack sent to <b id="nlWho">you</b> and tap confirm. the next edition lands in your inbox the day it drops.</p>
-    <a class="btn solid nlplay" id="nlPlay" href="https://simibharaj.github.io/aiimo/09/" target="_blank" rel="noopener">while you wait, play edition 09 →</a>
+    <a class="btn solid nlplay" id="nlPlay" href="https://simibharaj.github.io/aiimo/10/" target="_blank" rel="noopener">while you wait, play edition 10 →</a>
     <p class="nlalt">no email in a few minutes? check spam, or <a href="https://aiimo.substack.com" target="_blank" rel="noopener">finish on substack ↗</a></p>
   </div>
   <iframe name="nlSink" id="nlSink" title="newsletter signup" hidden tabindex="-1"></iframe>
@@ -1780,6 +1780,7 @@ var TOOLS=[["snake-draft-copilot/","snake draft copilot","a one-page fantasy foo
 var REPOS=[["bella-reliability","how i test, monitor and secure bella. tests run on every push.","JavaScript"],["healthcare-bdr-agent","voice plus an email sequence engine for healthcare outreach.","JavaScript","https://gethealthcarebdr.com/"],["lead-pipeline-orchestrator","normalizes and scores messy inbound leads into clean crm records.","TypeScript"],["agent-structured-output-validator","checks model output against a schema and re-prompts with the errors.","Python"],["parametric-3d-cad-library","parametric models as code, with printability checks.","Python"]];
 var EDITION_BASE='https://simibharaj.github.io/aiimo/';
 var EDITIONS=[
+ {n:'10',t:'warm wishes',s:'send a merry christmas to all your friends.',img:'work/glass-10.webp'},
  {n:'09',t:'build a lil desk buddy',s:'wire him in 3d, then keep him on your phone as a real focus timer.',img:'work/glass-09.webp'},
  {n:'08',t:'it passed. did it do the job?',s:'seven ai agents say the job is done. one question each: does that count? answer fast and build a combo.',img:'work/glass-08.webp'},
  {n:'07',t:'one in three shoppers was a bot',s:'a department store at midnight, with a shopping bot of your own.',img:'work/glass-07.webp'},
@@ -1847,7 +1848,7 @@ function screen(s,alt){
   return '';}
 /* the newsletter card always shows the newest edition first, straight from the editions list */
 /* the newsletter card shows the same discs as the edition archive (glass cover only for an edition that has no disc yet) */
-function edShots(){return EDITIONS.slice().sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;}).map(function(e){return /^0[1-9]$/.test(e.n)?'work/minidiscs/'+e.n+'.webp':e.img;}).filter(function(x){return x&&/\.(webp|jpe?g|png)$/.test(x);});}
+function edShots(){return EDITIONS.slice().sort(function(a,b){return b.n<a.n?-1:b.n>a.n?1:0;}).map(function(e){return /^(0[1-9]|10)$/.test(e.n)?'work/minidiscs/'+e.n+'.webp':e.img;}).filter(function(x){return x&&/\.(webp|jpe?g|png)$/.test(x);});}
 FEATURED.forEach(function(f){if(f.screens==='editions'){f.ed=true;f.screens=edShots();}});
 $('featured').innerHTML=FEATURED.map(function(f,i){var n=('0'+(i+1)).slice(-2);
   return '<article class="wk" style="--i:'+i+'"'+(f.ed?' data-ed':'')+' data-build><div class="left"><div class="meta"><b>'+n+'</b><i></i>'+esc(f.meta)+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><div class="st">'+f.st.map(function(s){return '<div><b'+(s[2]?' data-livetext="'+s[2]+'"'+(/\+$/.test(s[0])?' data-suffix="+"':''):'')+'>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('')+'</div>'+
@@ -2182,7 +2183,7 @@ $('repos').innerHTML=REPOS.map(function(r){return '<a class="card" data-build hr
 function edUrl(e){return e.u||EDITION_BASE+e.n+'/';}
 /* The same two archive mounts share the edition feed and the portfolio's build engine. */
 function discImage(edition) {
-  if (/^0[1-9]$/.test(edition.n)) return 'work/minidiscs/' + edition.n + '.webp';
+  if (/^(0[1-9]|10)$/.test(edition.n)) return 'work/minidiscs/' + edition.n + '.webp';
   return edition.img || '';
 }
 function discAction(edition) {
@@ -2190,7 +2191,7 @@ function discAction(edition) {
 }
 function discPicture(edition, small) {
   var source = discImage(edition);
-  if (small && /^work\/minidiscs\/0[1-9]\.webp$/.test(source)) source = source.replace('minidiscs/', 'minidiscs/sm/');
+  if (small && /^work\/minidiscs\/(0[1-9]|10)\.webp$/.test(source)) source = source.replace('minidiscs/', 'minidiscs/sm/');
   return source ? '<img src="' + esc(source) + '" alt="" width="400" height="400" loading="lazy" decoding="async">' : '<b>' + esc(edition.n) + '</b>';
 }
 function showDisc(stage, edition) {
@@ -2658,7 +2659,7 @@ function adopt(el){if(N&&typeof io!=='undefined'&&io)io.observe(el);else build(e
 function addTop(box,html){var t=document.createElement('div');t.innerHTML=html;var el=t.firstChild;box.insertBefore(el,box.firstChild);adopt(el);return el;}
 function getJSON(u){return fetch(u+'?h='+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});}
 /* glass numerals already made for upcoming editions */
-var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1,'09':1};
+var GLASS={'01':1,'02':1,'03':1,'04':1,'05':1,'06':1,'07':1,'08':1,'09':1,'10':1};
 Promise.all([getJSON('data/live.json'),getJSON('data/site.json')]).then(function(res){var L=res[0],S=res[1];if(S&&S.ai_usage)aiuSet(S.ai_usage);if(S&&S.stack&&S.stack.groups&&S.stack.groups[0]&&S.stack.groups[0].group)crDirectory(S.stack);
   var known={};ESSAYS.forEach(function(e){known[e[2]]=1;});var haveEd={};EDITIONS.forEach(function(e){haveEd[e.n]=1;});
   var live={};((L&&L.editions_live)||[]).forEach(function(n){live[n]=1;});
