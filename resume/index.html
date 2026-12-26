@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>request my resume · simi bharaj</title>
+<meta name="description" content="request simi bharaj's resume.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="request my resume">
+<meta property="og:description" content="simi bharaj. forward deployed engineer.">
+<meta property="og:image" content="https://simibharaj.me/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../card/icon-180.png">
+<link rel="preload" href="../card/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../card/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(../card/fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../card/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* the look follows the rest of the site: white, dots, one pink, squared buttons */
+:root{--ink:#141414;--soft:#5d5a55;--pk:#ff4f9a;--paper:#ffffff;--g:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,20,20,.2) 1.1px,transparent 1.6px);background-size:var(--g) var(--g);background-position:50% calc(var(--g) / -2);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.stage{width:min(352px,calc(100vw - 44px));margin:0 auto;padding:66px 0 calc(66px + env(safe-area-inset-bottom))}
+.screen[hidden]{display:none}
+.mini{display:inline-block;margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none}
+.big{margin:0 0 30px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(60px,19vw,76px);line-height:.92;text-transform:uppercase}
+.big i,.lol i{color:var(--pk);font-style:normal}
+.field{display:block;width:100%;height:55px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font-size:17px;font-weight:500;margin-bottom:11px;-webkit-appearance:none;appearance:none}
+.field::placeholder{color:#8d8a85}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.main{height:66px;background:var(--pk);border-color:var(--pk);color:#fff;font-size:19px}
+.btn.solid{background:var(--ink);color:#fff}
+.err{min-height:20px;margin:10px 0 0;font-size:14px;font-weight:600;color:#c2185b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+/* the send that never happens */
+.file{display:flex;align-items:center;gap:14px;border:1.5px solid var(--ink);border-radius:12px;padding:14px;background:var(--paper)}
+.doc{flex:none;width:44px;height:54px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.file div{min-width:0}
+.file b{display:block;font-size:16px;font-weight:600}
+.file div span{display:block;margin-top:3px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.track{height:8px;border-radius:4px;background:#e9e7e4;margin-top:22px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--pk)}
+.pct{margin:12px 0 0;font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1}
+.st{margin:6px 0 0;font-size:14px;color:var(--soft)}
+
+/* the turn */
+.lol{margin:0;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(150px,52vw,200px);line-height:.84;text-transform:uppercase}
+.line{margin:22px 0 0;font-size:26px;line-height:1.16;font-weight:600}
+.end{margin-top:44px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.end p{margin:0 0 22px;font-size:17px;line-height:1.4;font-weight:500}
+.end .small{margin:16px 0 0;font-size:14px;color:var(--soft);font-weight:400}
+:focus-visible{outline:2.5px solid var(--pk);outline-offset:2px}
+.lol:focus{outline:none}
+@media (hover:hover){.btn:hover{background:var(--ink);color:#fff}.btn.main:hover{background:#e93f88;border-color:#e93f88}.btn.solid:hover{background:#000}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="screen" id="ask">
+    <a class="mini" href="/">simi bharaj</a>
+    <h1 class="big">request my resume<i>.</i></h1>
+    <form id="form" novalidate>
+      <input class="field" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="your email" aria-label="your email" aria-describedby="err">
+      <button class="btn main" type="submit">send it to me</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="screen" id="send" hidden>
+    <p class="mini">sending</p>
+    <div class="file"><span class="doc">pdf</span><div><b>simi-bharaj-resume.pdf</b><span id="to"></span></div></div>
+    <div class="track"><i id="fill"></i></div>
+    <p class="pct" id="pct">0%</p>
+    <p class="st" id="st" aria-live="polite">attaching</p>
+  </section>
+
+  <section class="screen" id="turn" hidden>
+    <p class="lol" id="lol" tabindex="-1">lol<i>.</i></p>
+    <p class="line">you really thought i would email my resume out like that?</p>
+    <div class="end">
+      <p>nothing was sent. the real one goes out by hand, so tell me who you are and what you're building.</p>
+      <div class="two"><button class="btn solid" type="button" id="mail">email me</button><button class="btn" type="button" id="text">text me</button></div>
+      <p class="small">opens your email or messages with a note already written. hit send and it reaches me.</p>
+    </div>
+  </section>
+</main>
+
+<script src="../card/vcard.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},C=window.simiCard;
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var who="",enc=encodeURIComponent;
+  var show=function(id){["ask","send","turn"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)};
+  var turn=function(){show("turn");$("lol").focus({preventScroll:true})};
+
+  /* the send climbs fast, hangs at 99, then turns. nothing leaves the page: the email typed above stays in this browser */
+  var run=function(){
+    show("send");
+    if(still){$("fill").style.width="99%";$("pct").textContent="99%";setTimeout(turn,1200);return}
+    var t0=performance.now(),dur=2300;
+    var step=function(t){
+      var k=Math.min(1,(t-t0)/dur),p=Math.round(99*(1-Math.pow(1-k,3)));
+      $("fill").style.width=p+"%";$("pct").textContent=p+"%";
+      if(k<1){requestAnimationFrame(step);return}
+      $("st").textContent="almost";
+      setTimeout(function(){$("st").textContent="one second";setTimeout(turn,1100)},1100);
+    };
+    requestAnimationFrame(step);
+  };
+
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=$("email").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$("err").textContent="that's not an email.";$("email").focus();return}
+    who=v;$("err").textContent="";$("to").textContent="sending to "+v;$("email").blur();run();
+  });
+
+  /* the way out is real. both buttons open the visitor's own app with a note already written, the same way the hire page does.
+     the address and number are put together only on the tap (see ../card/vcard.js) */
+  $("mail").addEventListener("click",function(){
+    var su="resume request",body="hi simi, i fell for it. my email is "+who+".\n\nhere's who i am and what i'm building:\n";
+    if(touch)location.href="mailto:"+C.mail()+"?subject="+enc(su)+"&body="+enc(body);
+    else window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+enc(C.mail())+"&su="+enc(su)+"&body="+enc(body),"_blank","noopener");
+  });
+  $("text").addEventListener("click",function(){
+    location.href="sms:"+C.tel()+"?&body="+enc("hi simi, i fell for the resume thing. my email is "+who+". i'm ");
+  });
+})();
+</script>
+</body>
+</html>
