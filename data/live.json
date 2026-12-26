@@ -1,6 +1,6 @@
 {
  "github": {
-  "contributions": 561,
+  "contributions": 567,
   "since": "2026-09-01",
   "repos": {
    "agent-structured-output-validator": {
@@ -20,7 +20,7 @@
     "lang": "Python"
    },
    "aiimo": {
-    "pushed": "2026-12-25T21:03:46Z",
+    "pushed": "2026-12-25T23:07:08Z",
     "lang": "HTML"
    },
    "anthropic-academy": {
@@ -64,11 +64,11 @@
     "lang": "JavaScript"
    },
    "simibharaj": {
-    "pushed": "2026-12-21T19:57:55Z",
+    "pushed": "2026-12-25T21:11:13Z",
     "lang": "Python"
    },
    "simibharaj.github.io": {
-    "pushed": "2026-12-25T21:06:38Z",
+    "pushed": "2026-12-26T02:55:01Z",
     "lang": "HTML"
    },
    "snake-draft-copilot": {
@@ -94,7 +94,7 @@
   "09",
   "10"
  ],
- "updated": "2026-12-25T21:09:32Z",
+ "updated": "2026-12-26T16:21:52Z",
  "problems": [],
  "posts": [
   {
@@ -127,7 +127,7 @@
    "url": "https://aiimo.substack.com/p/the-perfect-thanksgiving-generated",
    "date": "2026-11-26",
    "img": "https://substackcdn.com/image/fetch/$s_!tLBD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1072d946-902f-499a-ae5d-d29068fc16ec_1080x720.jpeg",
-   "edition": "06"
+   "edition": null
   },
   {
    "title": "game theory",
@@ -227,8 +227,7 @@
   },
   {
    "n": "02",
-   "url": "https://simibharaj.github.io/aiimo/02/",
-   "sub": "microsoft says its ai out-diagnoses doctors. i ran the test myself."
+   "url": "https://simibharaj.github.io/aiimo/02/"
   },
   {
    "n": "03",
@@ -248,33 +247,25 @@
   },
   {
    "n": "06",
-   "url": "https://simibharaj.github.io/aiimo/06/",
-   "title": "The perfect Thanksgiving. Generated.",
-   "sub": "Six AI stories for the table. The gravy is smiling at you."
+   "url": "https://simibharaj.github.io/aiimo/06/"
   },
   {
    "n": "07",
-   "url": "https://simibharaj.github.io/aiimo/07/",
-   "title": "One in three shoppers was a bot.",
-   "sub": "A department store at midnight, with a shopping bot of your own."
+   "url": "https://simibharaj.github.io/aiimo/07/"
   },
   {
    "n": "08",
-   "url": "https://simibharaj.github.io/aiimo/08/",
-   "title": "It passed. Did it do the job?",
-   "sub": "Play edition 08. Seven AI agents say the job is done. You decide if it counts."
+   "url": "https://simibharaj.github.io/aiimo/08/"
   },
   {
    "n": "09",
-   "url": "https://simibharaj.github.io/aiimo/09/",
-   "title": "Build a lil desk buddy",
-   "sub": "Wire a tiny desk buddy in 3D, make him a cat, bear, frog, robot or tomato, then keep him on your phone as a real focus timer. Plus the last two weeks in AI."
+   "url": "https://simibharaj.github.io/aiimo/09/"
   },
   {
    "n": "10",
    "url": "https://simibharaj.github.io/aiimo/10/",
    "title": "Warm wishes",
-   "sub": "There is snow on your card. Wipe it off, then send one to your friends."
+   "sub": "There is snow on your card. Wipe it off."
   }
  ]
 }
